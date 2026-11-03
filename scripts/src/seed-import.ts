@@ -29,7 +29,11 @@ try {
   );
   console.log(
     `Active coefficients: ${result.coefficients.version}` +
-      (result.coefficients.created ? ' (created from engine defaults)' : ''),
+      (result.coefficients.upgradedFrom
+        ? ` (upgraded from ${result.coefficients.upgradedFrom}, values kept)`
+        : result.coefficients.created
+          ? ' (created from engine defaults)'
+          : ''),
   );
 } finally {
   await close();

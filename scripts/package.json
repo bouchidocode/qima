@@ -8,14 +8,17 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "seed:check": "tsx src/seed-check.ts",
-    "seed:import": "tsx src/seed-import.ts"
+    "seed:import": "tsx src/seed-import.ts",
+    "listings:import": "tsx src/listings-import.ts",
+    "backtest": "tsx src/backtest.ts",
+    "calibrate": "tsx src/calibrate.ts"
   },
   "dependencies": {
     "@qima/db": "workspace:*",
     "@qima/engine": "workspace:*",
     "@qima/shared": "workspace:*",
+    "@qima/sources": "workspace:*",
     "csv-parse": "^5.6.0",
-    "drizzle-orm": "^0.36.4",
     "zod": "^3.25.76"
   },
   "devDependencies": {

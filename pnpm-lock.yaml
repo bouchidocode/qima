@@ -49,12 +49,9 @@ importers:
       '@qima/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      drizzle-orm:
-        specifier: ^0.36.4
-        version: 0.36.4(@types/react@19.3.0)(postgres@3.4.9)(react@19.1.10)
       next:
         specifier: 15.5.28
-        version: 15.5.28(@types/node@20.19.43)(react-dom@19.1.10(react@19.1.10))(react@19.1.10)
+        version: 15.5.28(react-dom@19.1.10(react@19.1.10))(react@19.1.10)
       react:
         specifier: ~19.1.10
         version: 19.1.10
@@ -129,12 +126,12 @@ importers:
       '@qima/shared':
         specifier: workspace:*
         version: link:../packages/shared
+      '@qima/sources':
+        specifier: workspace:*
+        version: link:../packages/sources
       csv-parse:
         specifier: ^5.6.0
         version: 5.6.0
-      drizzle-orm:
-        specifier: ^0.36.4
-        version: 0.36.4(@types/react@19.3.0)(postgres@3.4.9)(react@19.1.10)
       zod:
         specifier: ^3.25.76
         version: 3.25.76
@@ -3150,7 +3147,7 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next@15.5.28(@types/node@20.19.43)(react-dom@19.1.10(react@19.1.10))(react@19.1.10):
+  next@15.5.28(react-dom@19.1.10(react@19.1.10))(react@19.1.10):
     dependencies:
       '@next/env': 15.5.28
       '@swc/helpers': 0.5.15
@@ -3168,7 +3165,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 15.5.28
       '@next/swc-win32-arm64-msvc': 15.5.28
       '@next/swc-win32-x64-msvc': 15.5.28
-      sharp: 0.35.5(@types/node@20.19.43)
+      sharp: 0.35.5
     transitivePeerDependencies:
       - '@babel/core'
       - '@types/node'
@@ -3277,7 +3274,7 @@ snapshots:
 
   server-only@0.0.1: {}
 
-  sharp@0.35.5(@types/node@20.19.43):
+  sharp@0.35.5:
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -3308,7 +3305,6 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.5
       '@img/sharp-win32-ia32': 0.35.5
       '@img/sharp-win32-x64': 0.35.5
-      '@types/node': 20.19.43
     optional: true
 
   shebang-command@2.0.0:

@@ -6,11 +6,17 @@ import {
   versions,
   getActiveCoefficients,
   publishCoefficientVersion,
+  sql,
   type Executor,
 } from '@qima/db';
-import { DEFAULT_COEFFICIENTS, toCoefficientRows } from '@qima/engine';
+import {
+  DEFAULT_COEFFICIENTS,
+  coefficientSetSchema,
+  fromCoefficientRows,
+  toCoefficientRows,
+  type CoefficientRow,
+} from '@qima/engine';
 import type { CatalogVersionRow, NewPriceRow } from '@qima/shared';
-import { sql } from 'drizzle-orm';
 
 /** Upserts the seed catalog and the filled-in new prices. Idempotent; never deletes. */
 export async function importCatalog(
@@ -93,17 +99,52 @@ export async function importCatalog(
   return { versions: versionIds.size, prices: priceCount };
 }
 
-/** Publishes the default v1 coefficients if no version is active yet. Returns the active version. */
+/**
+ * Makes sure a valid coefficient set is active:
+ * - none active → publish the engine defaults;
+ * - active but missing keys added by a newer engine (e.g. v2 `comps.*`) → publish a new
+ *   version that keeps every active value and takes defaults only for the missing keys.
+ */
 export async function ensureCoefficients(
   db: Executor,
-): Promise<{ version: string; created: boolean }> {
+): Promise<{ version: string; created: boolean; upgradedFrom?: string }> {
   const active = await getActiveCoefficients(db);
-  if (active) return { version: active.version, created: false };
+  if (!active) {
+    await publishCoefficientVersion(
+      db,
+      DEFAULT_COEFFICIENTS.version,
+      toCoefficientRows(DEFAULT_COEFFICIENTS),
+      'Engine default assumptions (packages/engine/src/coefficients/defaults.ts)',
+    );
+    return { version: DEFAULT_COEFFICIENTS.version, created: true };
+  }
+  if (coefficientSetSchema.safeParse(rowsToObject(active.version, active.rows)).success) {
+    return { version: active.version, created: false };
+  }
+
+  const id = (r: CoefficientRow) => `${r.key}|${r.segment ?? ''}`;
+  const current = new Map(active.rows.map((r) => [id(r), r.value]));
+  const merged = toCoefficientRows(DEFAULT_COEFFICIENTS).map((r) => ({
+    ...r,
+    value: current.get(id(r)) ?? r.value,
+  }));
+  const version = `${active.version}+${DEFAULT_COEFFICIENTS.version}`;
+  fromCoefficientRows(version, merged); // throws if still invalid
+  const added = merged.filter((r) => !current.has(id(r))).map((r) => r.key);
   await publishCoefficientVersion(
     db,
-    DEFAULT_COEFFICIENTS.version,
-    toCoefficientRows(DEFAULT_COEFFICIENTS),
-    'Default v1 assumptions (packages/engine/src/coefficients/v1.ts)',
+    version,
+    merged,
+    `Upgrade of ${active.version}: kept all values, added defaults for ${added.join(', ')}`,
   );
-  return { version: DEFAULT_COEFFICIENTS.version, created: true };
+  return { version, created: true, upgradedFrom: active.version };
+}
+
+/** Validates rows without throwing (fromCoefficientRows throws on invalid sets). */
+function rowsToObject(version: string, rows: CoefficientRow[]): unknown {
+  try {
+    return fromCoefficientRows(version, rows);
+  } catch {
+    return null;
+  }
 }
