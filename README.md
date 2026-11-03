@@ -1,6 +1,6 @@
 # Qima — used-car valuation for Morocco
 
-Spec: [docs/SPEC.md](docs/SPEC.md) · Rules: [CLAUDE.md](CLAUDE.md)
+Spec: [docs/SPEC.md](docs/SPEC.md) · Rules: [CLAUDE.md](CLAUDE.md) · Coverage & proof: [docs/research/coverage-findings.md](docs/research/coverage-findings.md)
 
 ## Layout
 
@@ -27,6 +27,11 @@ pnpm seed:check                            # validate data/seed CSVs
 pnpm listings:import <file.csv> --source <slug> [--dry-run]   # partner exports, listings (data/listings/README.md)
 pnpm backtest                              # MAPE rules vs v2, per model → reports/
 pnpm calibrate [--publish]                 # fit depreciation per segment from market data
+pnpm backtest [--cutoff YYYY-MM-DD]        # + acceptance test, coverage, benchmarks
+pnpm hedonic                               # new-price model, leave-one-model-out error
+pnpm priority                              # which unpriced models to license/price first
+pnpm version-key                           # carte grise key → catalog version match rate
+pnpm catalog:coverage                      # priced vs known models
 ```
 
 - Admin: `/fr/admin/coefficients`, HTTP basic auth, user `admin`, password `ADMIN_PASSWORD`. Saving creates a new coefficients version and activates it; older versions can be re-activated.

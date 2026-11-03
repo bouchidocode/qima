@@ -49,11 +49,24 @@ export function actualPrice(s: MarketSample, segment: Segment, c: CoefficientSet
 
 export interface BacktestPointV2 {
   group: string;
+  segment: string;
   kind: MarketSample['kind'];
+  observedOn: string;
   actual: number;
   rules: number;
   v2: number;
+  /** v2 private-sale range: the band whose calibration the acceptance test checks. */
+  low: number;
+  high: number;
   compsUsed: number;
+}
+
+export interface SliceStats {
+  n: number;
+  rules: number;
+  v2: number;
+  /** Share of actual prices inside [low, high] of the v2 range. */
+  inRange: number;
 }
 
 export interface BacktestReport {
@@ -62,20 +75,39 @@ export interface BacktestReport {
   skipped: Record<string, number>;
   overall: { rules: number; v2: number };
   /** Same, transactions only (real prices): the number that matters most. */
-  transactionsOnly: { n: number; rules: number; v2: number };
+  transactionsOnly: SliceStats;
+  /** Transactions only, per pricing segment (A, B, C, D, SUV, LCV). */
+  bySegment: ({ segment: string } & SliceStats)[];
   byModel: { group: string; n: number; rules: number; v2: number }[];
+  /** Out-of-time cutoff used (comps before it, test samples on/after it), if any. */
+  cutoff: string | null;
   points: BacktestPointV2[];
+}
+
+function stats(points: BacktestPointV2[]): SliceStats {
+  return {
+    n: points.length,
+    rules: mape(points.map((p) => ({ actual: p.actual, predicted: p.rules }))),
+    v2: mape(points.map((p) => ({ actual: p.actual, predicted: p.v2 }))),
+    inRange: points.length
+      ? points.filter((p) => p.actual >= p.low && p.actual <= p.high).length / points.length
+      : NaN,
+  };
 }
 
 /**
  * Leave-one-out backtest: each sample is valued with rules only and with v2 comps built
  * from all *other* samples observed before it (the engine drops future comps).
+ * With `cutoff` (YYYY-MM-DD) it is strictly out-of-time: only samples observed on or after
+ * the cutoff are tested, and only samples observed before it may serve as comps.
  */
 export function runBacktest(
   samples: MarketSample[],
   vehicles: Map<string, VehicleContext | null>,
   c: CoefficientSet,
+  options: { cutoff?: string } = {},
 ): BacktestReport {
+  const cutoff = options.cutoff ?? null;
   const family = (s: MarketSample) => `${s.generationId}|${s.fuel}|${s.gearbox}`;
   const byFamily = new Map<string, MarketSample[]>();
   for (const s of samples) byFamily.set(family(s), [...(byFamily.get(family(s)) ?? []), s]);
@@ -85,6 +117,7 @@ export function runBacktest(
   const points: BacktestPointV2[] = [];
 
   for (const s of samples) {
+    if (cutoff && s.observedOn < cutoff) continue; // training period: comps only
     const vehicle = vehicles.get(vehicleKey(s.versionId, s.year));
     if (!vehicle) {
       skip('no-new-price');
@@ -95,7 +128,7 @@ export function runBacktest(
       continue;
     }
     const comps: Comp[] = (byFamily.get(family(s)) ?? [])
-      .filter((o) => o.id !== s.id)
+      .filter((o) => o.id !== s.id && (!cutoff || o.observedOn < cutoff))
       .map((o) => ({
         kind: o.kind,
         priceType: o.priceType ?? undefined,
@@ -110,10 +143,14 @@ export function runBacktest(
     const v2 = valuate(input, { ...ctx, comps });
     points.push({
       group: `${s.makeSlug}/${s.modelSlug}`,
+      segment: vehicle.segment,
       kind: s.kind,
+      observedOn: s.observedOn,
       actual: actualPrice(s, vehicle.segment, c),
       rules: valuate(input, ctx).privateSale.fair,
       v2: v2.privateSale.fair,
+      low: v2.privateSale.low,
+      high: v2.privateSale.high,
       compsUsed: v2.compsUsed,
     });
   }
@@ -129,17 +166,17 @@ export function runBacktest(
     valued: points.length,
     skipped,
     overall: { rules: mape(as('rules')), v2: mape(as('v2')) },
-    transactionsOnly: {
-      n: tx.length,
-      rules: mape(tx.map((p) => ({ actual: p.actual, predicted: p.rules }))),
-      v2: mape(tx.map((p) => ({ actual: p.actual, predicted: p.v2 }))),
-    },
+    transactionsOnly: stats(tx),
+    bySegment: [...new Set(tx.map((p) => p.segment))]
+      .sort()
+      .map((segment) => ({ segment, ...stats(tx.filter((p) => p.segment === segment)) })),
     byModel: rulesBy.map((g) => ({
       group: g.group,
       n: g.n,
       rules: g.mape,
       v2: v2By.get(g.group)!,
     })),
+    cutoff,
     points,
   };
 }

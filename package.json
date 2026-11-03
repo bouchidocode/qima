@@ -18,7 +18,10 @@
     "listings:import": "pnpm --filter @qima/scripts listings:import",
     "backtest": "pnpm --filter @qima/scripts backtest",
     "calibrate": "pnpm --filter @qima/scripts calibrate",
-    "catalog:coverage": "pnpm --filter @qima/scripts catalog:coverage"
+    "catalog:coverage": "pnpm --filter @qima/scripts catalog:coverage",
+    "hedonic": "pnpm --filter @qima/scripts hedonic",
+    "priority": "pnpm --filter @qima/scripts priority",
+    "version-key": "pnpm --filter @qima/scripts version-key"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

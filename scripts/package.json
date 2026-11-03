@@ -12,7 +12,10 @@
     "listings:import": "tsx src/listings-import.ts",
     "backtest": "tsx src/backtest.ts",
     "calibrate": "tsx src/calibrate.ts",
-    "catalog:coverage": "tsx src/catalog-coverage.ts"
+    "catalog:coverage": "tsx src/catalog-coverage.ts",
+    "hedonic": "tsx src/hedonic-report.ts",
+    "priority": "tsx src/priority-report.ts",
+    "version-key": "tsx src/version-key-report.ts"
   },
   "dependencies": {
     "@qima/db": "workspace:*",

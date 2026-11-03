@@ -14,3 +14,6 @@ reports/
 data/listings/*
 !data/listings/TEMPLATE.csv
 !data/listings/README.md
+data/benchmarks/*
+!data/benchmarks/README.md
+data/market/registry.csv
