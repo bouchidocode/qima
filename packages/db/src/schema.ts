@@ -7,9 +7,12 @@ import {
   BRAND_TIERS,
   FUELS,
   GEARBOXES,
+  MA_NEW,
+  MA_STATUSES,
   ORIGINS,
   PRICE_TYPES,
   SEGMENTS,
+  SIZE_CLASSES,
   TRANSACTION_TYPES,
 } from '@qima/shared';
 import { sql } from 'drizzle-orm';
@@ -37,6 +40,9 @@ export const segmentEnum = pgEnum('segment', SEGMENTS);
 export const brandTierEnum = pgEnum('brand_tier', BRAND_TIERS);
 export const originEnum = pgEnum('origin', ORIGINS);
 export const priceTypeEnum = pgEnum('price_type', PRICE_TYPES);
+export const maStatusEnum = pgEnum('ma_status', MA_STATUSES);
+export const maNewEnum = pgEnum('ma_new', MA_NEW);
+export const sizeClassEnum = pgEnum('size_class', SIZE_CLASSES);
 export const accidentEnum = pgEnum('accident_history', ACCIDENT_HISTORY);
 export const transactionTypeEnum = pgEnum('transaction_type', TRANSACTION_TYPES);
 
@@ -49,6 +55,11 @@ export const makes = pgTable('makes', {
   name: text('name').notNull(),
   slug: text('slug').notNull().unique(),
   brandTier: brandTierEnum('brand_tier').notNull(),
+  // Reference catalog (data/reference): null for makes only known from priced seeds.
+  country: text('country'),
+  /** Tier as written in the reference (includes `luxury`); `brand_tier` is the engine's. */
+  referenceTier: text('reference_tier'),
+  maStatus: maStatusEnum('ma_status'),
 });
 
 export const models = pgTable(
@@ -60,6 +71,14 @@ export const models = pgTable(
       .references(() => makes.id),
     name: text('name').notNull(),
     slug: text('slug').notNull(),
+    // Reference catalog (data/reference). Years are global production years.
+    body: bodyEnum('body'),
+    sizeClass: sizeClassEnum('size_class'),
+    yearStart: integer('year_start'),
+    yearEnd: integer('year_end'),
+    fuels: fuelEnum('fuels').array(),
+    /** Sold new in Morocco today. */
+    maNew: maNewEnum('ma_new'),
   },
   (t) => [uniqueIndex('models_make_slug_uq').on(t.makeId, t.slug)],
 );
@@ -75,6 +94,8 @@ export const generations = pgTable(
     yearStart: integer('year_start').notNull(),
     /** Null while the generation is still sold new. */
     yearEnd: integer('year_end'),
+    /** Chassis code (e.g. L52, Mk7), from the reference catalog. */
+    code: text('code'),
   },
   (t) => [uniqueIndex('generations_model_name_uq').on(t.modelId, t.name)],
 );

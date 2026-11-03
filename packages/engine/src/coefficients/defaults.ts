@@ -9,7 +9,7 @@ import { coefficientSetSchema, type CoefficientSet } from './schema';
  * and is used by tests.
  */
 export const DEFAULT_COEFFICIENTS: CoefficientSet = coefficientSetSchema.parse({
-  version: 'v2.0-assumptions',
+  version: 'v2.1-assumptions',
   // Morocco-tuned: lower than typical EU curves (high demand under 100k MAD).
   depreciation: {
     A: { firstYearDrop: 0.12, annualRate: 0.08, floor: 0.15 },
@@ -20,7 +20,13 @@ export const DEFAULT_COEFFICIENTS: CoefficientSet = coefficientSetSchema.parse({
     LCV: { firstYearDrop: 0.08, annualRate: 0.06, floor: 0.2 },
   },
   brandTierAnnualRateMultiplier: { budget: 0.9, mainstream: 1, premium: 1.2 },
-  expectedKmPerYear: { petrol: 15_000, diesel: 22_000, hybrid: 15_000, electric: 12_000 },
+  expectedKmPerYear: {
+    petrol: 15_000,
+    diesel: 22_000,
+    hybrid: 15_000,
+    phev: 15_000,
+    electric: 12_000,
+  },
   mileage: { penaltyPer10kAbove: 0.015, bonusPer10kBelow: 0.01, min: 0.7, max: 1.1 },
   condition: {
     body: { excellent: 1.03, good: 1, fair: 0.94, poor: 0.85 },

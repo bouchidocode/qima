@@ -4,7 +4,11 @@ import type { CatalogMakeLike } from './types';
 
 export type NormalizeResult =
   | { versionId: string; matchedBy: 'only-candidate' | 'version-text' }
-  | { versionId: null; reason: 'unknown-make' | 'unknown-model' | 'no-version' | 'ambiguous' };
+  | {
+      versionId: null;
+      /** `not-priced`: the model is in the reference catalog but has no priced version yet. */
+      reason: 'unknown-make' | 'unknown-model' | 'not-priced' | 'no-version' | 'ambiguous';
+    };
 
 /** Words that distinguish variants within a model: present on one side only → mismatch. */
 const VARIANT_WORDS = ['stepway'];
@@ -28,6 +32,7 @@ export function normalizeListing(
     make.models.find((m) => m.slug === modelText || slugify(m.name) === modelText) ??
     make.models.find((m) => modelText.split('-').includes(m.slug));
   if (!model) return { versionId: null, reason: 'unknown-model' };
+  if (model.versions.length === 0) return { versionId: null, reason: 'not-priced' };
 
   const text = `${record.model} ${record.version ?? ''}`;
   const words = new Set(tokens(text));

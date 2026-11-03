@@ -1,8 +1,7 @@
 import { createDb } from '@qima/db';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { ensureCoefficients, importCatalog } from './import';
-import { checkSeed } from './seed';
+import { moroccoDate } from './dates';
+import { ensureCoefficients, importCatalog, importReference } from './import';
+import { loadSeedFiles } from './seed-files';
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -10,22 +9,30 @@ if (!url) {
   process.exit(1);
 }
 
-const seedDir = fileURLToPath(new URL('../../data/seed/', import.meta.url));
-const read = (name: string) => readFileSync(seedDir + name, 'utf8');
-const report = checkSeed(read('catalog_versions.csv'), read('new_prices.csv'));
-if (report.errors.length > 0) {
-  console.error('Seed CSVs are invalid, run `pnpm seed:check`.');
+const { seed, reference, errors } = loadSeedFiles();
+if (errors.length > 0) {
+  console.error('Seed or reference CSVs are invalid, run `pnpm seed:check`.');
   process.exit(1);
 }
 
 const { db, close } = createDb(url, { max: 1 });
 try {
   const result = await db.transaction(async (tx) => ({
-    catalog: await importCatalog(tx, report.versions, report.prices),
+    // Reference first: the priced seed then wins on shared fields.
+    reference: await importReference(
+      tx,
+      reference,
+      seed.versions,
+      Number(moroccoDate().slice(0, 4)),
+    ),
+    catalog: await importCatalog(tx, seed.versions, seed.prices),
     coefficients: await ensureCoefficients(tx),
   }));
   console.log(
-    `Imported ${result.catalog.versions} versions and ${result.catalog.prices} new prices.`,
+    `Reference: ${result.reference.makes} makes, ${result.reference.models} models, ${result.reference.generations} new generations.`,
+  );
+  console.log(
+    `Priced catalog: ${result.catalog.versions} versions and ${result.catalog.prices} new prices.`,
   );
   console.log(
     `Active coefficients: ${result.coefficients.version}` +

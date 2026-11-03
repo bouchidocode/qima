@@ -1,0 +1,732 @@
+make_slug,slug,name,body,segment,year_start,year_end,fuels,ma_new
+dacia,logan,Logan,sedan,B,2004,,essence;diesel,yes
+dacia,logan-mcv,Logan MCV,wagon,B,2006,2020,essence;diesel,no
+dacia,sandero,Sandero,hatch,B,2008,,essence;diesel,yes
+dacia,sandero-stepway,Sandero Stepway,hatch,B,2009,,essence;diesel,yes
+dacia,duster,Duster,suv,C,2010,,essence;diesel;hybride,yes
+dacia,bigster,Bigster,suv,C,2025,,essence;hybride,unverified
+dacia,lodgy,Lodgy,mpv,C,2012,2022,essence;diesel,no
+dacia,dokker,Dokker,mpv,C,2012,2021,essence;diesel,no
+dacia,dokker-van,Dokker Van,van,C,2012,2021,diesel,no
+dacia,jogger,Jogger,mpv,C,2021,,essence;hybride,yes
+dacia,spring,Spring,city,A,2021,,electrique,unverified
+renault,r4,R4,hatch,B,1961,1994,essence,no
+renault,super-5,Super 5,hatch,B,1984,1996,essence;diesel,no
+renault,r9,R9,sedan,C,1981,1989,essence;diesel,no
+renault,r19,R19,hatch,C,1988,2000,essence;diesel,no
+renault,r21,R21,sedan,D,1986,1995,essence;diesel,no
+renault,twingo,Twingo,city,A,1993,2024,essence;electrique,no
+renault,clio,Clio,hatch,B,1990,,essence;diesel;hybride,yes
+renault,clio-classic-symbol-thalia,Clio Classic / Symbol / Thalia,sedan,B,1999,2013,essence;diesel,no
+renault,express,Express,van,B,2021,,diesel;essence,yes
+renault,kangoo,Kangoo,mpv,C,1997,,diesel;essence;electrique,yes
+renault,kangoo-van,Kangoo Van,van,C,1997,,diesel;essence;electrique,yes
+renault,megane,Megane,hatch,C,1995,2024,essence;diesel;hybride,no
+renault,megane-e-tech,Megane E-Tech,suv,C,2022,,electrique,unverified
+renault,fluence,Fluence,sedan,C,2009,2017,essence;diesel,no
+renault,scenic,Scenic,mpv,C,1996,,essence;diesel;electrique,unverified
+renault,captur,Captur,suv,B,2013,,essence;diesel;hybride,yes
+renault,kadjar,Kadjar,suv,C,2015,2022,essence;diesel,no
+renault,austral,Austral,suv,C,2022,,essence;hybride,yes
+renault,arkana,Arkana,suv,C,2019,,essence;hybride,yes
+renault,symbioz,Symbioz,suv,C,2024,,hybride,unverified
+renault,rafale,Rafale,suv,D,2024,,hybride;phev,unverified
+renault,laguna,Laguna,sedan,D,1994,2015,essence;diesel,no
+renault,latitude,Latitude,sedan,D,2010,2015,essence;diesel,no
+renault,talisman,Talisman,sedan,D,2015,2022,essence;diesel,no
+renault,koleos,Koleos,suv,D,2008,,essence;diesel;hybride,yes
+renault,espace,Espace,mpv,D,1984,,essence;diesel;hybride,unverified
+renault,zoe,Zoe,city,B,2012,2024,electrique,no
+renault,trafic,Trafic,van,D,1980,,diesel,yes
+renault,master,Master,van,E,1980,,diesel,yes
+peugeot,104,104,hatch,A,1972,1988,essence,no
+peugeot,106,106,hatch,A,1991,2003,essence;diesel,no
+peugeot,205,205,hatch,B,1983,1998,essence;diesel,no
+peugeot,206,206,hatch,B,1998,2012,essence;diesel,no
+peugeot,206-plus,206+,hatch,B,2009,2013,essence;diesel,no
+peugeot,207,207,hatch,B,2006,2014,essence;diesel,no
+peugeot,208,208,hatch,B,2012,,essence;diesel;electrique,yes
+peugeot,301,301,sedan,B,2012,2022,essence;diesel,no
+peugeot,305,305,sedan,C,1977,1989,essence;diesel,no
+peugeot,306,306,hatch,C,1993,2002,essence;diesel,no
+peugeot,307,307,hatch,C,2001,2008,essence;diesel,no
+peugeot,308,308,hatch,C,2007,,essence;diesel;hybride;phev;electrique,yes
+peugeot,309,309,hatch,C,1985,1993,essence;diesel,no
+peugeot,405,405,sedan,D,1987,1997,essence;diesel,no
+peugeot,406,406,sedan,D,1995,2004,essence;diesel,no
+peugeot,407,407,sedan,D,2004,2011,essence;diesel,no
+peugeot,408,408,sedan,C,2010,,essence;hybride;phev,yes
+peugeot,504,504,sedan,D,1968,2005,essence;diesel,no
+peugeot,505,505,sedan,D,1979,1992,essence;diesel,no
+peugeot,508,508,sedan,D,2010,,essence;diesel;phev,yes
+peugeot,607,607,sedan,E,1999,2010,essence;diesel,no
+peugeot,1007,1007,city,B,2005,2009,essence;diesel,no
+peugeot,2008,2008,suv,B,2013,,essence;diesel;hybride;electrique,yes
+peugeot,3008,3008,suv,C,2009,,essence;diesel;hybride;phev;electrique,yes
+peugeot,4007,4007,suv,D,2007,2012,diesel,no
+peugeot,5008,5008,suv,D,2009,,essence;diesel;hybride;phev;electrique,yes
+peugeot,bipper,Bipper,van,B,2008,2017,diesel,no
+peugeot,partner,Partner,van,C,1996,,diesel;essence;electrique,yes
+peugeot,rifter,Rifter,mpv,C,2018,,diesel;essence;electrique,yes
+peugeot,expert,Expert,van,D,1995,,diesel;electrique,yes
+peugeot,boxer,Boxer,van,E,1994,,diesel,yes
+peugeot,landtrek,Landtrek,pickup,D,2020,,diesel,yes
+citroen,ax,AX,hatch,A,1986,1998,essence;diesel,no
+citroen,zx,ZX,hatch,C,1991,1998,essence;diesel,no
+citroen,saxo,Saxo,hatch,B,1996,2003,essence;diesel,no
+citroen,xsara,Xsara,hatch,C,1997,2006,essence;diesel,no
+citroen,xsara-picasso,Xsara Picasso,mpv,C,1999,2012,essence;diesel,no
+citroen,xantia,Xantia,sedan,D,1993,2001,essence;diesel,no
+citroen,c1,C1,city,A,2005,2022,essence,no
+citroen,c2,C2,hatch,B,2003,2009,essence;diesel,no
+citroen,c3,C3,hatch,B,2002,,essence;diesel;hybride;electrique,yes
+citroen,c3-picasso,C3 Picasso,mpv,B,2008,2017,essence;diesel,no
+citroen,c3-aircross,C3 Aircross,suv,B,2017,,essence;diesel;hybride;electrique,yes
+citroen,c-elysee,C-Elysée,sedan,B,2012,2023,essence;diesel,no
+citroen,c4,C4,hatch,C,2004,,essence;diesel;hybride;electrique,yes
+citroen,c4-x,C4 X,sedan,C,2022,,essence;electrique,unverified
+citroen,c4-picasso-spacetourer,C4 Picasso / SpaceTourer,mpv,C,2006,2022,essence;diesel,no
+citroen,c5,C5,sedan,D,2001,2017,essence;diesel,no
+citroen,c5-x,C5 X,sedan,D,2021,,essence;phev,unverified
+citroen,c5-aircross,C5 Aircross,suv,C,2018,,essence;diesel;hybride;phev;electrique,yes
+citroen,berlingo,Berlingo,van,C,1996,,diesel;essence;electrique,yes
+citroen,jumpy,Jumpy,van,D,1995,,diesel;electrique,yes
+citroen,jumper,Jumper,van,E,1994,,diesel,yes
+citroen,ami,Ami,city,A,2020,,electrique,unverified
+ds,ds-3,DS 3,hatch,B,2009,2019,essence;diesel,no
+ds,ds-3-crossback-ds-3,DS 3 Crossback / DS 3,suv,B,2019,,essence;diesel;electrique,yes
+ds,ds-4,DS 4,hatch,C,2011,,essence;diesel;phev,yes
+ds,ds-5,DS 5,hatch,D,2011,2018,essence;diesel,no
+ds,ds-7,DS 7,suv,D,2017,,essence;diesel;phev,yes
+ds,ds-9,DS 9,sedan,E,2020,2025,essence;phev,no
+alpine,a110,A110,coupe,S,2017,,essence,yes
+alpine,a290,A290,city,B,2024,,electrique,unverified
+opel,kadett,Kadett,hatch,C,1962,1991,essence;diesel,no
+opel,corsa,Corsa,hatch,B,1982,,essence;diesel;electrique,yes
+opel,astra,Astra,hatch,C,1991,,essence;diesel;phev;electrique,yes
+opel,vectra,Vectra,sedan,D,1988,2008,essence;diesel,no
+opel,insignia,Insignia,sedan,D,2008,2022,essence;diesel,no
+opel,meriva,Meriva,mpv,B,2003,2017,essence;diesel,no
+opel,zafira,Zafira,mpv,C,1999,2019,essence;diesel,no
+opel,mokka,Mokka,suv,B,2012,,essence;diesel;electrique,yes
+opel,crossland,Crossland,suv,B,2017,2024,essence;diesel,no
+opel,frontera,Frontera,suv,B,2024,,hybride;electrique,unverified
+opel,grandland,Grandland,suv,C,2017,,essence;diesel;hybride;phev;electrique,yes
+opel,combo,Combo,van,C,1994,,diesel;essence;electrique,yes
+opel,vivaro,Vivaro,van,D,2001,,diesel;electrique,yes
+opel,movano,Movano,van,E,1998,,diesel,yes
+fiat,uno,Uno,hatch,B,1983,2013,essence;diesel,no
+fiat,punto,Punto,hatch,B,1993,2018,essence;diesel,no
+fiat,palio,Palio,hatch,B,1996,2017,essence;diesel,no
+fiat,siena,Siena,sedan,B,1997,2016,essence;diesel,no
+fiat,albea,Albea,sedan,B,2002,2012,essence;diesel,no
+fiat,linea,Linea,sedan,C,2007,2018,essence;diesel,no
+fiat,bravo,Bravo,hatch,C,2007,2014,essence;diesel,no
+fiat,panda,Panda,city,A,1980,,essence;hybride,yes
+fiat,grande-panda,Grande Panda,hatch,B,2025,,essence;hybride;electrique,unverified
+fiat,500,500,city,A,2007,,essence;hybride;electrique,yes
+fiat,500x,500X,suv,B,2014,2024,essence;diesel,no
+fiat,500l,500L,mpv,B,2012,2022,essence;diesel,no
+fiat,600,600,suv,B,2023,,essence;hybride;electrique,unverified
+fiat,tipo,Tipo,sedan,C,2015,2025,essence;diesel,no
+fiat,doblo,Doblo,van,C,2000,,diesel;essence,yes
+fiat,fiorino,Fiorino,van,B,1977,,diesel;essence,yes
+fiat,qubo,Qubo,mpv,B,2008,2020,diesel;essence,no
+fiat,ducato,Ducato,van,E,1981,,diesel,yes
+fiat,strada,Strada,pickup,B,1996,,essence;diesel,unverified
+fiat,fullback,Fullback,pickup,D,2016,2019,diesel,no
+abarth,500-595-695,500 / 595 / 695,city,A,2008,2024,essence,no
+abarth,500e,500e,city,A,2023,,electrique,unverified
+abarth,600e,600e,suv,B,2024,,electrique,unverified
+alfa-romeo,147,147,hatch,C,2000,2010,essence;diesel,no
+alfa-romeo,156,156,sedan,D,1997,2007,essence;diesel,no
+alfa-romeo,159,159,sedan,D,2005,2011,essence;diesel,no
+alfa-romeo,mito,MiTo,hatch,B,2008,2018,essence;diesel,no
+alfa-romeo,giulietta,Giulietta,hatch,C,2010,2020,essence;diesel,no
+alfa-romeo,giulia,Giulia,sedan,D,2016,,essence;diesel,yes
+alfa-romeo,stelvio,Stelvio,suv,D,2016,,essence;diesel,yes
+alfa-romeo,tonale,Tonale,suv,C,2022,,hybride;phev,yes
+alfa-romeo,junior,Junior,suv,B,2024,,hybride;electrique,unverified
+lancia,ypsilon,Ypsilon,city,B,1995,,essence;hybride;electrique,no
+lancia,delta,Delta,hatch,C,1979,2014,essence;diesel,no
+lancia,musa,Musa,mpv,B,2004,2012,essence;diesel,no
+jeep,wrangler,Wrangler,suv,D,1986,,essence;diesel;phev,yes
+jeep,cherokee,Cherokee,suv,D,1974,2023,essence;diesel,no
+jeep,grand-cherokee,Grand Cherokee,suv,E,1992,,essence;diesel;phev,yes
+jeep,compass,Compass,suv,C,2006,,essence;diesel;hybride;phev,yes
+jeep,renegade,Renegade,suv,B,2014,,essence;diesel;phev,yes
+jeep,avenger,Avenger,suv,B,2022,,essence;hybride;electrique,yes
+jeep,gladiator,Gladiator,pickup,E,2019,,essence;diesel,unverified
+volkswagen,golf,Golf,hatch,C,1974,,essence;diesel;hybride;phev,yes
+volkswagen,polo,Polo,hatch,B,1975,,essence;diesel,yes
+volkswagen,jetta,Jetta,sedan,C,1979,,essence;diesel,yes
+volkswagen,bora,Bora,sedan,C,1998,2005,essence;diesel,no
+volkswagen,passat,Passat,sedan,D,1973,,essence;diesel;phev,yes
+volkswagen,passat-cc-cc,Passat CC / CC,sedan,D,2008,2016,essence;diesel,no
+volkswagen,arteon,Arteon,sedan,D,2017,2024,essence;diesel,no
+volkswagen,beetle-coccinelle,Beetle / Coccinelle,hatch,C,1997,2019,essence;diesel,no
+volkswagen,scirocco,Scirocco,coupe,C,2008,2017,essence;diesel,no
+volkswagen,up,Up,city,A,2011,2023,essence;electrique,no
+volkswagen,touran,Touran,mpv,C,2003,2025,essence;diesel,no
+volkswagen,sharan,Sharan,mpv,D,1995,2022,essence;diesel,no
+volkswagen,t-cross,T-Cross,suv,B,2019,,essence,yes
+volkswagen,taigo,Taigo,suv,B,2021,,essence,yes
+volkswagen,t-roc,T-Roc,suv,C,2017,,essence;diesel;hybride,yes
+volkswagen,tiguan,Tiguan,suv,C,2007,,essence;diesel;hybride;phev,yes
+volkswagen,tiguan-allspace,Tiguan Allspace,suv,D,2017,2024,essence;diesel,no
+volkswagen,touareg,Touareg,suv,E,2002,,essence;diesel;phev,yes
+volkswagen,id-3,ID.3,hatch,C,2019,,electrique,unverified
+volkswagen,id-4,ID.4,suv,C,2020,,electrique,unverified
+volkswagen,caddy,Caddy,van,C,1980,,diesel;essence,yes
+volkswagen,transporter-multivan,Transporter / Multivan,van,D,1950,,diesel;phev,yes
+volkswagen,crafter,Crafter,van,E,2006,,diesel,yes
+volkswagen,amarok,Amarok,pickup,D,2010,,diesel,yes
+skoda,fabia,Fabia,hatch,B,1999,,essence;diesel,yes
+skoda,rapid,Rapid,sedan,C,2012,2019,essence;diesel,no
+skoda,scala,Scala,hatch,C,2019,,essence,yes
+skoda,octavia,Octavia,sedan,C,1996,,essence;diesel;phev,yes
+skoda,superb,Superb,sedan,D,2001,,essence;diesel;phev,yes
+skoda,yeti,Yeti,suv,C,2009,2017,essence;diesel,no
+skoda,kamiq,Kamiq,suv,B,2019,,essence,yes
+skoda,karoq,Karoq,suv,C,2017,,essence;diesel,yes
+skoda,kodiaq,Kodiaq,suv,D,2016,,essence;diesel;phev,yes
+skoda,enyaq,Enyaq,suv,C,2020,,electrique,unverified
+skoda,elroq,Elroq,suv,C,2024,,electrique,unverified
+seat,ibiza,Ibiza,hatch,B,1984,,essence;diesel,yes
+seat,cordoba,Cordoba,sedan,B,1993,2009,essence;diesel,no
+seat,leon,Leon,hatch,C,1999,,essence;diesel;phev,yes
+seat,toledo,Toledo,sedan,C,1991,2019,essence;diesel,no
+seat,altea,Altea,mpv,C,2004,2015,essence;diesel,no
+seat,alhambra,Alhambra,mpv,D,1996,2020,essence;diesel,no
+seat,arona,Arona,suv,B,2017,,essence,yes
+seat,ateca,Ateca,suv,C,2016,,essence;diesel,yes
+seat,tarraco,Tarraco,suv,D,2018,2024,essence;diesel,no
+cupra,formentor,Formentor,suv,C,2020,,essence;phev,yes
+cupra,leon,Leon,hatch,C,2020,,essence;phev,yes
+cupra,ateca,Ateca,suv,C,2018,2024,essence,no
+cupra,born,Born,hatch,C,2021,,electrique,unverified
+cupra,terramar,Terramar,suv,C,2024,,essence;hybride;phev,yes
+cupra,tavascan,Tavascan,suv,C,2024,,electrique,unverified
+audi,80,80,sedan,D,1966,1996,essence;diesel,no
+audi,100,100,sedan,E,1968,1994,essence;diesel,no
+audi,a1,A1,hatch,B,2010,,essence,yes
+audi,a2,A2,hatch,B,1999,2005,essence;diesel,no
+audi,a3,A3,hatch,C,1996,,essence;diesel;phev,yes
+audi,a4,A4,sedan,D,1994,2024,essence;diesel,no
+audi,a5,A5,coupe,D,2007,,essence;diesel,yes
+audi,a6,A6,sedan,E,1994,,essence;diesel;phev;electrique,yes
+audi,a7,A7,sedan,E,2010,,essence;diesel,yes
+audi,a8,A8,sedan,F,1994,,essence;diesel;phev,yes
+audi,q2,Q2,suv,B,2016,,essence;diesel,yes
+audi,q3,Q3,suv,C,2011,,essence;diesel;phev,yes
+audi,q4-e-tron,Q4 e-tron,suv,C,2021,,electrique,unverified
+audi,q5,Q5,suv,D,2008,,essence;diesel;phev,yes
+audi,q6-e-tron,Q6 e-tron,suv,D,2024,,electrique,unverified
+audi,q7,Q7,suv,E,2005,,essence;diesel;phev,yes
+audi,q8,Q8,suv,E,2018,,essence;diesel,yes
+audi,e-tron-q8-e-tron,e-tron / Q8 e-tron,suv,E,2018,2025,electrique,no
+audi,tt,TT,coupe,S,1998,2023,essence,no
+audi,r8,R8,coupe,S,2006,2024,essence,no
+porsche,911,911,coupe,S,1964,,essence;hybride,yes
+porsche,718-boxster-cayman,718 Boxster / Cayman,cabrio,S,1996,,essence,yes
+porsche,cayenne,Cayenne,suv,E,2002,,essence;phev,yes
+porsche,macan,Macan,suv,D,2014,,essence;electrique,yes
+porsche,panamera,Panamera,sedan,F,2009,,essence;phev,yes
+porsche,taycan,Taycan,sedan,F,2019,,electrique,yes
+bmw,serie-1,Série 1,hatch,C,2004,,essence;diesel,yes
+bmw,serie-2,Série 2,coupe,C,2014,,essence;diesel,yes
+bmw,serie-2-active-gran-tourer,Série 2 Active/Gran Tourer,mpv,C,2014,,essence;diesel;phev,yes
+bmw,serie-3,Série 3,sedan,D,1975,,essence;diesel;phev,yes
+bmw,serie-4,Série 4,coupe,D,2013,,essence;diesel,yes
+bmw,serie-5,Série 5,sedan,E,1972,,essence;diesel;phev;electrique,yes
+bmw,serie-6,Série 6,coupe,E,1976,2023,essence;diesel,no
+bmw,serie-7,Série 7,sedan,F,1977,,essence;diesel;phev;electrique,yes
+bmw,serie-8,Série 8,coupe,F,1989,,essence,yes
+bmw,x1,X1,suv,C,2009,,essence;diesel;phev;electrique,yes
+bmw,x2,X2,suv,C,2017,,essence;diesel;electrique,yes
+bmw,x3,X3,suv,D,2003,,essence;diesel;phev,yes
+bmw,x4,X4,suv,D,2014,,essence;diesel,yes
+bmw,x5,X5,suv,E,1999,,essence;diesel;phev,yes
+bmw,x6,X6,suv,E,2008,,essence;diesel,yes
+bmw,x7,X7,suv,F,2018,,essence;diesel,yes
+bmw,xm,XM,suv,F,2022,,phev,unverified
+bmw,z4,Z4,cabrio,S,2002,,essence,yes
+bmw,i4,i4,sedan,D,2021,,electrique,yes
+bmw,i5,i5,sedan,E,2023,,electrique,unverified
+bmw,i7,i7,sedan,F,2022,,electrique,unverified
+bmw,ix,iX,suv,E,2021,,electrique,yes
+bmw,ix1,iX1,suv,C,2022,,electrique,unverified
+bmw,ix3,iX3,suv,D,2020,,electrique,unverified
+mini,cooper-3-5-portes,Cooper (3/5 portes),hatch,B,2001,,essence;diesel;electrique,yes
+mini,cabrio,Cabrio,cabrio,B,2004,,essence,yes
+mini,clubman,Clubman,wagon,C,2007,2024,essence;diesel,no
+mini,countryman,Countryman,suv,C,2010,,essence;diesel;phev;electrique,yes
+mini,paceman,Paceman,suv,C,2012,2016,essence;diesel,no
+mini,aceman,Aceman,suv,B,2024,,electrique,unverified
+mercedes-benz,w123-200d-240d-300d,W123 (200D / 240D / 300D),sedan,E,1976,1986,diesel;essence,no
+mercedes-benz,190-w201,190 (W201),sedan,D,1982,1993,essence;diesel,no
+mercedes-benz,classe-a,Classe A,hatch,C,1997,,essence;diesel;phev,yes
+mercedes-benz,classe-a-berline,Classe A Berline,sedan,C,2018,,essence;diesel,yes
+mercedes-benz,classe-b,Classe B,mpv,C,2005,,essence;diesel;phev,yes
+mercedes-benz,classe-c,Classe C,sedan,D,1993,,essence;diesel;phev,yes
+mercedes-benz,classe-e,Classe E,sedan,E,1993,,essence;diesel;phev,yes
+mercedes-benz,classe-s,Classe S,sedan,F,1972,,essence;diesel;phev,yes
+mercedes-benz,cla,CLA,sedan,C,2013,,essence;diesel;electrique,yes
+mercedes-benz,clk,CLK,coupe,D,1997,2010,essence;diesel,no
+mercedes-benz,cls,CLS,sedan,E,2004,2023,essence;diesel,no
+mercedes-benz,gla,GLA,suv,C,2013,,essence;diesel;phev,yes
+mercedes-benz,glb,GLB,suv,C,2019,,essence;diesel,yes
+mercedes-benz,glc,GLC,suv,D,2015,,essence;diesel;phev,yes
+mercedes-benz,glk,GLK,suv,D,2008,2015,essence;diesel,no
+mercedes-benz,ml-gle,ML / GLE,suv,E,1997,,essence;diesel;phev,yes
+mercedes-benz,gl-gls,GL / GLS,suv,F,2006,,essence;diesel,yes
+mercedes-benz,classe-g,Classe G,suv,F,1979,,essence;diesel;electrique,yes
+mercedes-benz,classe-x,Classe X,pickup,D,2017,2020,diesel,no
+mercedes-benz,slk-slc,SLK / SLC,cabrio,S,1996,2020,essence,no
+mercedes-benz,sl,SL,cabrio,S,1954,,essence,yes
+mercedes-benz,amg-gt,AMG GT,coupe,S,2014,,essence,yes
+mercedes-benz,eqa,EQA,suv,C,2021,,electrique,unverified
+mercedes-benz,eqb,EQB,suv,C,2021,,electrique,unverified
+mercedes-benz,eqc,EQC,suv,D,2019,2024,electrique,no
+mercedes-benz,eqe,EQE,sedan,E,2022,,electrique,unverified
+mercedes-benz,eqs,EQS,sedan,F,2021,,electrique,unverified
+mercedes-benz,citan,Citan,van,C,2012,,diesel;essence,yes
+mercedes-benz,vito-classe-v,Vito / Classe V,van,D,1996,,diesel;electrique,yes
+mercedes-benz,sprinter,Sprinter,van,E,1995,,diesel,yes
+smart,fortwo,Fortwo,city,A,1998,2024,essence;electrique,no
+smart,forfour,Forfour,city,A,2004,2021,essence;electrique,no
+smart,1,#1,suv,B,2022,,electrique,unverified
+smart,3,#3,suv,C,2023,,electrique,unverified
+ford,escort,Escort,hatch,C,1968,2004,essence;diesel,no
+ford,ka,Ka,city,A,1996,2020,essence,no
+ford,fiesta,Fiesta,hatch,B,1976,2023,essence;diesel,no
+ford,fusion,Fusion,mpv,B,2002,2012,essence;diesel,no
+ford,focus,Focus,hatch,C,1998,2025,essence;diesel,no
+ford,c-max,C-Max,mpv,C,2003,2019,essence;diesel,no
+ford,mondeo,Mondeo,sedan,D,1993,2022,essence;diesel;hybride,no
+ford,s-max,S-Max,mpv,D,2006,2023,essence;diesel;hybride,no
+ford,galaxy,Galaxy,mpv,D,1995,2023,diesel,no
+ford,ecosport,EcoSport,suv,B,2003,2022,essence;diesel,no
+ford,puma,Puma,suv,B,2019,,essence;hybride;electrique,yes
+ford,kuga,Kuga,suv,C,2008,,essence;diesel;hybride;phev,yes
+ford,territory,Territory,suv,C,2018,,essence;hybride,unverified
+ford,edge,Edge,suv,D,2006,2024,diesel,no
+ford,explorer,Explorer,suv,E,1990,,essence;phev;electrique,unverified
+ford,bronco,Bronco,suv,D,2021,,essence,unverified
+ford,mustang,Mustang,coupe,S,1964,,essence,yes
+ford,mustang-mach-e,Mustang Mach-E,suv,D,2020,,electrique,unverified
+ford,ranger,Ranger,pickup,D,1998,,diesel;phev,yes
+ford,transit-connect-tourneo-connect,Transit Connect / Tourneo Connect,van,C,2002,,diesel;essence,yes
+ford,transit-custom,Transit Custom,van,D,2012,,diesel;phev;electrique,yes
+ford,transit,Transit,van,E,1965,,diesel,yes
+land-rover,defender,Defender,suv,E,1983,,diesel;essence;phev,yes
+land-rover,discovery,Discovery,suv,E,1989,,diesel;essence,yes
+land-rover,discovery-sport,Discovery Sport,suv,D,2014,,diesel;essence;phev,yes
+land-rover,freelander,Freelander,suv,C,1997,2014,diesel;essence,no
+land-rover,range-rover,Range Rover,suv,F,1970,,diesel;essence;phev,yes
+land-rover,range-rover-sport,Range Rover Sport,suv,E,2005,,diesel;essence;phev,yes
+land-rover,range-rover-velar,Range Rover Velar,suv,D,2017,,diesel;essence;phev,yes
+land-rover,range-rover-evoque,Range Rover Evoque,suv,C,2011,,diesel;essence;phev,yes
+jaguar,x-type,X-Type,sedan,D,2001,2009,essence;diesel,no
+jaguar,s-type,S-Type,sedan,E,1999,2008,essence;diesel,no
+jaguar,xe,XE,sedan,D,2015,2024,essence;diesel,no
+jaguar,xf,XF,sedan,E,2007,2024,essence;diesel,no
+jaguar,xj,XJ,sedan,F,1968,2019,essence;diesel,no
+jaguar,f-type,F-Type,coupe,S,2013,2024,essence,no
+jaguar,e-pace,E-Pace,suv,C,2017,2024,essence;diesel;phev,no
+jaguar,f-pace,F-Pace,suv,D,2016,,essence;diesel;phev,yes
+jaguar,i-pace,I-Pace,suv,D,2018,2024,electrique,no
+volvo,s40,S40,sedan,C,1995,2012,essence;diesel,no
+volvo,s60,S60,sedan,D,2000,2024,essence;diesel;phev,no
+volvo,s80,S80,sedan,E,1998,2016,essence;diesel,no
+volvo,s90,S90,sedan,E,2016,,essence;diesel;phev,yes
+volvo,v40,V40,hatch,C,1995,2019,essence;diesel,no
+volvo,v60,V60,wagon,D,2010,,essence;diesel;phev,yes
+volvo,v90,V90,wagon,E,2016,,essence;diesel;phev,yes
+volvo,xc40,XC40,suv,C,2017,,essence;diesel;phev;electrique,yes
+volvo,xc60,XC60,suv,D,2008,,essence;diesel;phev,yes
+volvo,xc90,XC90,suv,E,2002,,essence;diesel;phev,yes
+volvo,c40-ec40,C40 / EC40,suv,C,2021,,electrique,unverified
+volvo,ex30,EX30,suv,B,2023,,electrique,yes
+volvo,ex90,EX90,suv,E,2024,,electrique,unverified
+maserati,ghibli,Ghibli,sedan,E,2013,2024,essence;diesel,no
+maserati,quattroporte,Quattroporte,sedan,F,1963,2024,essence;diesel,no
+maserati,levante,Levante,suv,E,2016,2024,essence;diesel,no
+maserati,grecale,Grecale,suv,D,2022,,essence;electrique,yes
+maserati,granturismo,GranTurismo,coupe,S,2007,,essence;electrique,yes
+maserati,mc20,MC20,coupe,S,2020,,essence,yes
+rover,200-25,200 / 25,hatch,C,1984,2005,essence;diesel,no
+rover,400-45,400 / 45,sedan,C,1990,2005,essence;diesel,no
+rover,75,75,sedan,D,1998,2005,essence;diesel,no
+ferrari,california-portofino-roma,California / Portofino / Roma,coupe,S,2008,,essence,yes
+ferrari,458-488-f8,458 / 488 / F8,coupe,S,2009,2023,essence,no
+ferrari,296,296,coupe,S,2021,,phev,yes
+ferrari,sf90,SF90,coupe,S,2019,,phev,yes
+ferrari,812,812,coupe,S,2017,2024,essence,no
+ferrari,purosangue,Purosangue,suv,F,2022,,essence,yes
+lamborghini,huracan,Huracán,coupe,S,2014,2024,essence,no
+lamborghini,temerario,Temerario,coupe,S,2024,,phev,unverified
+lamborghini,aventador,Aventador,coupe,S,2011,2022,essence,no
+lamborghini,revuelto,Revuelto,coupe,S,2023,,phev,yes
+lamborghini,urus,Urus,suv,F,2018,,essence;phev,yes
+bentley,continental-gt,Continental GT,coupe,F,2003,,essence;phev,yes
+bentley,flying-spur,Flying Spur,sedan,F,2005,,essence;phev,yes
+bentley,bentayga,Bentayga,suv,F,2015,,essence;phev,yes
+rolls-royce,ghost,Ghost,sedan,F,2009,,essence,yes
+rolls-royce,phantom,Phantom,sedan,F,2003,,essence,yes
+rolls-royce,wraith,Wraith,coupe,F,2013,2023,essence,no
+rolls-royce,dawn,Dawn,cabrio,F,2015,2023,essence,no
+rolls-royce,cullinan,Cullinan,suv,F,2018,,essence,yes
+rolls-royce,spectre,Spectre,coupe,F,2023,,electrique,yes
+aston-martin,vantage,Vantage,coupe,S,2005,,essence,yes
+aston-martin,db11-db12,DB11 / DB12,coupe,S,2016,,essence,yes
+aston-martin,dbx,DBX,suv,F,2020,,essence,yes
+toyota,starlet,Starlet,hatch,B,1973,1999,essence,no
+toyota,aygo-aygo-x,Aygo / Aygo X,city,A,2005,,essence;hybride,unverified
+toyota,yaris,Yaris,hatch,B,1999,,essence;hybride,yes
+toyota,yaris-cross,Yaris Cross,suv,B,2020,,essence;hybride,yes
+toyota,corolla,Corolla,sedan,C,1966,,essence;diesel;hybride,yes
+toyota,auris-corolla-sport,Auris / Corolla Sport,hatch,C,2006,,essence;diesel;hybride,yes
+toyota,corolla-cross,Corolla Cross,suv,C,2020,,essence;hybride,yes
+toyota,c-hr,C-HR,suv,C,2016,,essence;hybride;phev,yes
+toyota,prius,Prius,hatch,C,1997,,hybride;phev,yes
+toyota,avensis,Avensis,sedan,D,1997,2018,essence;diesel,no
+toyota,camry,Camry,sedan,D,1982,,essence;hybride,unverified
+toyota,rav4,RAV4,suv,C,1994,,essence;diesel;hybride;phev,yes
+toyota,rush,Rush,suv,B,2006,,essence,unverified
+toyota,urban-cruiser,Urban Cruiser,suv,B,2024,,electrique,unverified
+toyota,fortuner,Fortuner,suv,D,2005,,diesel;essence,yes
+toyota,land-cruiser-prado,Land Cruiser Prado,suv,E,1990,,diesel;essence,yes
+toyota,land-cruiser,Land Cruiser,suv,F,1951,,diesel;essence,yes
+toyota,land-cruiser-70,Land Cruiser 70,suv,E,1984,,diesel,yes
+toyota,hilux,Hilux,pickup,D,1968,,diesel;essence,yes
+toyota,hiace,Hiace,van,D,1967,,diesel,yes
+toyota,proace,Proace,van,D,2013,,diesel;electrique,unverified
+toyota,bz4x,bZ4X,suv,C,2022,,electrique,unverified
+lexus,ct,CT,hatch,C,2010,2022,hybride,no
+lexus,lbx,LBX,suv,B,2023,,hybride,unverified
+lexus,ux,UX,suv,C,2018,,hybride;electrique,yes
+lexus,nx,NX,suv,D,2014,,hybride;phev,yes
+lexus,rx,RX,suv,E,1998,,essence;hybride;phev,yes
+lexus,lx,LX,suv,F,1995,,essence;diesel,yes
+lexus,is,IS,sedan,D,1998,,essence;hybride,yes
+lexus,es,ES,sedan,E,1989,,hybride,yes
+lexus,gs,GS,sedan,E,1993,2020,essence;hybride,no
+lexus,ls,LS,sedan,F,1989,,essence;hybride,yes
+lexus,rz,RZ,suv,D,2022,,electrique,unverified
+nissan,micra,Micra,hatch,B,1982,,essence;diesel;electrique,yes
+nissan,note,Note,mpv,B,2004,2020,essence;diesel,no
+nissan,tiida,Tiida,hatch,C,2004,2012,essence;diesel,no
+nissan,almera,Almera,sedan,C,1995,,essence;diesel,unverified
+nissan,sunny,Sunny,sedan,C,1966,,essence,unverified
+nissan,primera,Primera,sedan,D,1990,2008,essence;diesel,no
+nissan,juke,Juke,suv,B,2010,,essence;hybride,yes
+nissan,kicks,Kicks,suv,B,2016,,essence,unverified
+nissan,qashqai,Qashqai,suv,C,2006,,essence;diesel;hybride,yes
+nissan,x-trail,X-Trail,suv,D,2000,,essence;diesel;hybride,yes
+nissan,murano,Murano,suv,E,2002,2024,essence,no
+nissan,pathfinder,Pathfinder,suv,E,1985,,essence;diesel,unverified
+nissan,terrano,Terrano,suv,C,1986,2021,diesel;essence,no
+nissan,patrol,Patrol,suv,F,1951,,essence;diesel,yes
+nissan,leaf,Leaf,hatch,C,2010,,electrique,unverified
+nissan,pick-up-np300-d22,Pick-up / NP300 (D22),pickup,D,1997,2015,diesel,no
+nissan,navara,Navara,pickup,D,2004,,diesel,yes
+mitsubishi,colt,Colt,hatch,B,1962,2013,essence;diesel,no
+mitsubishi,space-star-mirage,Space Star / Mirage,city,A,2012,,essence,yes
+mitsubishi,attrage,Attrage,sedan,B,2013,,essence,unverified
+mitsubishi,lancer,Lancer,sedan,C,1973,2017,essence;diesel,no
+mitsubishi,asx,ASX,suv,C,2010,,essence;diesel;hybride,yes
+mitsubishi,eclipse-cross,Eclipse Cross,suv,C,2017,,essence;phev,yes
+mitsubishi,outlander,Outlander,suv,D,2001,,essence;diesel;phev,yes
+mitsubishi,pajero-sport,Pajero Sport,suv,D,1996,,diesel,yes
+mitsubishi,pajero,Pajero,suv,E,1982,2021,diesel;essence,no
+mitsubishi,l200-triton,L200 / Triton,pickup,D,1978,,diesel,yes
+suzuki,alto,Alto,city,A,1979,,essence,unverified
+suzuki,celerio,Celerio,city,A,2008,,essence,yes
+suzuki,splash,Splash,hatch,A,2008,2014,essence,no
+suzuki,swift,Swift,hatch,B,1983,,essence;hybride,yes
+suzuki,dzire,Dzire,sedan,B,2008,,essence,yes
+suzuki,baleno,Baleno,hatch,B,1995,,essence,yes
+suzuki,ignis,Ignis,city,B,2000,,essence;hybride,yes
+suzuki,ciaz,Ciaz,sedan,C,2014,2024,essence,no
+suzuki,ertiga,Ertiga,mpv,C,2012,,essence,yes
+suzuki,fronx,Fronx,suv,B,2023,,essence;hybride,unverified
+suzuki,vitara,Vitara,suv,B,1988,,essence;hybride,yes
+suzuki,grand-vitara,Grand Vitara,suv,C,1998,,essence;diesel;hybride,yes
+suzuki,sx4-s-cross,SX4 / S-Cross,suv,C,2006,,essence;diesel;hybride,yes
+suzuki,jimny,Jimny,suv,A,1970,,essence,yes
+honda,jazz,Jazz,hatch,B,2001,,essence;hybride,yes
+honda,city,City,sedan,B,1996,,essence;hybride,unverified
+honda,civic,Civic,hatch,C,1972,,essence;diesel;hybride,yes
+honda,accord,Accord,sedan,D,1976,,essence;diesel;hybride,yes
+honda,hr-v,HR-V,suv,B,1999,,essence;hybride,yes
+honda,zr-v,ZR-V,suv,C,2022,,hybride,unverified
+honda,cr-v,CR-V,suv,C,1995,,essence;diesel;hybride;phev,yes
+honda,pilot,Pilot,suv,E,2002,,essence,unverified
+mazda,2,2,hatch,B,2002,,essence;hybride,yes
+mazda,3,3,hatch,C,2003,,essence;diesel,yes
+mazda,6,6,sedan,D,2002,2025,essence;diesel,no
+mazda,cx-3,CX-3,suv,B,2015,2022,essence;diesel,no
+mazda,cx-30,CX-30,suv,C,2019,,essence,yes
+mazda,cx-5,CX-5,suv,C,2012,,essence;diesel,yes
+mazda,cx-60,CX-60,suv,D,2022,,essence;diesel;phev,unverified
+mazda,cx-9,CX-9,suv,E,2006,2023,essence,no
+mazda,mx-5,MX-5,cabrio,S,1989,,essence,yes
+mazda,bt-50,BT-50,pickup,D,2006,,diesel,yes
+subaru,impreza,Impreza,sedan,C,1992,,essence,no
+subaru,xv-crosstrek,XV / Crosstrek,suv,C,2011,,essence;hybride,no
+subaru,forester,Forester,suv,C,1997,,essence;diesel;hybride,no
+subaru,outback,Outback,wagon,D,1994,,essence;diesel,no
+daihatsu,charade,Charade,hatch,B,1977,2013,essence,no
+daihatsu,sirion,Sirion,hatch,B,1998,2015,essence,no
+daihatsu,terios,Terios,suv,B,1997,2017,essence,no
+isuzu,d-max,D-Max,pickup,D,2002,,diesel,yes
+isuzu,mu-x,MU-X,suv,D,2013,,diesel,unverified
+hyundai,atos,Atos,city,A,1997,2014,essence,no
+hyundai,i10-grand-i10,i10 / Grand i10,city,A,2007,,essence,yes
+hyundai,getz,Getz,hatch,B,2002,2011,essence;diesel,no
+hyundai,i20,i20,hatch,B,2008,,essence,yes
+hyundai,accent,Accent,sedan,B,1994,,essence;diesel,yes
+hyundai,bayon,Bayon,suv,B,2021,,essence,unverified
+hyundai,venue,Venue,suv,B,2019,,essence,unverified
+hyundai,creta,Creta,suv,B,2014,,essence;diesel,yes
+hyundai,kona,Kona,suv,B,2017,,essence;hybride;electrique,yes
+hyundai,matrix,Matrix,mpv,B,2001,2010,essence;diesel,no
+hyundai,i30,i30,hatch,C,2007,,essence;diesel,yes
+hyundai,elantra,Elantra,sedan,C,1990,,essence;diesel,yes
+hyundai,ioniq,Ioniq,hatch,C,2016,2022,hybride;phev;electrique,no
+hyundai,veloster,Veloster,coupe,C,2011,2022,essence,no
+hyundai,tucson,Tucson,suv,C,2004,,essence;diesel;hybride;phev,yes
+hyundai,ix35,ix35,suv,C,2009,2015,essence;diesel,no
+hyundai,i40,i40,sedan,D,2011,2019,essence;diesel,no
+hyundai,sonata,Sonata,sedan,D,1985,,essence;hybride,unverified
+hyundai,grandeur-azera,Grandeur / Azera,sedan,E,1986,,essence,unverified
+hyundai,santa-fe,Santa Fe,suv,D,2000,,essence;diesel;hybride;phev,yes
+hyundai,palisade,Palisade,suv,E,2018,,essence;diesel,unverified
+hyundai,galloper,Galloper,suv,D,1991,2003,diesel,no
+hyundai,h-1-staria,H-1 / Staria,van,D,1997,,diesel,yes
+hyundai,h100-porter,H100 / Porter,pickup,B,1977,,diesel,yes
+hyundai,ioniq-5,Ioniq 5,suv,C,2021,,electrique,yes
+hyundai,ioniq-6,Ioniq 6,sedan,D,2022,,electrique,unverified
+kia,picanto,Picanto,city,A,2004,,essence,yes
+kia,rio,Rio,hatch,B,2000,,essence;diesel,yes
+kia,pegas-soluto,Pegas / Soluto,sedan,B,2019,,essence,unverified
+kia,ceed,Ceed,hatch,C,2006,,essence;diesel,yes
+kia,cerato-k3,Cerato / K3,sedan,C,2003,,essence;diesel,yes
+kia,soul,Soul,suv,B,2008,,essence;diesel;electrique,yes
+kia,stonic,Stonic,suv,B,2017,,essence,yes
+kia,sonet,Sonet,suv,B,2020,,essence;diesel,unverified
+kia,seltos,Seltos,suv,B,2019,,essence;diesel,yes
+kia,niro,Niro,suv,C,2016,,hybride;phev;electrique,yes
+kia,sportage,Sportage,suv,C,1993,,essence;diesel;hybride;phev,yes
+kia,optima-k5,Optima / K5,sedan,D,2000,,essence;diesel;hybride,yes
+kia,stinger,Stinger,sedan,D,2017,2023,essence;diesel,no
+kia,sorento,Sorento,suv,D,2002,,essence;diesel;hybride;phev,yes
+kia,carens,Carens,mpv,C,1999,,essence;diesel,yes
+kia,carnival,Carnival,mpv,E,1998,,essence;diesel;hybride,yes
+kia,k2500-k2700,K2500 / K2700,pickup,C,1997,,diesel,yes
+kia,ev3,EV3,suv,B,2024,,electrique,unverified
+kia,ev6,EV6,suv,D,2021,,electrique,yes
+kia,ev9,EV9,suv,E,2023,,electrique,unverified
+kgm,musso,Musso,pickup,D,1993,,diesel,yes
+kgm,kyron,Kyron,suv,D,2005,2014,diesel,no
+kgm,actyon,Actyon,suv,C,2005,,diesel;essence,yes
+kgm,korando,Korando,suv,C,1983,,diesel;essence;electrique,yes
+kgm,rexton,Rexton,suv,E,2001,,diesel,yes
+kgm,tivoli,Tivoli,suv,B,2015,,essence;diesel,yes
+kgm,torres,Torres,suv,D,2022,,essence;electrique,unverified
+daewoo,tico,Tico,city,A,1991,2001,essence,no
+daewoo,matiz,Matiz,city,A,1998,2015,essence,no
+daewoo,cielo,Cielo,sedan,C,1994,2002,essence,no
+daewoo,lanos,Lanos,sedan,C,1997,2009,essence,no
+daewoo,nubira,Nubira,sedan,C,1997,2002,essence,no
+daewoo,leganza,Leganza,sedan,D,1997,2002,essence,no
+mahindra,pik-up-scorpio-pik-up,Pik-Up / Scorpio Pik-Up,pickup,D,2006,,diesel,yes
+mahindra,scorpio,Scorpio,suv,D,2002,,diesel,yes
+mahindra,scorpio-n,Scorpio-N,suv,D,2022,,diesel;essence,unverified
+mahindra,xuv300-xuv-3xo,XUV300 / XUV 3XO,suv,B,2019,,essence;diesel,unverified
+mahindra,xuv500,XUV500,suv,D,2011,2021,diesel,no
+mahindra,xuv700,XUV700,suv,D,2021,,diesel;essence,unverified
+mahindra,kuv100,KUV100,city,A,2016,2023,essence,no
+chevrolet,spark,Spark,city,A,2009,2022,essence,no
+chevrolet,aveo-sonic,Aveo / Sonic,hatch,B,2002,2023,essence,no
+chevrolet,sail,Sail,sedan,B,2010,2023,essence,no
+chevrolet,optra-lacetti,Optra / Lacetti,sedan,C,2002,2013,essence,no
+chevrolet,cruze,Cruze,sedan,C,2008,2019,essence;diesel,no
+chevrolet,malibu,Malibu,sedan,D,1997,2024,essence,no
+chevrolet,trax,Trax,suv,B,2013,,essence,no
+chevrolet,captiva,Captiva,suv,D,2006,2018,essence;diesel,no
+chrysler,pt-cruiser,PT Cruiser,hatch,C,2000,2010,essence;diesel,no
+chrysler,sebring,Sebring,sedan,D,1995,2010,essence;diesel,no
+chrysler,300c,300C,sedan,E,2004,2023,essence;diesel,no
+chrysler,voyager-grand-voyager,Voyager / Grand Voyager,mpv,E,1984,,essence;diesel,no
+dodge,caliber,Caliber,hatch,C,2006,2012,essence;diesel,no
+dodge,nitro,Nitro,suv,D,2006,2012,essence;diesel,no
+dodge,journey,Journey,suv,D,2008,2020,essence;diesel,no
+dodge,durango,Durango,suv,E,1997,,essence,no
+dodge,challenger,Challenger,coupe,S,2008,2023,essence,no
+dodge,charger,Charger,sedan,E,2006,,essence;electrique,no
+infiniti,q30-qx30,Q30 / QX30,hatch,C,2015,2019,essence;diesel,no
+infiniti,q50,Q50,sedan,D,2013,,essence;diesel;hybride,no
+infiniti,qx50,QX50,suv,D,2007,,essence,no
+infiniti,fx-qx70,FX / QX70,suv,E,2003,2017,essence;diesel,no
+tesla,model-s,Model S,sedan,F,2012,,electrique,no
+tesla,model-3,Model 3,sedan,D,2017,,electrique,no
+tesla,model-x,Model X,suv,F,2015,,electrique,no
+tesla,model-y,Model Y,suv,D,2020,,electrique,no
+byd,dolphin-surf-seagull,Dolphin Surf / Seagull,city,A,2023,,electrique,unverified
+byd,dolphin,Dolphin,hatch,B,2021,,electrique,yes
+byd,atto-2,Atto 2,suv,B,2024,,electrique,unverified
+byd,atto-3,Atto 3,suv,C,2022,,electrique,yes
+byd,seal,Seal,sedan,D,2022,,electrique,yes
+byd,seal-u-song-plus,Seal U / Song Plus,suv,C,2021,,electrique,unverified
+byd,seal-u-dm-i-sealion-6,Seal U DM-i / Sealion 6,suv,C,2023,,phev,yes
+byd,sealion-7,Sealion 7,suv,D,2024,,electrique,unverified
+byd,han,Han,sedan,E,2020,,electrique;phev,unverified
+byd,tang,Tang,suv,E,2015,,electrique;phev,unverified
+byd,shark,Shark,pickup,D,2024,,phev,unverified
+byd,f3,F3,sedan,C,2005,2014,essence,no
+mg,mg3,MG3,hatch,B,2008,,essence;hybride,yes
+mg,mg4,MG4,hatch,C,2022,,electrique,unverified
+mg,mg5,MG5,sedan,C,2012,,essence;electrique,yes
+mg,zs,ZS,suv,B,2017,,essence;hybride,yes
+mg,zs-ev,ZS EV,suv,B,2019,,electrique,unverified
+mg,hs,HS,suv,C,2018,,essence;hybride;phev,yes
+mg,rx5,RX5,suv,C,2016,,essence,unverified
+mg,gs,GS,suv,C,2015,2021,essence,no
+mg,mg7,MG7,sedan,D,2023,,essence,unverified
+mg,cyberster,Cyberster,cabrio,S,2024,,electrique,unverified
+chery,qq,QQ,city,A,2003,2015,essence,no
+chery,tiggo-2-tiggo-2-pro,Tiggo 2 / Tiggo 2 Pro,suv,B,2017,,essence,yes
+chery,tiggo-3,Tiggo 3,suv,B,2014,2020,essence,no
+chery,tiggo-4-tiggo-4-pro,Tiggo 4 / Tiggo 4 Pro,suv,B,2017,,essence;hybride,yes
+chery,tiggo-7-tiggo-7-pro,Tiggo 7 / Tiggo 7 Pro,suv,C,2016,,essence;phev,yes
+chery,tiggo-8-tiggo-8-pro,Tiggo 8 / Tiggo 8 Pro,suv,D,2018,,essence;phev,yes
+chery,tiggo-9,Tiggo 9,suv,E,2023,,essence;phev,unverified
+chery,arrizo-5,Arrizo 5,sedan,C,2015,,essence,unverified
+chery,arrizo-6,Arrizo 6,sedan,C,2022,,essence,unverified
+omoda,c5-omoda-5,C5 / Omoda 5,suv,B,2022,,essence;hybride,yes
+omoda,e5,E5,suv,B,2023,,electrique,unverified
+omoda,c7,C7,suv,C,2025,,phev,unverified
+omoda,c9,C9,suv,D,2024,,essence;phev,unverified
+jaecoo,j5,J5,suv,B,2025,,essence;electrique,unverified
+jaecoo,j7,J7,suv,C,2023,,essence;phev,yes
+jaecoo,j8,J8,suv,D,2024,,essence;phev,unverified
+exeed,lx,LX,suv,C,2019,,essence,unverified
+exeed,txl,TXL,suv,D,2019,,essence,unverified
+exeed,vx,VX,suv,E,2021,,essence,unverified
+exeed,rx,RX,suv,D,2023,,essence;phev,unverified
+exeed,sterrar-es-et,Sterrar / ES / ET,suv,D,2024,,electrique;erev,unverified
+jetour,x50,X50,suv,B,2024,,essence,unverified
+jetour,dashing,Dashing,suv,C,2022,,essence,yes
+jetour,x70-x70-plus,X70 / X70 Plus,suv,C,2018,,essence,yes
+jetour,t1-shanhai-t1,T1 / Shanhai T1,suv,D,2024,,phev,unverified
+jetour,t2-traveller,T2 / Traveller,suv,D,2023,,essence;phev,yes
+jetour,x90-plus,X90 Plus,suv,D,2021,,essence,unverified
+geely,ck-mk,CK / MK,sedan,B,2005,2016,essence,no
+geely,gx3-pro,GX3 Pro,suv,B,2021,,essence,unverified
+geely,emgrand,Emgrand,sedan,C,2009,,essence,yes
+geely,coolray,Coolray,suv,B,2018,,essence,yes
+geely,ex5,EX5,suv,C,2024,,electrique,unverified
+geely,starray,Starray,suv,C,2023,,essence;phev,unverified
+geely,azkarra-atlas,Azkarra / Atlas,suv,C,2016,,essence,unverified
+geely,tugella,Tugella,suv,D,2019,,essence,unverified
+geely,monjaro,Monjaro,suv,D,2021,,essence,unverified
+geely,okavango,Okavango,suv,D,2020,,essence,unverified
+geely,geometry-c,Geometry C,hatch,C,2020,,electrique,unverified
+lynk-co,01,01,suv,C,2017,,hybride;phev,yes
+lynk-co,02,02,suv,C,2018,,electrique,unverified
+lynk-co,03,03,sedan,C,2018,,essence,unverified
+lynk-co,05,05,suv,C,2019,,phev,unverified
+lynk-co,06,06,suv,B,2020,,phev,unverified
+lynk-co,08,08,suv,D,2023,,phev,unverified
+lynk-co,09,09,suv,E,2021,,phev,unverified
+zeekr,001,001,wagon,E,2021,,electrique,unverified
+zeekr,007,007,sedan,D,2023,,electrique,unverified
+zeekr,7x,7X,suv,D,2024,,electrique,unverified
+zeekr,x,X,suv,B,2023,,electrique,unverified
+zeekr,009,009,mpv,E,2022,,electrique,unverified
+changan,alsvin,Alsvin,sedan,B,2018,,essence,yes
+changan,eado,Eado,sedan,C,2012,,essence,unverified
+changan,cs35-plus,CS35 Plus,suv,B,2018,,essence,yes
+changan,cs55-plus,CS55 Plus,suv,C,2019,,essence,yes
+changan,uni-t,UNI-T,suv,C,2020,,essence,unverified
+changan,uni-k,UNI-K,suv,D,2020,,essence;phev,unverified
+changan,uni-v,UNI-V,sedan,C,2022,,essence,unverified
+changan,cs75-plus,CS75 Plus,suv,C,2019,,essence,yes
+changan,cs85,CS85,suv,C,2019,,essence,unverified
+changan,cs95,CS95,suv,E,2017,,essence,unverified
+changan,hunter,Hunter,pickup,D,2022,,diesel;erev,unverified
+deepal,s05,S05,suv,C,2025,,electrique;erev,unverified
+deepal,s07,S07,suv,D,2023,,electrique;erev,yes
+deepal,l07,L07,sedan,D,2024,,electrique;erev,unverified
+deepal,g318,G318,suv,E,2024,,erev,unverified
+avatr,07,07,suv,D,2024,,electrique;erev,unverified
+avatr,11,11,suv,D,2022,,electrique;erev,unverified
+avatr,12,12,sedan,E,2023,,electrique;erev,unverified
+gwm,wingle-5,Wingle 5,pickup,D,2010,,diesel,yes
+gwm,wingle-7,Wingle 7,pickup,D,2018,,diesel,yes
+gwm,steed,Steed,pickup,D,2006,,diesel,unverified
+gwm,poer-cannon,Poer / Cannon,pickup,D,2019,,diesel,yes
+gwm,hover-h5,Hover H5,suv,D,2010,2016,diesel;essence,no
+haval,h2,H2,suv,B,2014,2021,essence,no
+haval,jolion,Jolion,suv,B,2020,,essence;hybride,yes
+haval,h6,H6,suv,C,2011,,essence;hybride;phev,yes
+haval,dargo,Dargo,suv,C,2020,,essence,unverified
+haval,h9,H9,suv,E,2014,,essence;diesel,unverified
+tank,300,300,suv,D,2020,,essence;hybride,unverified
+tank,500,500,suv,E,2021,,essence;hybride,unverified
+soueast,s06,S06,suv,B,2025,,essence,unverified
+soueast,s07,S07,suv,C,2024,,essence,unverified
+soueast,s09,S09,suv,D,2024,,essence;phev,unverified
+soueast,dx3,DX3,suv,B,2016,2022,essence,no
+dongfeng,rich-6-rich-7,Rich 6 / Rich 7,pickup,D,2018,,diesel;essence,unverified
+dongfeng,box,Box,hatch,B,2024,,electrique,unverified
+dongfeng,shine,Shine,sedan,C,2021,,essence,unverified
+dongfeng,mage,Mage,suv,C,2024,,essence;phev,unverified
+dongfeng,huge,Huge,suv,D,2024,,hybride;phev,unverified
+dongfeng,k01-k02,K01 / K02,pickup,A,2010,,essence,unverified
+dongfeng,captain,Captain,van,C,2014,,diesel,unverified
+dfsk,glory-500,Glory 500,suv,B,2020,,essence,unverified
+dfsk,glory-580,Glory 580,suv,C,2016,,essence,unverified
+dfsk,e5,E5,suv,C,2022,,phev,yes
+dfsk,k01-k05,K01 / K05,pickup,A,2009,,essence,yes
+dfsk,c31-c32-c35,C31 / C32 / C35,van,A,2011,,essence,yes
+baic,x35,X35,suv,B,2017,,essence,unverified
+baic,x55,X55,suv,C,2018,,essence,unverified
+baic,x7,X7,suv,D,2020,,essence,unverified
+baic,bj30,BJ30,suv,C,2024,,essence;hybride,unverified
+baic,bj40,BJ40,suv,D,2014,,essence;diesel,unverified
+baic,bj60,BJ60,suv,E,2023,,essence;hybride,unverified
+jac,s3,S3,suv,B,2014,,essence,unverified
+jac,js4,JS4,suv,B,2020,,essence,unverified
+jac,j7,J7,sedan,C,2020,,essence,unverified
+jac,t6,T6,pickup,D,2015,,diesel,unverified
+jac,t8,T8,pickup,D,2018,,diesel,unverified
+jac,t9,T9,pickup,D,2023,,diesel,unverified
+jac,sunray,Sunray,van,E,2012,,diesel,unverified
+foton,tunland,Tunland,pickup,D,2012,,diesel,yes
+foton,view,View,van,D,2010,,diesel,unverified
+xpeng,mona-m03,Mona M03,sedan,C,2024,,electrique,unverified
+xpeng,g6,G6,suv,C,2023,,electrique,yes
+xpeng,g9,G9,suv,E,2022,,electrique,unverified
+xpeng,p7,P7,sedan,D,2020,,electrique,unverified
+xpeng,x9,X9,mpv,E,2023,,electrique,unverified
+leapmotor,t03,T03,city,A,2020,,electrique,yes
+leapmotor,b10,B10,suv,C,2025,,electrique,unverified
+leapmotor,c10,C10,suv,D,2023,,electrique;erev,yes
+leapmotor,c16,C16,suv,D,2024,,electrique;erev,unverified
+gac,gs3-emzoom,GS3 Emzoom,suv,B,2023,,essence,yes
+gac,emkoo,Emkoo,suv,C,2023,,essence;hybride,yes
+gac,s7,S7,suv,D,2025,,phev,yes
+gac,gn8,GN8,mpv,E,2020,,phev,yes
+gac,gs8,GS8,suv,E,2016,,essence;hybride,unverified
+hyptec,ht,HT,suv,D,2023,,electrique,yes
+hyptec,ssr,SSR,coupe,S,2023,,electrique,yes
+aion,aion-y,Aion Y,suv,C,2021,,electrique,unverified
+aion,aion-v,Aion V,suv,C,2020,,electrique,unverified
+aion,aion-s,Aion S,sedan,C,2019,,electrique,unverified
+neo,neo,Neo,suv,B,2023,,essence,yes
+renault,kardian,Kardian,suv,B,2023,,essence,yes
+nissan,magnite,Magnite,suv,B,2020,,essence,yes
+soueast,s05,S05,suv,B,2024,,essence,yes

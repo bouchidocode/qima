@@ -191,6 +191,19 @@ describe('normalizeListing', () => {
     });
   });
 
+  it('tells a known but unpriced model from an unknown one', () => {
+    const withJogger: CatalogMakeLike[] = [
+      {
+        ...catalog[0]!,
+        models: [...catalog[0]!.models, { slug: 'jogger', name: 'Jogger', versions: [] }],
+      },
+    ];
+    expect(normalizeListing(rec({ model: 'Jogger', year: 2023 }), withJogger)).toEqual({
+      versionId: null,
+      reason: 'not-priced',
+    });
+  });
+
   it('reports unknown makes and models', () => {
     expect(normalizeListing(rec({ make: 'Tesla' }), catalog)).toEqual({
       versionId: null,

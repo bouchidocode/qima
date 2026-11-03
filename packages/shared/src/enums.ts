@@ -1,13 +1,24 @@
 // Domain enums shared by the engine, the DB schema and the forms.
 // Values are stable storage keys: never rename one without a migration.
 
-export const FUELS = ['petrol', 'diesel', 'hybrid', 'electric'] as const;
+/** `phev` = plug-in hybrid (also used for range extenders). */
+export const FUELS = ['petrol', 'diesel', 'hybrid', 'phev', 'electric'] as const;
 export type Fuel = (typeof FUELS)[number];
 
 export const GEARBOXES = ['manual', 'automatic'] as const;
 export type Gearbox = (typeof GEARBOXES)[number];
 
-export const BODIES = ['hatchback', 'sedan', 'suv', 'estate', 'van', 'pickup', 'coupe'] as const;
+export const BODIES = [
+  'hatchback',
+  'sedan',
+  'suv',
+  'estate',
+  'mpv',
+  'van',
+  'pickup',
+  'coupe',
+  'cabrio',
+] as const;
 export type Body = (typeof BODIES)[number];
 
 /** A = city car, B = small, C = compact, D = large, SUV, LCV = light commercial (Kangoo…). */
@@ -95,3 +106,17 @@ export const FACTOR_KEYS = [
   'marketComps',
 ] as const;
 export type FactorKey = (typeof FACTOR_KEYS)[number];
+
+// ── Reference catalog (data/reference) ──
+
+/** Whether a make is sold new in Morocco today. */
+export const MA_STATUSES = ['current', 'left', 'not_official'] as const;
+export type MaStatus = (typeof MA_STATUSES)[number];
+
+/** Whether a model is sold new in Morocco today (`unverified` = probably, not checked). */
+export const MA_NEW = ['yes', 'no', 'unverified'] as const;
+export type MaNew = (typeof MA_NEW)[number];
+
+/** Size class of a model (S = sports car). Distinct from the engine's pricing `Segment`. */
+export const SIZE_CLASSES = ['A', 'B', 'C', 'D', 'E', 'F', 'S'] as const;
+export type SizeClass = (typeof SIZE_CLASSES)[number];

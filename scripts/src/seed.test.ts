@@ -20,7 +20,7 @@ describe('seed CSVs in data/seed', () => {
     expect(report.errors).toEqual([]);
   });
 
-  it('cover the top 10 models plus the official-price additions', () => {
+  it('cover the priced models', () => {
     const models = new Set(report.versions.map((v) => v.model_slug));
     expect(models.size).toBe(15);
   });

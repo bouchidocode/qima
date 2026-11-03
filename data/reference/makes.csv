@@ -1,0 +1,82 @@
+slug,name,country,tier,ma_status
+dacia,Dacia,RO,budget,current
+renault,Renault,FR,mainstream,current
+peugeot,Peugeot,FR,mainstream,current
+citroen,Citroën,FR,mainstream,current
+ds,DS Automobiles,FR,premium,current
+alpine,Alpine,FR,premium,current
+opel,Opel,DE,mainstream,current
+fiat,Fiat,IT,mainstream,current
+abarth,Abarth,IT,mainstream,current
+alfa-romeo,Alfa Romeo,IT,premium,current
+lancia,Lancia,IT,mainstream,left
+jeep,Jeep,US,mainstream,current
+volkswagen,Volkswagen,DE,mainstream,current
+skoda,Škoda,CZ,mainstream,current
+seat,Seat,ES,mainstream,current
+cupra,Cupra,ES,premium,current
+audi,Audi,DE,premium,current
+porsche,Porsche,DE,luxury,current
+bmw,BMW,DE,premium,current
+mini,Mini,UK,premium,current
+mercedes-benz,Mercedes-Benz,DE,premium,current
+smart,Smart,DE,mainstream,left
+ford,Ford,US,mainstream,current
+land-rover,Land Rover,UK,luxury,current
+jaguar,Jaguar,UK,premium,current
+volvo,Volvo,SE,premium,current
+maserati,Maserati,IT,luxury,current
+rover,Rover,UK,mainstream,left
+ferrari,Ferrari,IT,luxury,current
+lamborghini,Lamborghini,IT,luxury,current
+bentley,Bentley,UK,luxury,current
+rolls-royce,Rolls-Royce,UK,luxury,current
+aston-martin,Aston Martin,UK,luxury,current
+toyota,Toyota,JP,mainstream,current
+lexus,Lexus,JP,premium,current
+nissan,Nissan,JP,mainstream,current
+infiniti,Infiniti,JP,premium,left
+mitsubishi,Mitsubishi,JP,mainstream,current
+suzuki,Suzuki,JP,budget,current
+honda,Honda,JP,mainstream,current
+mazda,Mazda,JP,mainstream,current
+subaru,Subaru,JP,mainstream,left
+daihatsu,Daihatsu,JP,budget,left
+isuzu,Isuzu,JP,mainstream,current
+hyundai,Hyundai,KR,mainstream,current
+kia,Kia,KR,mainstream,current
+kgm,KGM (SsangYong),KR,mainstream,current
+daewoo,Daewoo,KR,budget,left
+mahindra,Mahindra,IN,budget,current
+chevrolet,Chevrolet,US,mainstream,left
+chrysler,Chrysler,US,mainstream,left
+dodge,Dodge,US,mainstream,left
+tesla,Tesla,US,premium,not_official
+byd,BYD,CN,mainstream,current
+mg,MG,CN,mainstream,current
+chery,Chery,CN,mainstream,current
+omoda,Omoda,CN,mainstream,current
+jaecoo,Jaecoo,CN,mainstream,current
+exeed,Exeed,CN,premium,current
+jetour,Jetour,CN,mainstream,current
+geely,Geely,CN,mainstream,current
+lynk-co,Lynk & Co,CN,premium,current
+zeekr,Zeekr,CN,premium,current
+changan,Changan,CN,mainstream,current
+deepal,Deepal,CN,mainstream,current
+avatr,Avatr,CN,premium,current
+gwm,Great Wall (GWM),CN,budget,current
+haval,Haval,CN,mainstream,current
+tank,Tank,CN,mainstream,current
+soueast,Soueast,CN,budget,current
+dongfeng,Dongfeng,CN,budget,current
+dfsk,DFSK,CN,budget,current
+baic,BAIC,CN,mainstream,current
+jac,JAC,CN,budget,current
+foton,Foton,CN,budget,current
+xpeng,XPeng,CN,premium,current
+leapmotor,Leapmotor,CN,mainstream,current
+gac,GAC,CN,mainstream,current
+hyptec,Hyptec,CN,premium,current
+aion,Aion,CN,mainstream,current
+neo,Neo Motors,MA,mainstream,current

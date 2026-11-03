@@ -65,13 +65,17 @@
     "yes": "Oui",
     "no": "Non",
     "required": "Champ obligatoire",
-    "invalidNumber": "Nombre entier positif attendu"
+    "invalidNumber": "Nombre entier positif attendu",
+    "notPriced": "Nous n'avons pas encore le prix du neuf de ce modèle : l'estimation n'est pas encore disponible. Elle arrive bientôt.",
+    "modelsPriced": "Estimation disponible",
+    "modelsSoon": "Bientôt disponible"
   },
   "enums": {
     "fuel": {
       "petrol": "Essence",
       "diesel": "Diesel",
       "hybrid": "Hybride",
+      "phev": "Hybride rechargeable",
       "electric": "Électrique"
     },
     "gearbox": {

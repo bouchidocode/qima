@@ -1,0 +1,183 @@
+make_slug,model_slug,slug,name,code,year_start,year_end
+dacia,logan,logan-i,Logan I,L90,2004,2012
+dacia,logan,logan-ii,Logan II,L52,2012,2020
+dacia,logan,logan-iii,Logan III,LJI,2021,
+dacia,sandero,sandero-i,Sandero I,B90,2008,2012
+dacia,sandero,sandero-ii,Sandero II,B52,2012,2020
+dacia,sandero,sandero-iii,Sandero III,BJI,2020,
+dacia,duster,duster-i,Duster I,HS,2010,2017
+dacia,duster,duster-ii,Duster II,HM,2017,2024
+dacia,duster,duster-iii,Duster III,RJI,2024,
+renault,clio,clio-i,Clio I,,1990,1998
+renault,clio,clio-ii-campus,Clio II / Campus,,1998,2012
+renault,clio,clio-iii,Clio III,,2005,2014
+renault,clio,clio-iv,Clio IV,,2012,2019
+renault,clio,clio-v,Clio V,,2019,
+renault,kangoo,kangoo-i,Kangoo I,,1997,2008
+renault,kangoo,kangoo-ii,Kangoo II,,2008,2021
+renault,kangoo,kangoo-iii,Kangoo III,,2021,
+renault,megane,megane-i,Megane I,,1995,2002
+renault,megane,megane-ii,Megane II,,2002,2008
+renault,megane,megane-iii,Megane III,,2008,2016
+renault,megane,megane-iv,Megane IV,,2016,2024
+renault,captur,captur-i,Captur I,,2013,2019
+renault,captur,captur-ii,Captur II,,2019,
+peugeot,208,208-i,208 I,,2012,2019
+peugeot,208,208-ii,208 II,,2019,
+peugeot,308,308-i,308 I,,2007,2013
+peugeot,308,308-ii,308 II,,2013,2021
+peugeot,308,308-iii,308 III,,2021,
+peugeot,2008,2008-i,2008 I,,2013,2019
+peugeot,2008,2008-ii,2008 II,,2019,
+peugeot,3008,3008-i,3008 I,,2009,2016
+peugeot,3008,3008-ii,3008 II,,2016,2023
+peugeot,3008,3008-iii,3008 III,,2023,
+peugeot,5008,5008-i,5008 I,,2009,2017
+peugeot,5008,5008-ii,5008 II,,2017,2024
+peugeot,5008,5008-iii,5008 III,,2024,
+peugeot,partner,partner-i,Partner I,,1996,2008
+peugeot,partner,partner-ii-tepee,Partner II / Tepee,,2008,2018
+peugeot,partner,partner-iii,Partner III,,2018,
+citroen,c3,c3-i,C3 I,,2002,2009
+citroen,c3,c3-ii,C3 II,,2009,2016
+citroen,c3,c3-iii,C3 III,,2016,2024
+citroen,c3,c3-iv,C3 IV,,2024,
+citroen,c4,c4-i,C4 I,,2004,2010
+citroen,c4,c4-ii,C4 II,,2010,2018
+citroen,c4,c4-iii,C4 III,,2020,
+citroen,berlingo,berlingo-i,Berlingo I,,1996,2008
+citroen,berlingo,berlingo-ii,Berlingo II,,2008,2018
+citroen,berlingo,berlingo-iii,Berlingo III,,2018,
+opel,corsa,corsa-c,Corsa C,,2000,2006
+opel,corsa,corsa-d,Corsa D,,2006,2014
+opel,corsa,corsa-e,Corsa E,,2014,2019
+opel,corsa,corsa-f,Corsa F,,2019,
+opel,astra,astra-g,Astra G,,1998,2004
+opel,astra,astra-h,Astra H,,2004,2010
+opel,astra,astra-j,Astra J,,2009,2015
+opel,astra,astra-k,Astra K,,2015,2021
+opel,astra,astra-l,Astra L,,2021,
+volkswagen,golf,golf-i,Golf I,Mk1,1974,1983
+volkswagen,golf,golf-ii,Golf II,Mk2,1983,1991
+volkswagen,golf,golf-iii,Golf III,Mk3,1991,1997
+volkswagen,golf,golf-iv,Golf IV,Mk4,1997,2003
+volkswagen,golf,golf-v,Golf V,Mk5,2003,2008
+volkswagen,golf,golf-vi,Golf VI,Mk6,2008,2012
+volkswagen,golf,golf-vii,Golf VII,Mk7,2012,2019
+volkswagen,golf,golf-viii,Golf VIII,Mk8,2019,
+volkswagen,polo,polo-iii,Polo III,6N,1994,2001
+volkswagen,polo,polo-iv,Polo IV,9N,2001,2009
+volkswagen,polo,polo-v,Polo V,6R,2009,2017
+volkswagen,polo,polo-vi,Polo VI,AW,2017,
+volkswagen,passat,passat-b5,Passat B5,B5,1996,2005
+volkswagen,passat,passat-b6,Passat B6,B6,2005,2010
+volkswagen,passat,passat-b7,Passat B7,B7,2010,2014
+volkswagen,passat,passat-b8,Passat B8,B8,2014,2023
+volkswagen,passat,passat-b9,Passat B9,B9,2023,
+volkswagen,jetta,jetta-v,Jetta V,,2005,2010
+volkswagen,jetta,jetta-vi,Jetta VI,,2010,2018
+volkswagen,jetta,jetta-vii,Jetta VII,,2018,
+volkswagen,tiguan,tiguan-i,Tiguan I,,2007,2016
+volkswagen,tiguan,tiguan-ii,Tiguan II,,2016,2024
+volkswagen,tiguan,tiguan-iii,Tiguan III,,2024,
+volkswagen,touareg,touareg-i,Touareg I,,2002,2010
+volkswagen,touareg,touareg-ii,Touareg II,,2010,2018
+volkswagen,touareg,touareg-iii,Touareg III,,2018,
+skoda,octavia,octavia-i,Octavia I,1U,1996,2010
+skoda,octavia,octavia-ii,Octavia II,1Z,2004,2013
+skoda,octavia,octavia-iii,Octavia III,5E,2012,2020
+skoda,octavia,octavia-iv,Octavia IV,NX,2020,
+hyundai,accent,accent-ii,Accent II,LC,1999,2005
+hyundai,accent,accent-iii,Accent III,MC,2005,2011
+hyundai,accent,accent-iv,Accent IV,RB,2010,2018
+hyundai,accent,accent-v,Accent V,HC,2017,
+hyundai,i10-grand-i10,i10-i,i10 I,PA,2007,2013
+hyundai,i10-grand-i10,i10-ii,i10 II,IA,2013,2019
+hyundai,i10-grand-i10,i10-iii,i10 III,AC3,2019,
+hyundai,tucson,tucson-i,Tucson I,JM,2004,2010
+hyundai,tucson,tucson-iii,Tucson III,TL,2015,2020
+hyundai,tucson,tucson-iv,Tucson IV,NX4,2020,
+kia,picanto,picanto-i,Picanto I,SA,2004,2011
+kia,picanto,picanto-ii,Picanto II,TA,2011,2017
+kia,picanto,picanto-iii,Picanto III,JA,2017,
+kia,sportage,sportage-ii,Sportage II,KM,2004,2010
+kia,sportage,sportage-iii,Sportage III,SL,2010,2015
+kia,sportage,sportage-iv,Sportage IV,QL,2015,2021
+kia,sportage,sportage-v,Sportage V,NQ5,2021,
+toyota,yaris,yaris-i,Yaris I,XP10,1999,2005
+toyota,yaris,yaris-ii,Yaris II,XP90,2005,2011
+toyota,yaris,yaris-iii,Yaris III,XP130,2011,2020
+toyota,yaris,yaris-iv,Yaris IV,XP210,2020,
+toyota,corolla,corolla-e120,Corolla E120,E120,2000,2007
+toyota,corolla,corolla-e150,Corolla E150,E150,2006,2013
+toyota,corolla,corolla-e170,Corolla E170,E170,2013,2019
+toyota,corolla,corolla-e210,Corolla E210,E210,2018,
+toyota,hilux,hilux-vi,Hilux VI,N140,1997,2005
+toyota,hilux,hilux-vii,Hilux VII,AN10,2004,2015
+toyota,hilux,hilux-viii,Hilux VIII,AN120,2015,
+toyota,rav4,rav4-ii,RAV4 II,XA20,2000,2005
+toyota,rav4,rav4-iii,RAV4 III,XA30,2005,2012
+toyota,rav4,rav4-iv,RAV4 IV,XA40,2012,2018
+toyota,rav4,rav4-v,RAV4 V,XA50,2018,
+toyota,land-cruiser-prado,prado-j90,Prado J90,J90,1996,2002
+toyota,land-cruiser-prado,prado-j120,Prado J120,J120,2002,2009
+toyota,land-cruiser-prado,prado-j150,Prado J150,J150,2009,2023
+toyota,land-cruiser-prado,prado-j250,Prado J250,J250,2023,
+toyota,land-cruiser,land-cruiser-j100,Land Cruiser J100,J100,1998,2007
+toyota,land-cruiser,land-cruiser-j200,Land Cruiser J200,J200,2007,2021
+toyota,land-cruiser,land-cruiser-j300,Land Cruiser J300,J300,2021,
+nissan,qashqai,qashqai-i,Qashqai I,J10,2006,2013
+nissan,qashqai,qashqai-ii,Qashqai II,J11,2013,2021
+nissan,qashqai,qashqai-iii,Qashqai III,J12,2021,
+mitsubishi,l200-triton,l200-iv,L200 IV,KB4T,2005,2015
+mitsubishi,l200-triton,l200-v,L200 V,KJ/KK/KL,2015,2024
+mitsubishi,l200-triton,l200-vi,L200 VI,,2024,
+ford,focus,focus-i,Focus I,,1998,2004
+ford,focus,focus-ii,Focus II,,2004,2011
+ford,focus,focus-iii,Focus III,,2010,2018
+ford,focus,focus-iv,Focus IV,,2018,2025
+ford,fiesta,fiesta-v,Fiesta V,,2002,2008
+ford,fiesta,fiesta-vi,Fiesta VI,,2008,2017
+ford,fiesta,fiesta-vii,Fiesta VII,,2017,2023
+mercedes-benz,classe-a,classe-a-w168,Classe A W168,W168,1997,2004
+mercedes-benz,classe-a,classe-a-w169,Classe A W169,W169,2004,2012
+mercedes-benz,classe-a,classe-a-w176,Classe A W176,W176,2012,2018
+mercedes-benz,classe-a,classe-a-w177,Classe A W177,W177,2018,
+mercedes-benz,classe-c,classe-c-w202,Classe C W202,W202,1993,2000
+mercedes-benz,classe-c,classe-c-w203,Classe C W203,W203,2000,2007
+mercedes-benz,classe-c,classe-c-w204,Classe C W204,W204,2007,2014
+mercedes-benz,classe-c,classe-c-w205,Classe C W205,W205,2014,2021
+mercedes-benz,classe-c,classe-c-w206,Classe C W206,W206,2021,
+mercedes-benz,classe-e,classe-e-w124,Classe E W124,W124,1993,1995
+mercedes-benz,classe-e,classe-e-w210,Classe E W210,W210,1995,2002
+mercedes-benz,classe-e,classe-e-w211,Classe E W211,W211,2002,2009
+mercedes-benz,classe-e,classe-e-w212,Classe E W212,W212,2009,2016
+mercedes-benz,classe-e,classe-e-w213,Classe E W213,W213,2016,2023
+mercedes-benz,classe-e,classe-e-w214,Classe E W214,W214,2023,
+bmw,serie-3,serie-3-e36,Série 3 E36,E36,1990,2000
+bmw,serie-3,serie-3-e46,Série 3 E46,E46,1998,2006
+bmw,serie-3,serie-3-e90,Série 3 E90,E90,2005,2012
+bmw,serie-3,serie-3-f30,Série 3 F30,F30,2012,2019
+bmw,serie-3,serie-3-g20,Série 3 G20,G20,2019,
+bmw,serie-5,serie-5-e39,Série 5 E39,E39,1995,2004
+bmw,serie-5,serie-5-e60,Série 5 E60,E60,2003,2010
+bmw,serie-5,serie-5-f10,Série 5 F10,F10,2010,2017
+bmw,serie-5,serie-5-g30,Série 5 G30,G30,2017,2023
+bmw,serie-5,serie-5-g60,Série 5 G60,G60,2023,
+bmw,x5,x5-e53,X5 E53,E53,1999,2006
+bmw,x5,x5-e70,X5 E70,E70,2006,2013
+bmw,x5,x5-f15,X5 F15,F15,2013,2018
+bmw,x5,x5-g05,X5 G05,G05,2018,
+audi,a3,a3-8l,A3 8L,8L,1996,2003
+audi,a3,a3-8p,A3 8P,8P,2003,2013
+audi,a3,a3-8v,A3 8V,8V,2012,2020
+audi,a3,a3-8y,A3 8Y,8Y,2020,
+audi,a4,a4-b5,A4 B5,B5,1994,2001
+audi,a4,a4-b6,A4 B6,B6,2000,2004
+audi,a4,a4-b7,A4 B7,B7,2004,2008
+audi,a4,a4-b8,A4 B8,B8,2007,2015
+audi,a4,a4-b9,A4 B9,B9,2015,2024
+audi,a6,a6-c5,A6 C5,C5,1997,2004
+audi,a6,a6-c6,A6 C6,C6,2004,2011
+audi,a6,a6-c7,A6 C7,C7,2011,2018
+audi,a6,a6-c8,A6 C8,C8,2018,

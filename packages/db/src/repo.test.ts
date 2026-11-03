@@ -81,6 +81,25 @@ describe.skipIf(!url)('repo (integration)', () => {
       });
     }));
 
+  it('lists reference models without prices, with an empty version list', () =>
+    rollback(async (tx) => {
+      await seedLogan(tx);
+      const [dacia] = await tx.select().from(makes);
+      await tx.insert(models).values({
+        makeId: dacia!.id,
+        name: 'Jogger',
+        slug: 'jogger',
+        maNew: 'yes',
+        yearStart: 2021,
+      });
+      const [make] = await listCatalog(tx);
+      expect(make!.models.map((m) => [m.slug, m.versions.length])).toEqual([
+        ['jogger', 0],
+        ['logan', 1],
+      ]);
+      expect(make!.models[0]).toMatchObject({ maNew: 'yes', yearStart: 2021, yearEnd: null });
+    }));
+
   it('resolves the exact-year new price, or the nearest year flagged as estimated', () =>
     rollback(async (tx) => {
       const versionId = await seedLogan(tx);

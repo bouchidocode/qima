@@ -11,7 +11,8 @@
     "seed:import": "tsx src/seed-import.ts",
     "listings:import": "tsx src/listings-import.ts",
     "backtest": "tsx src/backtest.ts",
-    "calibrate": "tsx src/calibrate.ts"
+    "calibrate": "tsx src/calibrate.ts",
+    "catalog:coverage": "tsx src/catalog-coverage.ts"
   },
   "dependencies": {
     "@qima/db": "workspace:*",

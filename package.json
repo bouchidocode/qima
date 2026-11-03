@@ -17,7 +17,8 @@
     "seed:import": "pnpm --filter @qima/scripts seed:import",
     "listings:import": "pnpm --filter @qima/scripts listings:import",
     "backtest": "pnpm --filter @qima/scripts backtest",
-    "calibrate": "pnpm --filter @qima/scripts calibrate"
+    "calibrate": "pnpm --filter @qima/scripts calibrate",
+    "catalog:coverage": "pnpm --filter @qima/scripts catalog:coverage"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

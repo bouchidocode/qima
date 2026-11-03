@@ -16,7 +16,14 @@ import {
   toCoefficientRows,
   type CoefficientRow,
 } from '@qima/engine';
-import type { CatalogVersionRow, NewPriceRow } from '@qima/shared';
+import {
+  mapReferenceBody,
+  mapReferenceFuels,
+  mapReferenceTier,
+  type CatalogVersionRow,
+  type NewPriceRow,
+} from '@qima/shared';
+import { overlapYears, referenceModelKey, type ReferenceData } from './reference';
 
 /** Upserts the seed catalog and the filled-in new prices. Idempotent; never deletes. */
 export async function importCatalog(
@@ -147,4 +154,93 @@ function rowsToObject(version: string, rows: CoefficientRow[]): unknown {
   } catch {
     return null;
   }
+}
+
+/**
+ * Upserts the reference catalog (data/reference): every make and model, priced or not.
+ * Must run before importCatalog so the priced seed wins on shared fields (brand tier,
+ * model name). For priced models, a reference generation is only added when it does
+ * not overlap the priced generations, whose years are Moroccan (e.g. adds Logan I).
+ */
+export async function importReference(
+  db: Executor,
+  ref: ReferenceData,
+  priced: CatalogVersionRow[],
+  thisYear: number,
+): Promise<{ makes: number; models: number; generations: number }> {
+  const makeIds = new Map<string, string>();
+  for (const m of ref.makes) {
+    const values = {
+      name: m.name,
+      slug: m.slug,
+      brandTier: mapReferenceTier(m.tier),
+      country: m.country,
+      referenceTier: m.tier,
+      maStatus: m.ma_status,
+    };
+    const [row] = await db
+      .insert(makes)
+      .values(values)
+      .onConflictDoUpdate({
+        target: makes.slug,
+        set: {
+          country: values.country,
+          referenceTier: values.referenceTier,
+          maStatus: values.maStatus,
+        },
+      })
+      .returning({ id: makes.id });
+    makeIds.set(m.slug, row!.id);
+  }
+
+  // Aliased rows whose target is also a reference row are dropped (e.g. Sandero Stepway).
+  const direct = new Set(ref.models.map((m) => `${m.make_slug}/${m.slug}`));
+  const modelIds = new Map<string, string>();
+  for (const m of ref.models) {
+    const key = referenceModelKey(m.make_slug, m.slug);
+    if (key !== `${m.make_slug}/${m.slug}` && direct.has(key)) continue;
+    const slug = key.split('/')[1]!;
+    const values = {
+      body: mapReferenceBody(m.body),
+      sizeClass: m.segment,
+      yearStart: m.year_start,
+      yearEnd: m.year_end ?? null,
+      fuels: mapReferenceFuels(m.fuels),
+      maNew: m.ma_new,
+    };
+    const [row] = await db
+      .insert(models)
+      .values({ makeId: makeIds.get(m.make_slug)!, name: m.name, slug, ...values })
+      .onConflictDoUpdate({ target: [models.makeId, models.slug], set: values })
+      .returning({ id: models.id });
+    modelIds.set(key, row!.id);
+  }
+
+  const pricedGens = new Map<string, { start: number; end: number | null }[]>();
+  for (const v of priced) {
+    const key = `${v.make_slug}/${v.model_slug}`;
+    pricedGens.set(key, [
+      ...(pricedGens.get(key) ?? []),
+      { start: v.gen_year_start, end: v.gen_year_end ?? null },
+    ]);
+  }
+  let generationCount = 0;
+  for (const g of ref.generations) {
+    const key = referenceModelKey(g.make_slug, g.model_slug);
+    const range = { start: g.year_start, end: g.year_end ?? null };
+    if ((pricedGens.get(key) ?? []).some((p) => overlapYears(range, p, thisYear) >= 1)) continue;
+    const inserted = await db
+      .insert(generations)
+      .values({
+        modelId: modelIds.get(key)!,
+        name: g.name,
+        yearStart: g.year_start,
+        yearEnd: g.year_end ?? null,
+        code: g.code || null,
+      })
+      .onConflictDoNothing({ target: [generations.modelId, generations.name] })
+      .returning({ id: generations.id });
+    generationCount += inserted.length;
+  }
+  return { makes: makeIds.size, models: modelIds.size, generations: generationCount };
 }

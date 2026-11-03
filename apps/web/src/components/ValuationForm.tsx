@@ -84,6 +84,19 @@ export function ValuationForm({ locale, t, catalog, currentYear }: Props) {
   const model = make?.models.find((m) => m.slug === form.model);
   const version = model?.versions.find((v) => v.id === form.versionId);
 
+  // Models we can value first; the rest of the reference catalog after ("bientôt").
+  const modelOptions = useMemo(() => {
+    const all = make?.models ?? [];
+    const toOption = (m: (typeof all)[number]): [string, string] => [m.slug, m.name];
+    const priced = all.filter((m) => m.versions.length > 0).map(toOption);
+    const soon = all.filter((m) => m.versions.length === 0).map(toOption);
+    if (priced.length === 0 || soon.length === 0) return [...priced, ...soon];
+    return [
+      { label: t.form.modelsPriced, options: priced },
+      { label: t.form.modelsSoon, options: soon },
+    ];
+  }, [make, t]);
+
   const years = useMemo(() => {
     if (!version) return [];
     const end = Math.min(version.yearEnd ?? currentYear, currentYear);
@@ -205,30 +218,38 @@ export function ValuationForm({ locale, t, catalog, currentYear }: Props) {
               placeholder={t.form.select}
               error={showError('model')}
               disabled={!make}
-              options={(make?.models ?? []).map((m) => [m.slug, m.name])}
+              options={modelOptions}
             />
-            <Select
-              label={t.form.fields.version}
-              hint={t.form.hints.version}
-              value={form.versionId}
-              onChange={(v) => set('versionId', v)}
-              placeholder={t.form.select}
-              error={showError('versionId')}
-              disabled={!model}
-              options={(model?.versions ?? []).map((v) => [
-                v.id,
-                `${v.generation} · ${v.name} · ${t.enums.fuel[v.fuel as keyof Messages['enums']['fuel']]} · ${t.enums.gearbox[v.gearbox as keyof Messages['enums']['gearbox']]}`,
-              ])}
-            />
-            <Select
-              label={t.form.fields.year}
-              value={form.year}
-              onChange={(v) => set('year', v)}
-              placeholder={t.form.select}
-              error={showError('year')}
-              disabled={!version}
-              options={years.map((y) => [String(y), String(y)])}
-            />
+            {model && model.versions.length === 0 ? (
+              <p className="notice" role="status" style={{ gridColumn: '1 / -1', margin: 0 }}>
+                {t.form.notPriced}
+              </p>
+            ) : (
+              <>
+                <Select
+                  label={t.form.fields.version}
+                  hint={t.form.hints.version}
+                  value={form.versionId}
+                  onChange={(v) => set('versionId', v)}
+                  placeholder={t.form.select}
+                  error={showError('versionId')}
+                  disabled={!model}
+                  options={(model?.versions ?? []).map((v) => [
+                    v.id,
+                    `${v.generation} · ${v.name} · ${t.enums.fuel[v.fuel as keyof Messages['enums']['fuel']]} · ${t.enums.gearbox[v.gearbox as keyof Messages['enums']['gearbox']]}`,
+                  ])}
+                />
+                <Select
+                  label={t.form.fields.year}
+                  value={form.year}
+                  onChange={(v) => set('year', v)}
+                  placeholder={t.form.select}
+                  error={showError('year')}
+                  disabled={!version}
+                  options={years.map((y) => [String(y), String(y)])}
+                />
+              </>
+            )}
           </>
         )}
 
@@ -402,11 +423,14 @@ function Field({
   );
 }
 
+/** Options, optionally in labelled groups (`<optgroup>`). */
+type SelectOptions = [string, string][] | { label: string; options: [string, string][] }[];
+
 function Select(props: {
   label: string;
   value: string;
   onChange: (v: string) => void;
-  options: [string, string][];
+  options: SelectOptions;
   placeholder: string;
   hint?: string;
   error?: string | null;
@@ -424,11 +448,21 @@ function Select(props: {
         onChange={(e) => props.onChange(e.target.value)}
       >
         <option value="">{props.placeholder}</option>
-        {props.options.map(([value, label]) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
+        {props.options.map((o) =>
+          Array.isArray(o) ? (
+            <option key={o[0]} value={o[0]}>
+              {o[1]}
+            </option>
+          ) : (
+            <optgroup key={o.label} label={o.label}>
+              {o.options.map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </optgroup>
+          ),
+        )}
       </select>
     </Field>
   );

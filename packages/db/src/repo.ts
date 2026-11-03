@@ -1,6 +1,6 @@
 // Data access used by the web API. Every function takes an Executor so it can run
 // inside a transaction (tests roll back; admin saves are atomic).
-import type { BrandTier, Segment } from '@qima/shared';
+import type { BrandTier, MaNew, MaStatus, Segment } from '@qima/shared';
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import type { Executor } from './client';
 import {
@@ -29,22 +29,36 @@ export interface CatalogVersion {
 export interface CatalogModel {
   slug: string;
   name: string;
+  /** Sold new in Morocco today (reference catalog); null if unknown. */
+  maNew: MaNew | null;
+  /** Global production years (reference catalog). */
+  yearStart: number | null;
+  yearEnd: number | null;
+  /** Priced versions. Empty: the model is known but cannot be valued yet. */
   versions: CatalogVersion[];
 }
 export interface CatalogMake {
   slug: string;
   name: string;
+  maStatus: MaStatus | null;
   models: CatalogModel[];
 }
 
-/** Whole catalog as a make → model → version tree (small: a few hundred versions at most). */
+/**
+ * Whole catalog as a make → model → version tree: every reference model (≈ 730), with
+ * the priced versions of those that can be valued.
+ */
 export async function listCatalog(db: Executor): Promise<CatalogMake[]> {
   const rows = await db
     .select({
       makeSlug: makes.slug,
       makeName: makes.name,
+      makeStatus: makes.maStatus,
       modelSlug: models.slug,
       modelName: models.name,
+      modelMaNew: models.maNew,
+      modelYearStart: models.yearStart,
+      modelYearEnd: models.yearEnd,
       id: versions.id,
       name: versions.name,
       generation: generations.name,
@@ -55,29 +69,44 @@ export async function listCatalog(db: Executor): Promise<CatalogMake[]> {
       gearbox: versions.gearbox,
       body: versions.body,
     })
-    .from(versions)
-    .innerJoin(generations, eq(versions.generationId, generations.id))
-    .innerJoin(models, eq(generations.modelId, models.id))
-    .innerJoin(makes, eq(models.makeId, makes.id))
+    .from(makes)
+    .innerJoin(models, eq(models.makeId, makes.id))
+    .leftJoin(generations, eq(generations.modelId, models.id))
+    .leftJoin(versions, eq(versions.generationId, generations.id))
     .orderBy(asc(makes.name), asc(models.name), asc(generations.yearStart), asc(versions.name));
 
   const out: CatalogMake[] = [];
   for (const r of rows) {
-    let make = out.find((m) => m.slug === r.makeSlug);
-    if (!make) out.push((make = { slug: r.makeSlug, name: r.makeName, models: [] }));
-    let model = make.models.find((m) => m.slug === r.modelSlug);
-    if (!model) make.models.push((model = { slug: r.modelSlug, name: r.modelName, versions: [] }));
-    model.versions.push({
-      id: r.id,
-      name: r.name,
-      generation: r.generation,
-      yearStart: r.yearStart,
-      yearEnd: r.yearEnd,
-      engine: r.engine,
-      fuel: r.fuel,
-      gearbox: r.gearbox,
-      body: r.body,
-    });
+    let make = out.at(-1)?.slug === r.makeSlug ? out.at(-1) : undefined;
+    if (!make) {
+      out.push((make = { slug: r.makeSlug, name: r.makeName, maStatus: r.makeStatus, models: [] }));
+    }
+    let model = make.models.at(-1)?.slug === r.modelSlug ? make.models.at(-1) : undefined;
+    if (!model) {
+      make.models.push(
+        (model = {
+          slug: r.modelSlug,
+          name: r.modelName,
+          maNew: r.modelMaNew,
+          yearStart: r.modelYearStart,
+          yearEnd: r.modelYearEnd,
+          versions: [],
+        }),
+      );
+    }
+    if (r.id && r.name && r.generation && r.yearStart !== null) {
+      model.versions.push({
+        id: r.id,
+        name: r.name,
+        generation: r.generation,
+        yearStart: r.yearStart,
+        yearEnd: r.yearEnd,
+        engine: r.engine!,
+        fuel: r.fuel!,
+        gearbox: r.gearbox!,
+        body: r.body!,
+      });
+    }
   }
   return out;
 }
