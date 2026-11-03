@@ -1,4 +1,4 @@
-import { getActiveCoefficients, resolveVehicle, saveValuation } from '@qima/db';
+import { findCompCandidates, getActiveCoefficients, resolveVehicle, saveValuation } from '@qima/db';
 import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { handleValuate, moroccoToday } from '@/lib/valuation-service';
@@ -15,6 +15,7 @@ export async function POST(req: Request) {
     resolveVehicle: (versionId, year) => resolveVehicle(db, versionId, year),
     getActiveCoefficients: () => getActiveCoefficients(db),
     saveValuation: (v) => saveValuation(db, v),
+    findCompCandidates: (q) => findCompCandidates(db, q),
     today: () => moroccoToday(),
   });
   return NextResponse.json(result.body, { status: result.status });

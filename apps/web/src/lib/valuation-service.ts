@@ -1,8 +1,11 @@
 import type { CoefficientValue, ResolvedVehicle } from '@qima/db';
 import { fromCoefficientRows, valuate } from '@qima/engine';
 import {
+  feedbackRequestSchema,
   valuateRequestSchema,
   type ApiErrorCode,
+  type Comp,
+  type TransactionType,
   type ValuateRequest,
   type ValuationOutput,
   type VehicleContext,
@@ -18,6 +21,13 @@ export interface ValuationDeps {
     engineVersion: string;
     coefficientsVersion: string;
   }): Promise<string>;
+  /** v2: comp candidates of the same generation, fuel and gearbox (see findCompCandidates). */
+  findCompCandidates(q: {
+    versionId: string;
+    year: number;
+    yearWindow: number;
+    sinceDate: string;
+  }): Promise<Comp[]>;
   /** Today's date in Morocco, YYYY-MM-DD. */
   today(): string;
 }
@@ -81,7 +91,18 @@ export async function handleValuate(body: unknown, deps: ValuationDeps): Promise
     newPriceMAD: vehicle.newPriceMAD,
     newPriceIsEstimated: vehicle.newPriceIsEstimated,
   };
-  const valuation = valuate(input, { vehicle: vehicleContext, coefficients, valuationDate: today });
+  const comps = await deps.findCompCandidates({
+    versionId: input.versionId,
+    year: input.yearOfRegistration,
+    yearWindow: coefficients.comps.yearWindow,
+    sinceDate: addDays(today, -coefficients.comps.maxObservationAgeDays),
+  });
+  const valuation = valuate(input, {
+    vehicle: vehicleContext,
+    coefficients,
+    valuationDate: today,
+    comps,
+  });
 
   const id = await deps.saveValuation({
     // Keep the catalog facts used, so a stored valuation can be explained and replayed.
@@ -95,6 +116,68 @@ export async function handleValuate(body: unknown, deps: ValuationDeps): Promise
     coefficientsVersion: valuation.coefficientsVersion,
   });
   return { status: 200, body: { id, valuation, newPriceMAD: vehicle.newPriceMAD } };
+}
+
+export function addDays(isoDate: string, days: number): string {
+  const d = new Date(`${isoDate}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+// ── POST /api/v1/feedback ("I sold / bought it at X") ─────────────────────
+
+export interface FeedbackDeps {
+  /** Fair private-sale price of a stored valuation, or null if it does not exist. */
+  getValuationFair(id: string): Promise<number | null>;
+  /** Throws FeedbackError('ALREADY_REPORTED') on a second answer for the same valuation. */
+  saveTransactionFeedback(f: {
+    valuationId: string;
+    type: TransactionType;
+    priceMad: number;
+    date: string;
+  }): Promise<string>;
+  today(): string;
+}
+
+export type FeedbackResult =
+  | { status: 201; body: { ok: true } }
+  | { status: 400 | 404 | 409 | 422; body: { error: ApiError } };
+
+/** Reported prices outside [÷3, ×3] of our estimate are almost surely typos (or abuse). */
+const PLAUSIBLE_RATIO = 3;
+const MAX_FEEDBACK_AGE_DAYS = 730;
+
+export async function handleFeedback(body: unknown, deps: FeedbackDeps): Promise<FeedbackResult> {
+  const err = (status: 400 | 404 | 409 | 422, code: ApiErrorCode, message: string) =>
+    ({ status, body: { error: { code, message } } }) as FeedbackResult;
+  const parsed = feedbackRequestSchema.safeParse(body);
+  if (!parsed.success) return err(400, 'VALIDATION_ERROR', 'Invalid request body');
+  const f = parsed.data;
+
+  const today = deps.today();
+  const date = f.date ?? today;
+  if (date > today || date < addDays(today, -MAX_FEEDBACK_AGE_DAYS)) {
+    return err(422, 'VALIDATION_ERROR', 'Date must be within the last two years');
+  }
+  const fair = await deps.getValuationFair(f.valuationId);
+  if (fair === null) return err(404, 'UNKNOWN_VALUATION', 'Unknown valuation');
+  if (f.priceMAD > fair * PLAUSIBLE_RATIO || f.priceMAD < fair / PLAUSIBLE_RATIO) {
+    return err(422, 'IMPLAUSIBLE_PRICE', 'Price is too far from the estimate');
+  }
+  try {
+    await deps.saveTransactionFeedback({
+      valuationId: f.valuationId,
+      type: f.type,
+      priceMad: f.priceMAD,
+      date,
+    });
+  } catch (e) {
+    if ((e as { code?: string }).code === 'ALREADY_REPORTED') {
+      return err(409, 'ALREADY_REPORTED', 'Feedback already recorded for this valuation');
+    }
+    throw e;
+  }
+  return { status: 201, body: { ok: true } };
 }
 
 /** Current date in Morocco as YYYY-MM-DD. */

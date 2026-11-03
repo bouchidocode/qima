@@ -3,6 +3,7 @@ import { format, messages, valuationOutputSchema, type Locale, type Messages } f
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
+import { FeedbackForm } from '@/components/FeedbackForm';
 import { getDb } from '@/lib/db';
 import { formatMAD, formatNumber, getLocale } from '@/lib/i18n';
 import type { StoredValuationInput } from '@/lib/valuation-service';
@@ -72,6 +73,11 @@ export default async function ResultPage({
         {stored.vehicle?.newPriceIsEstimated && (
           <p className="notice small">{t.result.factorsEstimatedPrice}</p>
         )}
+        <p className="muted small" style={{ marginBlockEnd: 0 }}>
+          {v.compsUsed > 0
+            ? format(t.result.compsSome, { count: v.compsUsed })
+            : t.result.compsNone}
+        </p>
       </section>
 
       <section className="card" aria-labelledby="factors">
@@ -100,6 +106,8 @@ export default async function ResultPage({
           </tbody>
         </table>
       </section>
+
+      <FeedbackForm valuationId={id} t={t} />
 
       <p className="disclaimer">{t.disclaimer}</p>
       <p className="muted small">

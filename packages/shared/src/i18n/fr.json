@@ -156,7 +156,9 @@
     "fairPrice": "Prix juste",
     "newEstimate": "Nouvelle estimation",
     "notFound": "Estimation introuvable.",
-    "engine": "Moteur {engine} · coefficients {coefficients}"
+    "engine": "Moteur {engine} · coefficients {coefficients}",
+    "compsNone": "Pas encore assez d'annonces ou de ventes comparables : estimation basée sur nos règles de cote.",
+    "compsSome": "Basé aussi sur {count} annonce(s) et vente(s) comparables récentes."
   },
   "errors": {
     "generic": "Une erreur est survenue. Réessayez.",
@@ -164,7 +166,10 @@
     "UNKNOWN_VERSION": "Version inconnue.",
     "NO_NEW_PRICE": "Nous n'avons pas encore le prix du neuf pour cette version : estimation impossible pour l'instant.",
     "INVALID_YEAR": "L'année d'immatriculation est invalide.",
-    "NO_COEFFICIENTS": "Le service d'estimation n'est pas configuré."
+    "NO_COEFFICIENTS": "Le service d'estimation n'est pas configuré.",
+    "UNKNOWN_VALUATION": "Estimation introuvable.",
+    "ALREADY_REPORTED": "Vous avez déjà indiqué le prix pour cette estimation. Merci !",
+    "IMPLAUSIBLE_PRICE": "Ce prix semble très éloigné de l'estimation. Vérifiez le montant."
   },
   "admin": {
     "title": "Coefficients du moteur",
@@ -182,5 +187,14 @@
     "isActive": "active",
     "changed": "{count} valeur(s) modifiée(s)",
     "none": "Aucune version active. Lancez pnpm seed:import."
+  },
+  "feedback": {
+    "title": "Vous avez vendu ou acheté cette voiture ?",
+    "intro": "Indiquez le prix réel : cela rend les estimations plus justes pour tout le monde. Aucune donnée personnelle n'est demandée.",
+    "sold": "Je l'ai vendue",
+    "bought": "Je l'ai achetée",
+    "price": "Prix réel (MAD)",
+    "submit": "Envoyer",
+    "thanks": "Merci ! Votre prix aide à améliorer la cote."
   }
 }

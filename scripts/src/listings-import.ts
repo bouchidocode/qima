@@ -26,7 +26,14 @@ try {
   const rows: NewListing[] = [];
   const rejected: string[] = [];
   const unmatched: Record<string, number> = {};
-  for await (const r of adapter.read()) {
+  const records = [];
+  try {
+    for await (const r of adapter.read()) records.push(r);
+  } catch (e) {
+    console.error(e instanceof Error ? e.message : String(e));
+    process.exitCode = 1;
+  }
+  for (const r of records) {
     if (isRejected(r)) {
       rejected.push(`${r.ref}: ${r.reason}`);
       continue;
@@ -51,6 +58,7 @@ try {
     });
   }
 
+  if (process.exitCode) throw new Error('Import aborted, nothing stored.');
   const stored = await db.transaction((tx) => upsertListings(tx, rows));
   const normalized = rows.filter((r) => r.versionId).length;
   console.log(

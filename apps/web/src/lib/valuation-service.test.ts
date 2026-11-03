@@ -2,7 +2,14 @@ import type { ResolvedVehicle } from '@qima/db';
 import { DEFAULT_COEFFICIENTS, toCoefficientRows } from '@qima/engine';
 import { describe, expect, it, vi } from 'vitest';
 import { isAdminPath, isAuthorizedAdmin } from './admin-auth';
-import { handleValuate, moroccoToday, type ValuationDeps } from './valuation-service';
+import {
+  addDays,
+  handleFeedback,
+  handleValuate,
+  moroccoToday,
+  type FeedbackDeps,
+  type ValuationDeps,
+} from './valuation-service';
 
 const VERSION_ID = '11111111-1111-4111-8111-111111111111';
 
@@ -43,6 +50,7 @@ function deps(overrides: Partial<ValuationDeps> = {}): ValuationDeps {
       rows: toCoefficientRows(DEFAULT_COEFFICIENTS),
     })),
     saveValuation: vi.fn(async () => 'valuation-id'),
+    findCompCandidates: vi.fn(async () => []),
     today: () => '2026-11-01',
     ...overrides,
   };
@@ -94,6 +102,80 @@ describe('handleValuate', () => {
   it('503s when no coefficients are active', async () => {
     const res = await handleValuate(body, deps({ getActiveCoefficients: async () => null }));
     expect(res.status).toBe(503);
+  });
+});
+
+describe('handleValuate with comps', () => {
+  it('asks for recent comps in the coefficient window and uses them', async () => {
+    const comps = Array.from({ length: 20 }, () => ({
+      kind: 'transaction' as const,
+      sameVersion: true,
+      yearOfRegistration: 2019,
+      mileageKm: 150_000,
+      priceMAD: 90_000,
+      observedOn: '2026-10-01',
+    }));
+    const d = deps({ findCompCandidates: vi.fn(async () => comps) });
+    const res = await handleValuate(body, d);
+    expect(d.findCompCandidates).toHaveBeenCalledWith({
+      versionId: VERSION_ID,
+      year: 2019,
+      yearWindow: 1,
+      sinceDate: '2025-11-01',
+    });
+    expect(res.status === 200 && res.body.valuation).toMatchObject({
+      compsUsed: 20,
+      privateSale: { fair: 90_000 },
+    });
+  });
+});
+
+describe('handleFeedback', () => {
+  const VALUATION_ID = '22222222-2222-4222-8222-222222222222';
+  const fdeps = (o: Partial<FeedbackDeps> = {}): FeedbackDeps => ({
+    getValuationFair: vi.fn(async () => 80_000),
+    saveTransactionFeedback: vi.fn(async () => 'tx-id'),
+    today: () => '2026-11-01',
+    ...o,
+  });
+  const fb = { valuationId: VALUATION_ID, type: 'sale', priceMAD: 76_000 };
+
+  it('stores a plausible price, dated today by default', async () => {
+    const d = fdeps();
+    expect(await handleFeedback(fb, d)).toEqual({ status: 201, body: { ok: true } });
+    expect(d.saveTransactionFeedback).toHaveBeenCalledWith({
+      valuationId: VALUATION_ID,
+      type: 'sale',
+      priceMad: 76_000,
+      date: '2026-11-01',
+    });
+  });
+
+  it('rejects implausible prices, bad dates and unknown valuations', async () => {
+    const code = async (b: unknown, d = fdeps()) => {
+      const r = await handleFeedback(b, d);
+      return r.status === 201 ? null : r.body.error.code;
+    };
+    expect(await code({ ...fb, priceMAD: 300_000 })).toBe('IMPLAUSIBLE_PRICE');
+    expect(await code({ ...fb, priceMAD: 20_000 })).toBe('IMPLAUSIBLE_PRICE');
+    expect(await code({ ...fb, date: '2026-12-01' })).toBe('VALIDATION_ERROR');
+    expect(await code({ ...fb, date: '2023-01-01' })).toBe('VALIDATION_ERROR');
+    expect(await code({ ...fb, priceMAD: 7.5 })).toBe('VALIDATION_ERROR');
+    expect(await code(fb, fdeps({ getValuationFair: async () => null }))).toBe('UNKNOWN_VALUATION');
+  });
+
+  it('answers 409 to a second report for the same valuation', async () => {
+    const d = fdeps({
+      saveTransactionFeedback: async () => {
+        throw Object.assign(new Error('dup'), { code: 'ALREADY_REPORTED' });
+      },
+    });
+    expect((await handleFeedback(fb, d)).status).toBe(409);
+  });
+
+  it('adds days across months', () => {
+    expect(addDays('2026-11-01', -365)).toBe('2025-11-01');
+    expect(addDays('2026-01-31', 1)).toBe('2026-02-01');
   });
 });
 

@@ -11,3 +11,6 @@ coverage/
 *.log
 *.tsbuildinfo
 reports/
+data/listings/*
+!data/listings/TEMPLATE.csv
+!data/listings/README.md

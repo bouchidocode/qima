@@ -24,8 +24,16 @@ pnpm seed:import                           # catalog + filled prices + default c
 pnpm --filter @qima/web dev                # http://localhost:3000/fr
 pnpm lint && pnpm test
 pnpm seed:check                            # validate data/seed CSVs
+pnpm listings:import <file.csv> --source <slug>   # market listings (see data/listings/README.md)
+pnpm backtest                              # MAPE rules vs v2, per model → reports/
+pnpm calibrate [--publish]                 # fit depreciation per segment from market data
 ```
 
 - Admin: `/fr/admin/coefficients`, HTTP basic auth, user `admin`, password `ADMIN_PASSWORD`. Saving creates a new coefficients version and activates it; older versions can be re-activated.
 - A version with no row in `new_prices` cannot be valued yet (API returns `422 NO_NEW_PRICE`).
 - `packages/db` integration tests use `TEST_DATABASE_URL` (default `postgres://qima:qima@localhost:5432/qima_test`; create that database once).
+
+## Valuation engine
+
+- **v1 rules** (no data needed) and **v2 comps**: listings and "I sold it at X" answers of the same generation, fuel and gearbox (year ±1, km ±30 %) are normalized to the subject's age and km, listings discounted 8 % to transaction level, and blended with the rules (`w = min(1, n / 20)`). All parameters live in the versioned coefficients (`comps.*`).
+- Without market data, v2 gives exactly the v1 result (golden cases unchanged).

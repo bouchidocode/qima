@@ -57,6 +57,9 @@ export const API_ERROR_CODES = [
   'NO_NEW_PRICE',
   'INVALID_YEAR',
   'NO_COEFFICIENTS',
+  'UNKNOWN_VALUATION',
+  'ALREADY_REPORTED',
+  'IMPLAUSIBLE_PRICE',
 ] as const;
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
 
