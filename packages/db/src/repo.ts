@@ -21,6 +21,7 @@ export interface CatalogVersion {
   generation: string;
   yearStart: number;
   yearEnd: number | null;
+  engine: string;
   fuel: string;
   gearbox: string;
   body: string;
@@ -49,6 +50,7 @@ export async function listCatalog(db: Executor): Promise<CatalogMake[]> {
       generation: generations.name,
       yearStart: generations.yearStart,
       yearEnd: generations.yearEnd,
+      engine: versions.engine,
       fuel: versions.fuel,
       gearbox: versions.gearbox,
       body: versions.body,
@@ -71,6 +73,7 @@ export async function listCatalog(db: Executor): Promise<CatalogMake[]> {
       generation: r.generation,
       yearStart: r.yearStart,
       yearEnd: r.yearEnd,
+      engine: r.engine,
       fuel: r.fuel,
       gearbox: r.gearbox,
       body: r.body,

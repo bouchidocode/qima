@@ -106,6 +106,18 @@ importers:
         specifier: ^3.25.76
         version: 3.25.76
 
+  packages/sources:
+    dependencies:
+      '@qima/shared':
+        specifier: workspace:*
+        version: link:../shared
+      csv-parse:
+        specifier: ^5.6.0
+        version: 5.6.0
+      zod:
+        specifier: ^3.25.76
+        version: 3.25.76
+
   scripts:
     dependencies:
       '@qima/db':
