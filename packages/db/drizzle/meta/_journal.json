@@ -8,6 +8,13 @@
       "when": 1793676328961,
       "tag": "0000_short_preak",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793678715880,
+      "tag": "0001_mean_vertigo",
+      "breakpoints": true
     }
   ]
 }

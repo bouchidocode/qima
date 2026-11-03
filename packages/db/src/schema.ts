@@ -128,6 +128,8 @@ export const listings = pgTable(
     versionId: uuid('version_id').references(() => versions.id),
     rawMake: text('raw_make'),
     rawModel: text('raw_model'),
+    /** Version/trim text as published (e.g. "1.5 dCi 90 Laureate"), kept to re-run normalization. */
+    rawVersion: text('raw_version'),
     year: integer('year').notNull(),
     km: integer('km'),
     fuel: fuelEnum('fuel'),
@@ -141,6 +143,7 @@ export const listings = pgTable(
   (t) => [
     uniqueIndex('listings_source_external_uq').on(t.source, t.externalId),
     index('listings_version_year_idx').on(t.versionId, t.year),
+    index('listings_last_seen_idx').on(t.lastSeen),
     check('listings_price_positive', sql`${t.priceMad} > 0`),
   ],
 );
@@ -161,7 +164,12 @@ export const transactions = pgTable(
     type: transactionTypeEnum('type').notNull(),
     createdAt: createdAt(),
   },
-  (t) => [check('transactions_price_positive', sql`${t.priceMad} > 0`)],
+  (t) => [
+    check('transactions_price_positive', sql`${t.priceMad} > 0`),
+    // One "I sold / bought it at X" answer per valuation.
+    uniqueIndex('transactions_valuation_uq').on(t.valuationId),
+    index('transactions_version_year_idx').on(t.versionId, t.year),
+  ],
 );
 
 // ── Valuations & engine config ───────────────────────────────────────────

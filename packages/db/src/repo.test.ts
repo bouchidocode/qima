@@ -1,6 +1,4 @@
 import { TransactionRollbackError } from 'drizzle-orm';
-import { migrate } from 'drizzle-orm/postgres-js/migrator';
-import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createDb, type Database, type Executor } from './client';
 import {
@@ -25,7 +23,6 @@ describe.skipIf(!url)('repo (integration)', () => {
   beforeAll(async () => {
     conn = createDb(url!, { max: 1 });
     db = conn.db;
-    await migrate(db, { migrationsFolder: fileURLToPath(new URL('../drizzle', import.meta.url)) });
   });
   afterAll(() => conn?.close());
 
