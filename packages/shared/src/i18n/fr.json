@@ -1,0 +1,18 @@
+{
+  "disclaimer": "Estimation indicative, pas une expertise.",
+  "factors": {
+    "age": "Âge du véhicule",
+    "mileage": "Kilométrage",
+    "body": "État de la carrosserie",
+    "mechanical": "État mécanique",
+    "accident": "Historique d'accident",
+    "tyres": "Pneus",
+    "origin": "Origine",
+    "owners": "Nombre de propriétaires",
+    "serviceBook": "Carnet d'entretien",
+    "city": "Ville d'immatriculation",
+    "gearbox": "Boîte de vitesses",
+    "colour": "Couleur",
+    "options": "Options"
+  }
+}
