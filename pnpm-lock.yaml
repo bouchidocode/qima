@@ -73,12 +73,21 @@ importers:
 
   scripts:
     dependencies:
+      '@qima/db':
+        specifier: workspace:*
+        version: link:../packages/db
+      '@qima/engine':
+        specifier: workspace:*
+        version: link:../packages/engine
       '@qima/shared':
         specifier: workspace:*
         version: link:../packages/shared
       csv-parse:
         specifier: ^5.6.0
         version: 5.6.0
+      drizzle-orm:
+        specifier: ^0.36.4
+        version: 0.36.4(postgres@3.4.9)
       zod:
         specifier: ^3.25.76
         version: 3.25.76
