@@ -1,0 +1,20 @@
+{
+  "name": "@qima/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "seed:check": "tsx src/seed-check.ts"
+  },
+  "dependencies": {
+    "@qima/shared": "workspace:*",
+    "csv-parse": "^5.6.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
