@@ -84,5 +84,6 @@ export const FACTOR_KEYS = [
   'colour',
   'options',
   'newPriceCap',
+  'marketComps',
 ] as const;
 export type FactorKey = (typeof FACTOR_KEYS)[number];

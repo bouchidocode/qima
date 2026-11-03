@@ -1,7 +1,7 @@
 {
   "note": "Golden cases for engine v1. New prices are SYNTHETIC test values, not market data. Expected outputs were computed by an independent reference implementation of SPEC §5 and hand-reviewed; regenerate only on a deliberate engine or coefficient change.",
   "valuationDate": "2026-11-01",
-  "coefficientsVersion": "v1.0-assumptions",
+  "coefficientsVersion": "v2.0-assumptions",
   "cases": [
     {
       "id": "01-logan-diesel-typical",

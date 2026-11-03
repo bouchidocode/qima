@@ -24,7 +24,8 @@
     "gearbox": "Boîte de vitesses",
     "colour": "Couleur",
     "options": "Options",
-    "newPriceCap": "Plafond par rapport au prix du neuf"
+    "newPriceCap": "Plafond par rapport au prix du neuf",
+    "marketComps": "Prix du marché (annonces et ventes comparables)"
   },
   "form": {
     "title": "Estimez votre voiture",

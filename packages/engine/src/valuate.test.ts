@@ -2,7 +2,7 @@ import { valuationOutputSchema, type VehicleContext } from '@qima/shared';
 import { describe, expect, it } from 'vitest';
 import { coefficientSetSchema } from './coefficients/schema';
 import { fromCoefficientRows, toCoefficientRows } from './coefficients/rows';
-import { COEFFICIENTS_V1 } from './coefficients/v1';
+import { DEFAULT_COEFFICIENTS } from './coefficients/defaults';
 import { baseInput } from './test-fixtures';
 import { valuate, type ValuateContext } from './valuate';
 import { ENGINE_VERSION } from './version';
@@ -15,7 +15,7 @@ const vehicle: VehicleContext = {
 };
 const ctx: ValuateContext = {
   vehicle,
-  coefficients: COEFFICIENTS_V1,
+  coefficients: DEFAULT_COEFFICIENTS,
   valuationDate: '2026-11-01',
 };
 
@@ -24,7 +24,7 @@ describe('valuate', () => {
     const out = valuate(baseInput, ctx);
     expect(valuationOutputSchema.parse(out)).toEqual(out);
     expect(out.engineVersion).toBe(ENGINE_VERSION);
-    expect(out.coefficientsVersion).toBe(COEFFICIENTS_V1.version);
+    expect(out.coefficientsVersion).toBe(DEFAULT_COEFFICIENTS.version);
     expect(out.compsUsed).toBe(0);
   });
 
@@ -84,7 +84,7 @@ describe('valuate', () => {
   });
 
   it('uses whatever coefficients it is given (none are hard-coded)', () => {
-    const c = structuredClone(COEFFICIENTS_V1);
+    const c = structuredClone(DEFAULT_COEFFICIENTS);
     c.dealerMargin.B = 0.5;
     const out = valuate(baseInput, { ...ctx, coefficients: c });
     expect(out.tradeIn.fair).toBe(Math.round(out.privateSale.fair * 0.5));
@@ -97,23 +97,23 @@ describe('valuate', () => {
 
 describe('coefficient rows', () => {
   it('round-trips through DB rows', () => {
-    const rows = toCoefficientRows(COEFFICIENTS_V1);
-    expect(fromCoefficientRows(COEFFICIENTS_V1.version, rows)).toEqual(COEFFICIENTS_V1);
+    const rows = toCoefficientRows(DEFAULT_COEFFICIENTS);
+    expect(fromCoefficientRows(DEFAULT_COEFFICIENTS.version, rows)).toEqual(DEFAULT_COEFFICIENTS);
   });
 
   it('puts segment-specific values in the segment column', () => {
-    const rows = toCoefficientRows(COEFFICIENTS_V1);
+    const rows = toCoefficientRows(DEFAULT_COEFFICIENTS);
     expect(rows).toContainEqual({ key: 'depreciation.floor', segment: 'LCV', value: 0.2 });
     expect(rows).toContainEqual({ key: 'dealerMargin', segment: 'D', value: 0.18 });
     expect(rows).toContainEqual({ key: 'market.city.rabat', segment: null, value: 1.03 });
   });
 
   it('refuses an incomplete set', () => {
-    const rows = toCoefficientRows(COEFFICIENTS_V1).filter((r) => r.key !== 'retailMargin');
+    const rows = toCoefficientRows(DEFAULT_COEFFICIENTS).filter((r) => r.key !== 'retailMargin');
     expect(() => fromCoefficientRows('broken', rows)).toThrow();
   });
 
   it('validates the default set', () => {
-    expect(coefficientSetSchema.safeParse(COEFFICIENTS_V1).success).toBe(true);
+    expect(coefficientSetSchema.safeParse(DEFAULT_COEFFICIENTS).success).toBe(true);
   });
 });

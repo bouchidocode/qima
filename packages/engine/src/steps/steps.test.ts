@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COEFFICIENTS_V1 as C } from '../coefficients/v1';
+import { DEFAULT_COEFFICIENTS as C } from '../coefficients/defaults';
 import {
   cityAdj,
   conditionAdjustments,

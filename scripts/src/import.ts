@@ -8,7 +8,7 @@ import {
   publishCoefficientVersion,
   type Executor,
 } from '@qima/db';
-import { COEFFICIENTS_V1, toCoefficientRows } from '@qima/engine';
+import { DEFAULT_COEFFICIENTS, toCoefficientRows } from '@qima/engine';
 import type { CatalogVersionRow, NewPriceRow } from '@qima/shared';
 import { sql } from 'drizzle-orm';
 
@@ -101,9 +101,9 @@ export async function ensureCoefficients(
   if (active) return { version: active.version, created: false };
   await publishCoefficientVersion(
     db,
-    COEFFICIENTS_V1.version,
-    toCoefficientRows(COEFFICIENTS_V1),
+    DEFAULT_COEFFICIENTS.version,
+    toCoefficientRows(DEFAULT_COEFFICIENTS),
     'Default v1 assumptions (packages/engine/src/coefficients/v1.ts)',
   );
-  return { version: COEFFICIENTS_V1.version, created: true };
+  return { version: DEFAULT_COEFFICIENTS.version, created: true };
 }

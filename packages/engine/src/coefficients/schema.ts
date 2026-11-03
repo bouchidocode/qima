@@ -100,6 +100,30 @@ export const coefficientSetSchema = z.object({
   retailMargin: rate,
   /** A used car's fair price never exceeds this share of its new price. */
   maxShareOfNewPrice: z.number().positive().max(1.5),
+  /** Engine v2: market comparables (listings + user-reported transactions). */
+  comps: z.object({
+    /** Listing (asking) price × (1 − discount) ≈ transaction price. Not applied to transactions. */
+    listingToTransactionDiscount: rate,
+    /** Number of comps at which the comps estimate gets full weight (w = min(1, n / this)). */
+    compsForFullWeight: z.number().int().positive(),
+    /** Comps must be within ± this many registration years. */
+    yearWindow: z.number().int().min(0),
+    /** Comps must be within ± this share of the subject's mileage… */
+    kmWindowPct: rate,
+    /** …or within this many km, whichever is larger. */
+    kmWindowMinKm: z.number().int().min(0),
+    maxComps: z.number().int().positive(),
+    /** Ignore listings/transactions observed longer ago than this. */
+    maxObservationAgeDays: z.number().int().positive(),
+    /** Ranking penalty for a comp of another version of the same generation (1 = one year apart). */
+    differentVersionDistance: z.number().min(0),
+    /** Confidence added at full comps weight. */
+    confidenceBoost: rate,
+    /** Relative IQR of normalized comp prices above which comps are considered noisy… */
+    dispersionThreshold: z.number().positive(),
+    /** …and confidence is reduced by this much. */
+    dispersionPenalty: rate,
+  }),
 });
 
 export type CoefficientSet = z.infer<typeof coefficientSetSchema>;

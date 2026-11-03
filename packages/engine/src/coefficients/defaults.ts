@@ -1,15 +1,15 @@
 import { coefficientSetSchema, type CoefficientSet } from './schema';
 
 /**
- * Default coefficients for engine v1.
+ * Default coefficients for the engine (v1 rules + v2 comps).
  *
  * ⚠️ ASSUMPTIONS, NOT FACTS. Every value below is a hand-picked starting point
  * (SPEC §5) to be calibrated against comps and user-reported transactions in v2.
  * The runtime source of truth is the `coefficients` table; this object seeds it
  * and is used by tests.
  */
-export const COEFFICIENTS_V1: CoefficientSet = coefficientSetSchema.parse({
-  version: 'v1.0-assumptions',
+export const DEFAULT_COEFFICIENTS: CoefficientSet = coefficientSetSchema.parse({
+  version: 'v2.0-assumptions',
   // Morocco-tuned: lower than typical EU curves (high demand under 100k MAD).
   depreciation: {
     A: { firstYearDrop: 0.12, annualRate: 0.08, floor: 0.15 },
@@ -66,4 +66,18 @@ export const COEFFICIENTS_V1: CoefficientSet = coefficientSetSchema.parse({
   retailMargin: 0.08,
   // Guardrail: stacked bonuses must not value a near-new used car above new.
   maxShareOfNewPrice: 0.95,
+  comps: {
+    // Asking prices run ~5-15% above transaction prices in Morocco (SPEC §2).
+    listingToTransactionDiscount: 0.08,
+    compsForFullWeight: 20,
+    yearWindow: 1,
+    kmWindowPct: 0.3,
+    kmWindowMinKm: 15_000,
+    maxComps: 30,
+    maxObservationAgeDays: 365,
+    differentVersionDistance: 0.5,
+    confidenceBoost: 0.3,
+    dispersionThreshold: 0.25,
+    dispersionPenalty: 0.1,
+  },
 });

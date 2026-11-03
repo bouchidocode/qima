@@ -1,5 +1,5 @@
 import type { ResolvedVehicle } from '@qima/db';
-import { COEFFICIENTS_V1, toCoefficientRows } from '@qima/engine';
+import { DEFAULT_COEFFICIENTS, toCoefficientRows } from '@qima/engine';
 import { describe, expect, it, vi } from 'vitest';
 import { isAdminPath, isAuthorizedAdmin } from './admin-auth';
 import { handleValuate, moroccoToday, type ValuationDeps } from './valuation-service';
@@ -39,8 +39,8 @@ function deps(overrides: Partial<ValuationDeps> = {}): ValuationDeps {
   return {
     resolveVehicle: vi.fn(async () => vehicle),
     getActiveCoefficients: vi.fn(async () => ({
-      version: COEFFICIENTS_V1.version,
-      rows: toCoefficientRows(COEFFICIENTS_V1),
+      version: DEFAULT_COEFFICIENTS.version,
+      rows: toCoefficientRows(DEFAULT_COEFFICIENTS),
     })),
     saveValuation: vi.fn(async () => 'valuation-id'),
     today: () => '2026-11-01',
@@ -56,7 +56,7 @@ describe('handleValuate', () => {
     if (res.status !== 200) return;
     expect(res.body.id).toBe('valuation-id');
     expect(res.body.valuation.privateSale.fair).toBe(81_374);
-    expect(res.body.valuation.coefficientsVersion).toBe(COEFFICIENTS_V1.version);
+    expect(res.body.valuation.coefficientsVersion).toBe(DEFAULT_COEFFICIENTS.version);
     expect(d.resolveVehicle).toHaveBeenCalledWith(VERSION_ID, 2019);
     expect(d.saveValuation).toHaveBeenCalledWith(
       expect.objectContaining({ engineVersion: res.body.valuation.engineVersion }),
