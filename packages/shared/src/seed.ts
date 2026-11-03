@@ -3,7 +3,10 @@ import { BODIES, BRAND_TIERS, FUELS, GEARBOXES, SEGMENTS } from './enums';
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'expected a lowercase slug');
 const optionalInt = (min: number, max: number) =>
-  z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(min).max(max).optional());
+  z.preprocess(
+    (v) => (v === '' ? undefined : v),
+    z.coerce.number().int().min(min).max(max).optional(),
+  );
 
 /** One row of data/seed/catalog_versions.csv. */
 export const catalogVersionRowSchema = z.object({

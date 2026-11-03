@@ -54,7 +54,9 @@ describe('i18n', () => {
   });
 
   it('has the same keys in fr and ar', () => {
-    expect(Object.keys(messages.ar.factors).sort()).toEqual(Object.keys(messages.fr.factors).sort());
+    expect(Object.keys(messages.ar.factors).sort()).toEqual(
+      Object.keys(messages.fr.factors).sort(),
+    );
   });
 
   it('marks Arabic as RTL', () => {

@@ -33,7 +33,16 @@ export type TyreState = (typeof TYRE_STATES)[number];
 export const OPTIONS = ['auto_ac', 'gps', 'leather', 'camera', 'sunroof'] as const;
 export type CarOption = (typeof OPTIONS)[number];
 
-export const COLOURS = ['white', 'black', 'grey', 'silver', 'blue', 'red', 'beige', 'other'] as const;
+export const COLOURS = [
+  'white',
+  'black',
+  'grey',
+  'silver',
+  'blue',
+  'red',
+  'beige',
+  'other',
+] as const;
 export type Colour = (typeof COLOURS)[number];
 
 export const TRANSACTION_TYPES = ['sale', 'purchase'] as const;
