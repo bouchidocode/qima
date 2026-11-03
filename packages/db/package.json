@@ -17,7 +17,8 @@
   },
   "dependencies": {
     "@qima/shared": "workspace:*",
-    "drizzle-orm": "^0.36.4"
+    "drizzle-orm": "^0.36.4",
+    "postgres": "^3.4.9"
   },
   "devDependencies": {
     "drizzle-kit": "^0.28.1"
