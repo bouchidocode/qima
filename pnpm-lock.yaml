@@ -53,6 +53,15 @@ importers:
         specifier: ^0.28.1
         version: 0.28.1
 
+  packages/engine:
+    dependencies:
+      '@qima/shared':
+        specifier: workspace:*
+        version: link:../shared
+      zod:
+        specifier: ^3.25.76
+        version: 3.25.76
+
   packages/shared:
     dependencies:
       zod:
