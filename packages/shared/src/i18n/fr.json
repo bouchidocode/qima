@@ -13,6 +13,7 @@
     "city": "Ville d'immatriculation",
     "gearbox": "Boîte de vitesses",
     "colour": "Couleur",
-    "options": "Options"
+    "options": "Options",
+    "newPriceCap": "Plafond par rapport au prix du neuf"
   }
 }

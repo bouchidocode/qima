@@ -98,6 +98,8 @@ export const coefficientSetSchema = z.object({
   dealerMargin: perEnum(SEGMENTS, rate),
   /** Dealer retail = fair × (1 + retailMargin). */
   retailMargin: rate,
+  /** A used car's fair price never exceeds this share of its new price. */
+  maxShareOfNewPrice: z.number().positive().max(1.5),
 });
 
 export type CoefficientSet = z.infer<typeof coefficientSetSchema>;

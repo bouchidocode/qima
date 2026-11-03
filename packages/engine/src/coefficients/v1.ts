@@ -64,4 +64,6 @@ export const COEFFICIENTS_V1: CoefficientSet = coefficientSetSchema.parse({
   spread: { atZeroConfidence: 0.25, atFullConfidence: 0.05 },
   dealerMargin: { A: 0.15, B: 0.14, C: 0.15, D: 0.18, SUV: 0.15, LCV: 0.13 },
   retailMargin: 0.08,
+  // Guardrail: stacked bonuses must not value a near-new used car above new.
+  maxShareOfNewPrice: 0.95,
 });

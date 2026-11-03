@@ -1,0 +1,842 @@
+{
+  "note": "Golden cases for engine v1. New prices are SYNTHETIC test values, not market data. Expected outputs were computed by an independent reference implementation of SPEC §5 and hand-reviewed; regenerate only on a deliberate engine or coefficient change.",
+  "valuationDate": "2026-11-01",
+  "coefficientsVersion": "v1.0-assumptions",
+  "cases": [
+    {
+      "id": "01-logan-diesel-typical",
+      "description": "Dacia Logan diesel 2019, average km, 2nd owner, Casablanca — the most common listing profile.",
+      "vehicle": {
+        "segment": "B",
+        "brandTier": "budget",
+        "newPriceMAD": 135000,
+        "newPriceIsEstimated": false
+      },
+      "input": {
+        "make": "dacia",
+        "model": "logan",
+        "yearOfRegistration": 2019,
+        "fuel": "diesel",
+        "gearbox": "manual",
+        "mileageKm": 150000,
+        "origin": "maroc",
+        "numberOfOwners": 2,
+        "city": "casablanca",
+        "serviceBook": false,
+        "bodyCondition": "good",
+        "mechanicalCondition": "good",
+        "accident": "none",
+        "tyres": "good",
+        "options": [],
+        "colour": "white"
+      },
+      "debug": {
+        "ageYears": 7.3333,
+        "ageMultiplier": 0.596,
+        "expectedKm": 161333,
+        "mileageMultiplier": 1.0113
+      },
+      "expected": {
+        "privateSale": {
+          "low": 69982,
+          "fair": 81374,
+          "high": 92766
+        },
+        "tradeIn": {
+          "low": 60185,
+          "fair": 69982,
+          "high": 79779
+        },
+        "dealerRetail": {
+          "fair": 87884
+        },
+        "confidence": 0.55,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -40.4,
+            "impactMAD": -54537
+          },
+          {
+            "key": "mileage",
+            "impactPct": 1.1,
+            "impactMAD": 911
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-golf-high-km-ww",
+      "description": "VW Golf diesel 2017, 280k km, WW-plated import, 3 owners, fair body, worn tyres.",
+      "vehicle": {
+        "segment": "C",
+        "brandTier": "mainstream",
+        "newPriceMAD": 290000,
+        "newPriceIsEstimated": false
+      },
+      "input": {
+        "make": "volkswagen",
+        "model": "golf",
+        "yearOfRegistration": 2017,
+        "fuel": "diesel",
+        "gearbox": "manual",
+        "mileageKm": 280000,
+        "origin": "ww_importee",
+        "numberOfOwners": 3,
+        "city": "marrakech",
+        "serviceBook": true,
+        "bodyCondition": "fair",
+        "mechanicalCondition": "good",
+        "accident": "none",
+        "tyres": "worn",
+        "options": ["auto_ac", "gps"],
+        "colour": "grey"
+      },
+      "debug": {
+        "ageYears": 9.3333,
+        "ageMultiplier": 0.4393,
+        "expectedKm": 205333,
+        "mileageMultiplier": 0.888
+      },
+      "expected": {
+        "privateSale": {
+          "low": 85942,
+          "fair": 99932,
+          "high": 113922
+        },
+        "tradeIn": {
+          "low": 73050,
+          "fair": 84942,
+          "high": 96834
+        },
+        "dealerRetail": {
+          "fair": 107927
+        },
+        "confidence": 0.55,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -56.1,
+            "impactMAD": -162617
+          },
+          {
+            "key": "mileage",
+            "impactPct": -11.2,
+            "impactMAD": -14267
+          },
+          {
+            "key": "body",
+            "impactPct": -6.0,
+            "impactMAD": -6787
+          },
+          {
+            "key": "tyres",
+            "impactPct": -1.0,
+            "impactMAD": -1063
+          },
+          {
+            "key": "origin",
+            "impactPct": -5.0,
+            "impactMAD": -5263
+          },
+          {
+            "key": "owners",
+            "impactPct": -3.0,
+            "impactMAD": -3000
+          },
+          {
+            "key": "serviceBook",
+            "impactPct": 2.0,
+            "impactMAD": 1940
+          },
+          {
+            "key": "options",
+            "impactPct": 1.0,
+            "impactMAD": 989
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-tucson-dedouanee",
+      "description": "Hyundai Tucson diesel auto 2021, customs-cleared import, first hand, excellent, well equipped.",
+      "vehicle": {
+        "segment": "SUV",
+        "brandTier": "mainstream",
+        "newPriceMAD": 380000,
+        "newPriceIsEstimated": false
+      },
+      "input": {
+        "make": "hyundai",
+        "model": "tucson",
+        "yearOfRegistration": 2021,
+        "fuel": "diesel",
+        "gearbox": "automatic",
+        "mileageKm": 70000,
+        "origin": "dedouanee",
+        "numberOfOwners": 1,
+        "city": "tanger",
+        "serviceBook": true,
+        "bodyCondition": "excellent",
+        "mechanicalCondition": "excellent",
+        "accident": "none",
+        "tyres": "good",
+        "options": ["auto_ac", "gps", "leather", "camera"],
+        "colour": "black"
+      },
+      "debug": {
+        "ageYears": 5.3333,
+        "ageMultiplier": 0.6572,
+        "expectedKm": 117333,
+        "mileageMultiplier": 1.0473
+      },
+      "expected": {
+        "privateSale": {
+          "low": 272586,
+          "fair": 316961,
+          "high": 361336
+        },
+        "tradeIn": {
+          "low": 231699,
+          "fair": 269417,
+          "high": 307135
+        },
+        "dealerRetail": {
+          "fair": 342318
+        },
+        "confidence": 0.55,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -34.3,
+            "impactMAD": -130281
+          },
+          {
+            "key": "mileage",
+            "impactPct": 4.7,
+            "impactMAD": 11820
+          },
+          {
+            "key": "body",
+            "impactPct": 3.0,
+            "impactMAD": 7847
+          },
+          {
+            "key": "mechanical",
+            "impactPct": 2.0,
+            "impactMAD": 5387
+          },
+          {
+            "key": "origin",
+            "impactPct": 4.0,
+            "impactMAD": 10991
+          },
+          {
+            "key": "owners",
+            "impactPct": 3.0,
+            "impactMAD": 8573
+          },
+          {
+            "key": "serviceBook",
+            "impactPct": 2.0,
+            "impactMAD": 5887
+          },
+          {
+            "key": "gearbox",
+            "impactPct": 3.0,
+            "impactMAD": 9007
+          },
+          {
+            "key": "options",
+            "impactPct": 2.5,
+            "impactMAD": 7730
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-clio-first-hand",
+      "description": "Renault Clio petrol 2022, first hand with service book, low km, red.",
+      "vehicle": {
+        "segment": "B",
+        "brandTier": "mainstream",
+        "newPriceMAD": 175000,
+        "newPriceIsEstimated": false
+      },
+      "input": {
+        "make": "renault",
+        "model": "clio",
+        "yearOfRegistration": 2022,
+        "fuel": "petrol",
+        "gearbox": "manual",
+        "mileageKm": 30000,
+        "origin": "maroc",
+        "numberOfOwners": 1,
+        "city": "casablanca",
+        "serviceBook": true,
+        "bodyCondition": "good",
+        "mechanicalCondition": "good",
+        "accident": "none",
+        "tyres": "good",
+        "options": ["auto_ac"],
+        "colour": "red"
+      },
+      "debug": {
+        "ageYears": 4.3333,
+        "ageMultiplier": 0.7066,
+        "expectedKm": 65000,
+        "mileageMultiplier": 1.035
+      },
+      "expected": {
+        "privateSale": {
+          "low": 112567,
+          "fair": 132432,
+          "high": 152297
+        },
+        "tradeIn": {
+          "low": 96808,
+          "fair": 113892,
+          "high": 130976
+        },
+        "dealerRetail": {
+          "fair": 143027
+        },
+        "confidence": 0.5,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -29.3,
+            "impactMAD": -51342
+          },
+          {
+            "key": "mileage",
+            "impactPct": 3.5,
+            "impactMAD": 4328
+          },
+          {
+            "key": "owners",
+            "impactPct": 3.0,
+            "impactMAD": 3840
+          },
+          {
+            "key": "serviceBook",
+            "impactPct": 2.0,
+            "impactMAD": 2637
+          },
+          {
+            "key": "colour",
+            "impactPct": -2.0,
+            "impactMAD": -2690
+          },
+          {
+            "key": "options",
+            "impactPct": 0.5,
+            "impactMAD": 659
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-208-automatic-minor-accident",
+      "description": "Peugeot 208 petrol automatic 2020, minor accident, 2 owners, Fès.",
+      "vehicle": {
+        "segment": "B",
+        "brandTier": "mainstream",
+        "newPriceMAD": 210000,
+        "newPriceIsEstimated": false
+      },
+      "input": {
+        "make": "peugeot",
+        "model": "208",
+        "yearOfRegistration": 2020,
+        "fuel": "petrol",
+        "gearbox": "automatic",
+        "mileageKm": 75000,
+        "origin": "maroc",
+        "numberOfOwners": 2,
+        "city": "fes",
+        "serviceBook": true,
+        "bodyCondition": "good",
+        "mechanicalCondition": "good",
+        "accident": "minor",
+        "tyres": "good",
+        "options": ["camera"],
+        "colour": "blue"
+      },
+      "debug": {
+        "ageYears": 6.3333,
+        "ageMultiplier": 0.6112,
+        "expectedKm": 95000,
+        "mileageMultiplier": 1.02
+      },
+      "expected": {
+        "privateSale": {
+          "low": 111797,
+          "fair": 129997,
+          "high": 148197
+        },
+        "tradeIn": {
+          "low": 96145,
+          "fair": 111797,
+          "high": 127449
+        },
+        "dealerRetail": {
+          "fair": 140397
+        },
+        "confidence": 0.55,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -38.9,
+            "impactMAD": -81657
+          },
+          {
+            "key": "mileage",
+            "impactPct": 2.0,
+            "impactMAD": 2566
+          },
+          {
+            "key": "accident",
+            "impactPct": -5.0,
+            "impactMAD": -6545
+          },
+          {
+            "key": "serviceBook",
+            "impactPct": 2.0,
+            "impactMAD": 2487
+          },
+          {
+            "key": "gearbox",
+            "impactPct": 3.0,
+            "impactMAD": 3806
+          },
+          {
+            "key": "colour",
+            "impactPct": -1.0,
+            "impactMAD": -1307
+          },
+          {
+            "key": "options",
+            "impactPct": 0.5,
+            "impactMAD": 647
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-kangoo-old-poor",
+      "description": "Renault Kangoo diesel 2009, 420k km, 4 owners, poor body, tyres to replace, estimated new price.",
+      "vehicle": {
+        "segment": "LCV",
+        "brandTier": "mainstream",
+        "newPriceMAD": 160000,
+        "newPriceIsEstimated": true
+      },
+      "input": {
+        "make": "renault",
+        "model": "kangoo",
+        "yearOfRegistration": 2009,
+        "fuel": "diesel",
+        "gearbox": "manual",
+        "mileageKm": 420000,
+        "origin": "maroc",
+        "numberOfOwners": 4,
+        "city": "agadir",
+        "serviceBook": false,
+        "bodyCondition": "poor",
+        "mechanicalCondition": "fair",
+        "accident": "minor",
+        "tyres": "replace",
+        "options": [],
+        "colour": "white"
+      },
+      "debug": {
+        "ageYears": 17.3333,
+        "ageMultiplier": 0.3349,
+        "expectedKm": 381333,
+        "mileageMultiplier": 0.942
+      },
+      "expected": {
+        "privateSale": {
+          "low": 27425,
+          "fair": 33445,
+          "high": 39465
+        },
+        "tradeIn": {
+          "low": 23860,
+          "fair": 29097,
+          "high": 34334
+        },
+        "dealerRetail": {
+          "fair": 36121
+        },
+        "confidence": 0.35,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -66.5,
+            "impactMAD": -106421
+          },
+          {
+            "key": "mileage",
+            "impactPct": -5.8,
+            "impactMAD": -3107
+          },
+          {
+            "key": "body",
+            "impactPct": -15.0,
+            "impactMAD": -7571
+          },
+          {
+            "key": "mechanical",
+            "impactPct": -10.0,
+            "impactMAD": -4290
+          },
+          {
+            "key": "accident",
+            "impactPct": -5.0,
+            "impactMAD": -1931
+          },
+          {
+            "key": "tyres",
+            "impactPct": -3.0,
+            "impactMAD": -1100
+          },
+          {
+            "key": "owners",
+            "impactPct": -6.0,
+            "impactMAD": -2135
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-duster-major-accident",
+      "description": "Dacia Duster diesel 2018 with major accident history — big discount and lower confidence.",
+      "vehicle": {
+        "segment": "SUV",
+        "brandTier": "budget",
+        "newPriceMAD": 180000,
+        "newPriceIsEstimated": false
+      },
+      "input": {
+        "make": "dacia",
+        "model": "duster",
+        "yearOfRegistration": 2018,
+        "fuel": "diesel",
+        "gearbox": "manual",
+        "mileageKm": 160000,
+        "origin": "maroc",
+        "numberOfOwners": 2,
+        "city": "meknes",
+        "serviceBook": false,
+        "bodyCondition": "fair",
+        "mechanicalCondition": "good",
+        "accident": "major",
+        "tyres": "worn",
+        "options": [],
+        "colour": "beige"
+      },
+      "debug": {
+        "ageYears": 8.3333,
+        "ageMultiplier": 0.5585,
+        "expectedKm": 183333,
+        "mileageMultiplier": 1.0233
+      },
+      "expected": {
+        "privateSale": {
+          "low": 63795,
+          "fair": 75053,
+          "high": 86311
+        },
+        "tradeIn": {
+          "low": 54226,
+          "fair": 63795,
+          "high": 73364
+        },
+        "dealerRetail": {
+          "fair": 81057
+        },
+        "confidence": 0.5,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -44.2,
+            "impactMAD": -79475
+          },
+          {
+            "key": "mileage",
+            "impactPct": 2.3,
+            "impactMAD": 2345
+          },
+          {
+            "key": "body",
+            "impactPct": -6.0,
+            "impactMAD": -6172
+          },
+          {
+            "key": "accident",
+            "impactPct": -20.0,
+            "impactMAD": -19340
+          },
+          {
+            "key": "tyres",
+            "impactPct": -1.0,
+            "impactMAD": -773
+          },
+          {
+            "key": "colour",
+            "impactPct": -2.0,
+            "impactMAD": -1532
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-sandero-near-new",
+      "description": "Dacia Sandero petrol registered 2026, 5k km, excellent — first-year linear depreciation.",
+      "vehicle": {
+        "segment": "B",
+        "brandTier": "budget",
+        "newPriceMAD": 150000,
+        "newPriceIsEstimated": false
+      },
+      "input": {
+        "make": "dacia",
+        "model": "sandero",
+        "yearOfRegistration": 2026,
+        "fuel": "petrol",
+        "gearbox": "manual",
+        "mileageKm": 5000,
+        "origin": "maroc",
+        "numberOfOwners": 1,
+        "city": "casablanca",
+        "serviceBook": true,
+        "bodyCondition": "excellent",
+        "mechanicalCondition": "excellent",
+        "accident": "none",
+        "tyres": "good",
+        "options": ["auto_ac", "camera"],
+        "colour": "white"
+      },
+      "debug": {
+        "ageYears": 0.3333,
+        "ageMultiplier": 0.9667,
+        "expectedKm": 5000,
+        "mileageMultiplier": 1.0
+      },
+      "expected": {
+        "privateSale": {
+          "low": 122550,
+          "fair": 142500,
+          "high": 162450
+        },
+        "tradeIn": {
+          "low": 105393,
+          "fair": 122550,
+          "high": 139707
+        },
+        "dealerRetail": {
+          "fair": 153900
+        },
+        "confidence": 0.55,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -3.3,
+            "impactMAD": -5000
+          },
+          {
+            "key": "body",
+            "impactPct": 3.0,
+            "impactMAD": 4350
+          },
+          {
+            "key": "mechanical",
+            "impactPct": 2.0,
+            "impactMAD": 2987
+          },
+          {
+            "key": "owners",
+            "impactPct": 3.0,
+            "impactMAD": 4570
+          },
+          {
+            "key": "serviceBook",
+            "impactPct": 2.0,
+            "impactMAD": 3138
+          },
+          {
+            "key": "options",
+            "impactPct": 1.0,
+            "impactMAD": 1601
+          },
+          {
+            "key": "newPriceCap",
+            "impactPct": -11.8,
+            "impactMAD": -19146
+          }
+        ]
+      }
+    },
+    {
+      "id": "09-accent-rabat",
+      "description": "Hyundai Accent petrol 2019 registered in Rabat — city premium.",
+      "vehicle": {
+        "segment": "B",
+        "brandTier": "mainstream",
+        "newPriceMAD": 165000,
+        "newPriceIsEstimated": false
+      },
+      "input": {
+        "make": "hyundai",
+        "model": "accent",
+        "yearOfRegistration": 2019,
+        "fuel": "petrol",
+        "gearbox": "manual",
+        "mileageKm": 105000,
+        "origin": "maroc",
+        "numberOfOwners": 2,
+        "city": "rabat",
+        "serviceBook": true,
+        "bodyCondition": "good",
+        "mechanicalCondition": "good",
+        "accident": "none",
+        "tyres": "good",
+        "options": [],
+        "colour": "silver"
+      },
+      "debug": {
+        "ageYears": 7.3333,
+        "ageMultiplier": 0.5684,
+        "expectedKm": 110000,
+        "mileageMultiplier": 1.005
+      },
+      "expected": {
+        "privateSale": {
+          "low": 85157,
+          "fair": 99020,
+          "high": 112883
+        },
+        "tradeIn": {
+          "low": 73235,
+          "fair": 85157,
+          "high": 97079
+        },
+        "dealerRetail": {
+          "fair": 106942
+        },
+        "confidence": 0.55,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -43.2,
+            "impactMAD": -71218
+          },
+          {
+            "key": "mileage",
+            "impactPct": 0.5,
+            "impactMAD": 469
+          },
+          {
+            "key": "serviceBook",
+            "impactPct": 2.0,
+            "impactMAD": 1885
+          },
+          {
+            "key": "city",
+            "impactPct": 3.0,
+            "impactMAD": 2884
+          }
+        ]
+      }
+    },
+    {
+      "id": "10-golf-very-old-floor",
+      "description": "VW Golf petrol 1998 — depreciation hits the segment floor; old age and estimated price lower confidence.",
+      "vehicle": {
+        "segment": "C",
+        "brandTier": "mainstream",
+        "newPriceMAD": 160000,
+        "newPriceIsEstimated": true
+      },
+      "input": {
+        "make": "volkswagen",
+        "model": "golf",
+        "yearOfRegistration": 1998,
+        "fuel": "petrol",
+        "gearbox": "manual",
+        "mileageKm": 380000,
+        "origin": "maroc",
+        "numberOfOwners": 4,
+        "city": "oujda",
+        "serviceBook": false,
+        "bodyCondition": "fair",
+        "mechanicalCondition": "fair",
+        "accident": "none",
+        "tyres": "worn",
+        "options": [],
+        "colour": "other"
+      },
+      "debug": {
+        "ageYears": 28.3333,
+        "ageMultiplier": 0.15,
+        "expectedKm": 425000,
+        "mileageMultiplier": 1.045
+      },
+      "expected": {
+        "privateSale": {
+          "low": 15705,
+          "fair": 19153,
+          "high": 22601
+        },
+        "tradeIn": {
+          "low": 13350,
+          "fair": 16280,
+          "high": 19210
+        },
+        "dealerRetail": {
+          "fair": 20685
+        },
+        "confidence": 0.35,
+        "factors": [
+          {
+            "key": "age",
+            "impactPct": -85.0,
+            "impactMAD": -136000
+          },
+          {
+            "key": "mileage",
+            "impactPct": 4.5,
+            "impactMAD": 1080
+          },
+          {
+            "key": "body",
+            "impactPct": -6.0,
+            "impactMAD": -1505
+          },
+          {
+            "key": "mechanical",
+            "impactPct": -10.0,
+            "impactMAD": -2357
+          },
+          {
+            "key": "tyres",
+            "impactPct": -1.0,
+            "impactMAD": -212
+          },
+          {
+            "key": "owners",
+            "impactPct": -6.0,
+            "impactMAD": -1261
+          },
+          {
+            "key": "colour",
+            "impactPct": -3.0,
+            "impactMAD": -592
+          }
+        ]
+      }
+    }
+  ]
+}

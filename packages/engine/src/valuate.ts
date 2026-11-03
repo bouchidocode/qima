@@ -1,6 +1,11 @@
 import type { ValuationInput, ValuationOutput, VehicleContext } from '@qima/shared';
 import type { CoefficientSet } from './coefficients/schema';
-import { conditionAdjustments, marketAdjustments, type Adjustment } from './steps/adjustments';
+import {
+  conditionAdjustments,
+  marketAdjustments,
+  newPriceCapAdj,
+  type Adjustment,
+} from './steps/adjustments';
 import { ageInYears, depreciationCurve } from './steps/age';
 import { ruleConfidence, spread } from './steps/confidence';
 import { applyAdjustments } from './steps/factors';
@@ -24,7 +29,7 @@ const range = (fair: number, s: number) => ({
 
 /**
  * Engine v1 (rule-based, SPEC §5):
- * fair = base × age × km × condition × market; range = fair × (1 ± spread(confidence)).
+ * fair = min(base × age × km × condition × market, cap × base); range = fair × (1 ± spread(confidence)).
  */
 export function valuate(input: ValuationInput, ctx: ValuateContext): ValuationOutput {
   const { vehicle, coefficients: c } = ctx;
@@ -39,6 +44,11 @@ export function valuate(input: ValuationInput, ctx: ValuateContext): ValuationOu
     ...conditionAdjustments(input, c),
     ...marketAdjustments(input, c),
   ];
+  const uncapped = adjustments.reduce((p, a) => p * a.multiplier, vehicle.newPriceMAD);
+  adjustments.push({
+    key: 'newPriceCap',
+    multiplier: newPriceCapAdj(uncapped, vehicle.newPriceMAD, c),
+  });
   const { fair, factors } = applyAdjustments(vehicle.newPriceMAD, adjustments);
 
   const confidence = ruleConfidence(

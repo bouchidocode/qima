@@ -9,6 +9,7 @@ export {
   cityAdj,
   conditionAdjustments,
   marketAdjustments,
+  newPriceCapAdj,
   optionsAdj,
   ownersAdj,
   type Adjustment,

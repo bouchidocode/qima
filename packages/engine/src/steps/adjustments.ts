@@ -33,6 +33,11 @@ export function optionsAdj(options: ValuationInput['options'], c: CoefficientSet
   return 1 + Math.min(bonus, c.market.optionsMaxBonus);
 }
 
+/** Multiplier that brings `price` down to at most `maxShareOfNewPrice × newPrice` (1 if already below). */
+export function newPriceCapAdj(price: number, newPriceMAD: number, c: CoefficientSet): number {
+  return Math.min(1, (c.maxShareOfNewPrice * newPriceMAD) / price);
+}
+
 /** originAdj × ownersAdj × serviceBookAdj × cityAdj × gearboxAdj × colourAdj × optionsAdj. */
 export function marketAdjustments(input: ValuationInput, c: CoefficientSet): Adjustment[] {
   return [

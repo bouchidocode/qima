@@ -63,5 +63,6 @@ export const FACTOR_KEYS = [
   'gearbox',
   'colour',
   'options',
+  'newPriceCap',
 ] as const;
 export type FactorKey = (typeof FACTOR_KEYS)[number];
