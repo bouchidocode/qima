@@ -17,8 +17,15 @@ Spec: [docs/SPEC.md](docs/SPEC.md) · Rules: [CLAUDE.md](CLAUDE.md)
 
 ```bash
 pnpm install
-pnpm lint          # ESLint + tsc in every package
-pnpm test          # Vitest in every package
-pnpm seed:check    # validate data/seed CSVs
-docker compose up -d && pnpm --filter @qima/db db:migrate   # local Postgres (needs DATABASE_URL, see .env.example)
+docker compose up -d                       # local Postgres (needed by db integration tests and the app)
+cp apps/web/.env.example apps/web/.env.local   # then set ADMIN_PASSWORD
+pnpm --filter @qima/db db:migrate          # needs DATABASE_URL
+pnpm seed:import                           # catalog + filled prices + default coefficients (needs DATABASE_URL)
+pnpm --filter @qima/web dev                # http://localhost:3000/fr
+pnpm lint && pnpm test
+pnpm seed:check                            # validate data/seed CSVs
 ```
+
+- Admin: `/fr/admin/coefficients`, HTTP basic auth, user `admin`, password `ADMIN_PASSWORD`. Saving creates a new coefficients version and activates it; older versions can be re-activated.
+- A version with no row in `new_prices` cannot be valued yet (API returns `422 NO_NEW_PRICE`).
+- `packages/db` integration tests use `TEST_DATABASE_URL` (default `postgres://qima:qima@localhost:5432/qima_test`; create that database once).
