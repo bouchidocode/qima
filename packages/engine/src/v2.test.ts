@@ -3,7 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { calibrateDepreciation, type CalibrationSample } from './calibrate';
 import { DEFAULT_COEFFICIENTS as C } from './coefficients/defaults';
 import { mape, mapeBy } from './metrics';
-import { compsEstimate, normalizeComp, quantile, selectComps, type Subject } from './steps/comps';
+import {
+  compsEstimate,
+  normalizeComp,
+  quantile,
+  selectComps,
+  toTransactionLevel,
+  type Subject,
+} from './steps/comps';
 import { depreciationCurve } from './steps/age';
 import { expectedKm, mileageAdj } from './steps/mileage';
 import { baseInput } from './test-fixtures';
@@ -238,5 +245,23 @@ describe('calibrateDepreciation', () => {
     expect(report.find((r) => r.segment === 'SUV')?.applied).toBe(false);
     expect(coefficients.depreciation.SUV).toEqual(C.depreciation.SUV);
     expect(coefficients.version).toBe('cal-test');
+  });
+});
+
+describe('toTransactionLevel', () => {
+  it('brings each price type to private-sale level with the coefficients', () => {
+    const p = (o: Partial<Comp>) =>
+      toTransactionLevel({ kind: 'listing', priceMAD: 100_000, ...o }, 'B', C);
+    expect(p({})).toBeCloseTo(92_000, 6); // asking − 8 %
+    expect(p({ priceType: 'dealer_sale' })).toBeCloseTo(100_000 / 1.08, 6); // − retail margin
+    expect(p({ priceType: 'trade_in' })).toBeCloseTo(100_000 / (1 - 0.14), 6); // + dealer margin B
+    expect(p({ kind: 'transaction', priceType: 'trade_in' })).toBe(100_000);
+  });
+
+  it('values a car from dealer trade-ins the same as from equivalent private sales', () => {
+    const tradeIns = Array.from({ length: 20 }, () =>
+      comp({ kind: 'listing', priceType: 'trade_in', priceMAD: Math.round(90_000 * 0.86) }),
+    );
+    expect(valuate(neutral, ctx(tradeIns)).privateSale.fair).toBe(90_000);
   });
 });

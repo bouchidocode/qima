@@ -24,7 +24,7 @@ pnpm seed:import                           # catalog + filled prices + default c
 pnpm --filter @qima/web dev                # http://localhost:3000/fr
 pnpm lint && pnpm test
 pnpm seed:check                            # validate data/seed CSVs
-pnpm listings:import <file.csv> --source <slug>   # market listings (see data/listings/README.md)
+pnpm listings:import <file.csv> --source <slug> [--dry-run]   # partner exports, listings (data/listings/README.md)
 pnpm backtest                              # MAPE rules vs v2, per model → reports/
 pnpm calibrate [--publish]                 # fit depreciation per segment from market data
 ```

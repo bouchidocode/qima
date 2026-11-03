@@ -1,4 +1,4 @@
 export * from './types';
 export * from './text';
 export * from './normalize';
-export { csvSource, CSV_COLUMNS } from './adapters/csv';
+export { canonicalColumn, csvSource, CSV_COLUMNS, isPersonalDataColumn } from './adapters/csv';

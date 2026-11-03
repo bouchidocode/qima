@@ -90,6 +90,7 @@ describe.skipIf(!url)('market data (integration)', () => {
     city: 'casablanca',
     origin: 'maroc',
     priceMad: 85_000,
+    priceType: 'asking',
     seenAt: new Date('2026-10-01T10:00:00Z'),
     ...patch,
   });
@@ -117,7 +118,7 @@ describe.skipIf(!url)('market data (integration)', () => {
     rollback(async (tx) => {
       const ids = await seed(tx);
       await upsertListings(tx, [
-        listing({ externalId: '1', versionId: ids.l2_85 }), // same version
+        listing({ externalId: '1', versionId: ids.l2_85, priceType: 'trade_in' }), // same version
         listing({ externalId: '2', versionId: ids.l2_90, year: 2020 }), // same generation
         listing({ externalId: '3', versionId: ids.l2_auto }), // other gearbox
         listing({ externalId: '4', versionId: ids.l3, year: 2021 }), // other generation
@@ -137,6 +138,7 @@ describe.skipIf(!url)('market data (integration)', () => {
         ['listing', true, 2019],
       ]);
       expect(comps.find((c) => c.sameVersion)).toMatchObject({
+        priceType: 'trade_in',
         mileageKm: 120_000,
         priceMAD: 85_000,
         observedOn: '2026-10-01',

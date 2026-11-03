@@ -3,11 +3,12 @@ import {
   ageInYears,
   mape,
   mapeBy,
+  toTransactionLevel,
   valuate,
   type CalibrationSample,
   type CoefficientSet,
 } from '@qima/engine';
-import type { Comp, ValuationInput, VehicleContext } from '@qima/shared';
+import type { Comp, Segment, ValuationInput, VehicleContext } from '@qima/shared';
 
 export const vehicleKey = (versionId: string, year: number) => `${versionId}|${year}`;
 
@@ -37,11 +38,13 @@ export function neutralInput(s: MarketSample): ValuationInput {
   };
 }
 
-/** Observed price at transaction level (listings are discounted like comps are). */
-export function actualPrice(s: MarketSample, c: CoefficientSet): number {
-  return s.kind === 'listing'
-    ? s.priceMad * (1 - c.comps.listingToTransactionDiscount)
-    : s.priceMad;
+/** Observed price at private-sale transaction level (same conversion as comps). */
+export function actualPrice(s: MarketSample, segment: Segment, c: CoefficientSet): number {
+  return toTransactionLevel(
+    { kind: s.kind, priceType: s.priceType ?? undefined, priceMAD: s.priceMad },
+    segment,
+    c,
+  );
 }
 
 export interface BacktestPointV2 {
@@ -95,6 +98,7 @@ export function runBacktest(
       .filter((o) => o.id !== s.id)
       .map((o) => ({
         kind: o.kind,
+        priceType: o.priceType ?? undefined,
         sameVersion: o.versionId === s.versionId,
         yearOfRegistration: o.year,
         mileageKm: o.km,
@@ -107,7 +111,7 @@ export function runBacktest(
     points.push({
       group: `${s.makeSlug}/${s.modelSlug}`,
       kind: s.kind,
-      actual: actualPrice(s, c),
+      actual: actualPrice(s, vehicle.segment, c),
       rules: valuate(input, ctx).privateSale.fair,
       v2: v2.privateSale.fair,
       compsUsed: v2.compsUsed,
@@ -157,7 +161,7 @@ export function toCalibrationSamples(
       ageYears: ageInYears(s.year, s.observedOn),
       mileageKm: s.km,
       newPriceMAD: vehicle.newPriceMAD,
-      observedMAD: actualPrice(s, c),
+      observedMAD: actualPrice(s, vehicle.segment, c),
     });
   }
   return out;

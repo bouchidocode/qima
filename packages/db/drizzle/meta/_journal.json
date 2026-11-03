@@ -15,6 +15,13 @@
       "when": 1793678715880,
       "tag": "0001_mean_vertigo",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793679421232,
+      "tag": "0002_nostalgic_living_tribunal",
+      "breakpoints": true
     }
   ]
 }

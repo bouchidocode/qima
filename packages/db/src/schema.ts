@@ -8,6 +8,7 @@ import {
   FUELS,
   GEARBOXES,
   ORIGINS,
+  PRICE_TYPES,
   SEGMENTS,
   TRANSACTION_TYPES,
 } from '@qima/shared';
@@ -35,6 +36,7 @@ export const bodyEnum = pgEnum('body', BODIES);
 export const segmentEnum = pgEnum('segment', SEGMENTS);
 export const brandTierEnum = pgEnum('brand_tier', BRAND_TIERS);
 export const originEnum = pgEnum('origin', ORIGINS);
+export const priceTypeEnum = pgEnum('price_type', PRICE_TYPES);
 export const accidentEnum = pgEnum('accident_history', ACCIDENT_HISTORY);
 export const transactionTypeEnum = pgEnum('transaction_type', TRANSACTION_TYPES);
 
@@ -137,6 +139,8 @@ export const listings = pgTable(
     city: text('city'),
     origin: originEnum('origin'),
     priceMad: integer('price_mad').notNull(),
+    /** asking (listing), dealer_sale or trade_in (partner dealers' real prices). */
+    priceType: priceTypeEnum('price_type').notNull().default('asking'),
     firstSeen: timestamp('first_seen', { withTimezone: true }).notNull(),
     lastSeen: timestamp('last_seen', { withTimezone: true }).notNull(),
   },

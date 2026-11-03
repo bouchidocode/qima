@@ -31,6 +31,7 @@ const sample = (patch: Partial<MarketSample> = {}): MarketSample => ({
   year: 2019,
   km: 120_000,
   priceMad: 80_000,
+  priceType: 'asking',
   city: null,
   origin: null,
   observedOn: '2026-10-01',
@@ -46,8 +47,9 @@ describe('backtest core', () => {
       mileageKm: 120_000,
       city: 'autre',
     });
-    expect(actualPrice(s, C)).toBeCloseTo(80_000 * 0.92, 6);
-    expect(actualPrice(sample({ kind: 'transaction' }), C)).toBe(80_000);
+    expect(actualPrice(s, 'B', C)).toBeCloseTo(80_000 * 0.92, 6);
+    expect(actualPrice(sample({ priceType: 'trade_in' }), 'B', C)).toBeCloseTo(80_000 / 0.86, 6);
+    expect(actualPrice(sample({ kind: 'transaction', priceType: null }), 'B', C)).toBe(80_000);
   });
 
   it('runs leave-one-out: v2 converges on a consistent market, rules do not', () => {

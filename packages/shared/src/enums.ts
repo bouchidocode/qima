@@ -65,6 +65,14 @@ export const CITIES = [
 ] as const;
 export type City = (typeof CITIES)[number];
 
+/**
+ * What a market price is. `asking`: a listing's asking price. `dealer_sale`: price a dealer
+ * actually sold the car for (retail). `trade_in`: price a dealer paid for it (reprise).
+ * The engine brings each one to private-sale transaction level with the coefficients.
+ */
+export const PRICE_TYPES = ['asking', 'dealer_sale', 'trade_in'] as const;
+export type PriceType = (typeof PRICE_TYPES)[number];
+
 export const TRANSACTION_TYPES = ['sale', 'purchase'] as const;
 export type TransactionType = (typeof TRANSACTION_TYPES)[number];
 

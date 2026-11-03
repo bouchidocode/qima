@@ -1,8 +1,8 @@
 import type { ListingRecord } from '@qima/shared';
 import { describe, expect, it } from 'vitest';
-import { csvSource } from './adapters/csv';
+import { canonicalColumn, csvSource } from './adapters/csv';
 import { normalizeListing } from './normalize';
-import { parseCity, parseGearbox, parseInteger, slugify, tokens } from './text';
+import { parseCity, parseDate, parseGearbox, parseInteger, slugify, tokens } from './text';
 import { isRejected, type CatalogMakeLike, type SourceAdapter } from './types';
 
 async function collect(adapter: SourceAdapter) {
@@ -55,6 +55,7 @@ describe('csvSource', () => {
       city: 'fes',
       origin: 'dedouanee',
       priceMAD: 85_000,
+      priceType: 'asking',
       seenOn: '2026-11-01',
     });
     expect(isRejected(out[1]!)).toBe(true);
@@ -142,6 +143,7 @@ const rec = (patch: Partial<ListingRecord>): ListingRecord => ({
   model: 'Logan',
   year: 2019,
   priceMAD: 1,
+  priceType: 'asking',
   seenOn: '2026-11-01',
   ...patch,
 });
@@ -198,5 +200,76 @@ describe('normalizeListing', () => {
       versionId: null,
       reason: 'unknown-model',
     });
+  });
+});
+
+describe('partner exports', () => {
+  it('reads a French Excel export: semicolons, French headers, FR dates, price types', async () => {
+    const csv = [
+      'Référence;Marque;Modèle;Finition;Année;Kilométrage;Carburant;Boîte;Ville;Prix (DH);Type prix;Date vente',
+      'R-1;Dacia;Logan;1.5 dCi 85 Ambiance;2019;120 000;Diesel;Manuelle;Casa;85 000;Reprise;15/10/2026',
+      'R-2;Dacia;Logan;;2019;98000;Diesel;Manuelle;Rabat;99 000;Vente;3/9/2026',
+      'R-3;Dacia;Logan;;2019;98000;Diesel;Manuelle;Rabat;99 000;Leasing;3/9/2026',
+      'R-4;Dacia;Logan;;2019;98000;Diesel;Manuelle;Rabat;99 000;Vente;31/02/2026',
+    ].join('\n');
+    const out = await collect(
+      csvSource({ name: 'partner-x', text: csv, defaultSeenOn: '2026-11-01' }),
+    );
+    expect(out[0]).toMatchObject({
+      externalId: 'R-1',
+      year: 2019,
+      mileageKm: 120_000,
+      city: 'casablanca',
+      priceMAD: 85_000,
+      priceType: 'trade_in',
+      seenOn: '2026-10-15',
+    });
+    expect(out[1]).toMatchObject({ priceType: 'dealer_sale', seenOn: '2026-09-03' });
+    expect(out[2]).toMatchObject({ reason: expect.stringMatching(/Leasing/) });
+    expect(out[3]).toMatchObject({ reason: expect.stringMatching(/not a date/) });
+  });
+
+  it('applies a default price type when the file has no price type column', async () => {
+    const csv = `${HEADER}\na1,Dacia,Logan,,2019,1,diesel,manual,rabat,maroc,80000`;
+    const [r] = await collect(
+      csvSource({
+        name: 'partner-x',
+        text: csv,
+        defaultSeenOn: '2026-11-01',
+        defaultPriceType: 'trade_in',
+      }),
+    );
+    expect(r).toMatchObject({ priceType: 'trade_in' });
+  });
+
+  it('still refuses personal data under French headers', async () => {
+    const csv = 'Marque;Modèle;Année;Prix;Téléphone\nDacia;Logan;2019;85000;0600000000';
+    await expect(
+      collect(csvSource({ name: 'partner-x', text: csv, defaultSeenOn: '2026-11-01' })),
+    ).rejects.toThrow(/personal-data columns \(telephone\)/);
+  });
+
+  it('refuses vehicle identifiers that lead back to an owner', async () => {
+    for (const header of [
+      'Immatriculation',
+      'N° de châssis',
+      'VIN',
+      'CIN',
+      'Tel. client',
+      'Nom vendeur',
+    ]) {
+      const csv = `Marque;Modèle;Année;Prix;${header}\nDacia;Logan;2019;85000;X`;
+      await expect(
+        collect(csvSource({ name: 'partner-x', text: csv, defaultSeenOn: '2026-11-01' })),
+        header,
+      ).rejects.toThrow(/personal-data/);
+    }
+  });
+
+  it('maps headers and parses dates', () => {
+    expect(canonicalColumn('Prix (DH)')).toBe('price_mad');
+    expect(canonicalColumn(' Année ')).toBe('year');
+    expect(parseDate('2026-02-29')).toBeUndefined();
+    expect(parseDate('01.12.2025')).toBe('2025-12-01');
   });
 });

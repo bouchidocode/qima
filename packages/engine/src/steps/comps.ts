@@ -64,8 +64,29 @@ function ageKmMultiplier(
 }
 
 /**
+ * Brings a market price to private-sale transaction level:
+ * asking × (1 − listing discount); dealer sale ÷ (1 + retail margin);
+ * trade-in ÷ (1 − dealer margin of the segment); private transactions as is.
+ */
+export function toTransactionLevel(
+  comp: Pick<Comp, 'kind' | 'priceType' | 'priceMAD'>,
+  segment: Segment,
+  c: CoefficientSet,
+): number {
+  if (comp.kind === 'transaction') return comp.priceMAD;
+  switch (comp.priceType ?? 'asking') {
+    case 'asking':
+      return comp.priceMAD * (1 - c.comps.listingToTransactionDiscount);
+    case 'dealer_sale':
+      return comp.priceMAD / (1 + c.retailMargin);
+    case 'trade_in':
+      return comp.priceMAD / (1 - c.dealerMargin[segment]);
+  }
+}
+
+/**
  * A comp's price as if it were a transaction for a car of the subject's year and mileage:
- * listings are discounted to transaction level, then scaled by the rules' age/km curve.
+ * prices are brought to transaction level (toTransactionLevel), then scaled by the rules' age/km curve.
  */
 export function normalizeComp(
   comp: Comp,
@@ -73,10 +94,7 @@ export function normalizeComp(
   valuationDate: string,
   c: CoefficientSet,
 ): number {
-  const transactionPrice =
-    comp.kind === 'listing'
-      ? comp.priceMAD * (1 - c.comps.listingToTransactionDiscount)
-      : comp.priceMAD;
+  const transactionPrice = toTransactionLevel(comp, subject.segment, c);
   const toSubject =
     ageKmMultiplier(subject.yearOfRegistration, subject.mileageKm, subject, valuationDate, c) /
     ageKmMultiplier(comp.yearOfRegistration, comp.mileageKm, subject, valuationDate, c);

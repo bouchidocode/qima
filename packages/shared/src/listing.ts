@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { FUELS, GEARBOXES, ORIGINS, TRANSACTION_TYPES } from './enums';
+import { FUELS, GEARBOXES, ORIGINS, PRICE_TYPES, TRANSACTION_TYPES } from './enums';
 
 /**
  * Common shape every `sources/*` adapter produces (SPEC §6). `.strict()` rejects any
@@ -21,8 +21,9 @@ export const listingRecordSchema = z
     /** City as a slug (see CITIES); unknown cities become `autre`. */
     city: z.string().optional(),
     origin: z.enum(ORIGINS).optional(),
-    /** Asking price, integer MAD. */
+    /** Price, integer MAD; `priceType` says which kind (asking by default). */
     priceMAD: z.number().int().positive().max(20_000_000),
+    priceType: z.enum(PRICE_TYPES).default('asking'),
     /** When the listing was observed, YYYY-MM-DD. */
     seenOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   })

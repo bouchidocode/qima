@@ -22,6 +22,7 @@ export {
   normalizeComp,
   quantile,
   selectComps,
+  toTransactionLevel,
   type CompsEstimate,
   type Subject,
 } from './steps/comps';

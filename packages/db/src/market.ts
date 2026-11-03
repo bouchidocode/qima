@@ -1,6 +1,6 @@
 // Market data: listings (asking prices) and user-reported transactions, used as comps
 // by engine v2 and as ground truth by the backtest. No personal data is ever stored.
-import type { Comp, Fuel, Gearbox, Origin, TransactionType } from '@qima/shared';
+import type { Comp, Fuel, Gearbox, Origin, PriceType, TransactionType } from '@qima/shared';
 import { and, between, eq, gte, isNotNull, sql } from 'drizzle-orm';
 import type { Executor } from './client';
 import { generations, listings, makes, models, transactions, valuations, versions } from './schema';
@@ -19,6 +19,7 @@ export interface NewListing {
   city: string | null;
   origin: Origin | null;
   priceMad: number;
+  priceType: PriceType;
   /** When the listing was observed (import time or the source's own date). */
   seenAt: Date;
 }
@@ -48,6 +49,7 @@ export async function upsertListings(db: Executor, rows: NewListing[]): Promise<
           city: sql`excluded.city`,
           origin: sql`excluded.origin`,
           priceMad: sql`excluded.price_mad`,
+          priceType: sql`excluded.price_type`,
           lastSeen: sql`greatest(${listings.lastSeen}, excluded.last_seen)`,
         },
       });
@@ -88,6 +90,7 @@ export async function findCompCandidates(
       year: listings.year,
       km: listings.km,
       priceMad: listings.priceMad,
+      priceType: listings.priceType,
       lastSeen: listings.lastSeen,
     })
     .from(listings)
@@ -122,6 +125,7 @@ export async function findCompCandidates(
   return [
     ...listingRows.map((r): Comp => ({
       kind: 'listing',
+      priceType: r.priceType,
       sameVersion: r.versionId === q.versionId,
       yearOfRegistration: r.year,
       mileageKm: r.km!,
@@ -195,6 +199,8 @@ export interface MarketSample {
   year: number;
   km: number;
   priceMad: number;
+  /** Listings only; null for private transactions. */
+  priceType: PriceType | null;
   city: string | null;
   origin: Origin | null;
   observedOn: string;
@@ -217,6 +223,7 @@ export async function listMarketSamples(db: Executor): Promise<MarketSample[]> {
       year: listings.year,
       km: listings.km,
       priceMad: listings.priceMad,
+      priceType: listings.priceType,
       city: listings.city,
       origin: listings.origin,
       lastSeen: listings.lastSeen,
@@ -251,6 +258,7 @@ export async function listMarketSamples(db: Executor): Promise<MarketSample[]> {
     })),
     ...txRows.map(({ date, ...r }) => ({
       ...r,
+      priceType: null,
       city: null,
       kind: 'transaction' as const,
       observedOn: date,
