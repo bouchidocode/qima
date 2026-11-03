@@ -47,6 +47,19 @@ export const valuationInputSchema = z.object({
 });
 export type ValuationInput = z.infer<typeof valuationInputSchema>;
 
+/** Body of POST /api/v1/valuate: the API needs the catalog version to find the new price. */
+export const valuateRequestSchema = valuationInputSchema.extend({ versionId: z.string().uuid() });
+export type ValuateRequest = z.infer<typeof valuateRequestSchema>;
+
+export const API_ERROR_CODES = [
+  'VALIDATION_ERROR',
+  'UNKNOWN_VERSION',
+  'NO_NEW_PRICE',
+  'INVALID_YEAR',
+  'NO_COEFFICIENTS',
+] as const;
+export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
+
 /** Catalog facts about the vehicle, resolved by the caller (API) from the DB before calling the engine. */
 export const vehicleContextSchema = z.object({
   segment: z.enum(SEGMENTS),

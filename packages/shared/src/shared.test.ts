@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  API_ERROR_CODES,
+  CITIES,
   FACTOR_KEYS,
+  format,
   catalogVersionRowSchema,
   localeDirection,
   messages,
@@ -106,5 +109,28 @@ describe('seed row schemas', () => {
     expect(newPriceRowSchema.parse({ ...base, price_mad: '' }).price_mad).toBeUndefined();
     expect(newPriceRowSchema.parse({ ...base, price_mad: '150000' }).price_mad).toBe(150_000);
     expect(newPriceRowSchema.safeParse({ ...base, price_mad: '150k' }).success).toBe(false);
+  });
+});
+
+describe('i18n completeness', () => {
+  /** Lists every leaf path of a nested messages object. */
+  const leaves = (o: object, prefix = ''): string[] =>
+    Object.entries(o).flatMap(([k, v]) =>
+      typeof v === 'object' && v !== null ? leaves(v, `${prefix}${k}.`) : [`${prefix}${k}`],
+    );
+
+  it('has exactly the same message keys in fr and ar', () => {
+    expect(leaves(messages.ar).sort()).toEqual(leaves(messages.fr).sort());
+  });
+
+  it('labels every enum value and API error code', () => {
+    const t = messages.fr;
+    for (const c of CITIES) expect(t.enums.city[c]).toBeTruthy();
+    for (const c of API_ERROR_CODES) expect(t.errors[c]).toBeTruthy();
+  });
+
+  it('formats placeholders', () => {
+    expect(format('Étape {current} sur {total}', { current: 1, total: 3 })).toBe('Étape 1 sur 3');
+    expect(format('{missing}', {})).toBe('{missing}');
   });
 });

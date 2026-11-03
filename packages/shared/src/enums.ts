@@ -45,6 +45,26 @@ export const COLOURS = [
 ] as const;
 export type Colour = (typeof COLOURS)[number];
 
+/** Cities offered in the form. `autre` (any other city) uses the default city coefficient. */
+export const CITIES = [
+  'casablanca',
+  'rabat',
+  'sale',
+  'marrakech',
+  'fes',
+  'tanger',
+  'agadir',
+  'meknes',
+  'oujda',
+  'kenitra',
+  'tetouan',
+  'el-jadida',
+  'beni-mellal',
+  'nador',
+  'autre',
+] as const;
+export type City = (typeof CITIES)[number];
+
 export const TRANSACTION_TYPES = ['sale', 'purchase'] as const;
 export type TransactionType = (typeof TRANSACTION_TYPES)[number];
 

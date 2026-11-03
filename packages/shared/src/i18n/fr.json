@@ -1,5 +1,15 @@
 {
+  "meta": {
+    "title": "Qima — Cote voiture d'occasion au Maroc",
+    "description": "Estimez le prix de votre voiture d'occasion au Maroc : fourchette de prix, reprise professionnelle et explication de chaque facteur."
+  },
+  "nav": {
+    "home": "Estimer",
+    "admin": "Admin",
+    "switchLocale": "العربية"
+  },
   "disclaimer": "Estimation indicative, pas une expertise.",
+  "currency": "{amount} MAD",
   "factors": {
     "age": "Âge du véhicule",
     "mileage": "Kilométrage",
@@ -15,5 +25,161 @@
     "colour": "Couleur",
     "options": "Options",
     "newPriceCap": "Plafond par rapport au prix du neuf"
+  },
+  "form": {
+    "title": "Estimez votre voiture",
+    "subtitle": "Version, état, origine, ville : chaque détail compte.",
+    "steps": {
+      "identification": "Identification",
+      "history": "Historique",
+      "condition": "État"
+    },
+    "stepOf": "Étape {current} sur {total}",
+    "next": "Suivant",
+    "back": "Retour",
+    "submit": "Obtenir l'estimation",
+    "submitting": "Calcul en cours…",
+    "select": "Choisir…",
+    "fields": {
+      "make": "Marque",
+      "model": "Modèle",
+      "version": "Version / motorisation",
+      "year": "Année de première immatriculation",
+      "mileageKm": "Kilométrage (km)",
+      "origin": "Origine",
+      "numberOfOwners": "Nombre de propriétaires",
+      "city": "Ville d'immatriculation",
+      "serviceBook": "Carnet d'entretien à jour",
+      "bodyCondition": "Carrosserie / peinture",
+      "mechanicalCondition": "Mécanique",
+      "accident": "Historique d'accident",
+      "tyres": "Pneus",
+      "options": "Options",
+      "colour": "Couleur"
+    },
+    "hints": {
+      "numberOfOwners": "1 = première main",
+      "version": "Les versions disponibles dépendent du modèle."
+    },
+    "yes": "Oui",
+    "no": "Non",
+    "required": "Champ obligatoire",
+    "invalidNumber": "Nombre entier positif attendu"
+  },
+  "enums": {
+    "fuel": {
+      "petrol": "Essence",
+      "diesel": "Diesel",
+      "hybrid": "Hybride",
+      "electric": "Électrique"
+    },
+    "gearbox": {
+      "manual": "Manuelle",
+      "automatic": "Automatique"
+    },
+    "origin": {
+      "maroc": "Achetée neuve au Maroc",
+      "dedouanee": "Importée dédouanée",
+      "ww_importee": "Importée (plaque WW)"
+    },
+    "condition": {
+      "excellent": "Excellent",
+      "good": "Bon",
+      "fair": "Moyen",
+      "poor": "Mauvais"
+    },
+    "accident": {
+      "none": "Aucun",
+      "minor": "Léger",
+      "major": "Grave"
+    },
+    "tyres": {
+      "good": "Bons",
+      "worn": "Usés",
+      "replace": "À changer"
+    },
+    "options": {
+      "auto_ac": "Climatisation automatique",
+      "gps": "GPS",
+      "leather": "Sièges cuir",
+      "camera": "Caméra de recul",
+      "sunroof": "Toit ouvrant"
+    },
+    "colour": {
+      "white": "Blanc",
+      "black": "Noir",
+      "grey": "Gris",
+      "silver": "Argent",
+      "blue": "Bleu",
+      "red": "Rouge",
+      "beige": "Beige",
+      "other": "Autre"
+    },
+    "city": {
+      "casablanca": "Casablanca",
+      "rabat": "Rabat",
+      "sale": "Salé",
+      "marrakech": "Marrakech",
+      "fes": "Fès",
+      "tanger": "Tanger",
+      "agadir": "Agadir",
+      "meknes": "Meknès",
+      "oujda": "Oujda",
+      "kenitra": "Kénitra",
+      "tetouan": "Tétouan",
+      "el-jadida": "El Jadida",
+      "beni-mellal": "Béni Mellal",
+      "nador": "Nador",
+      "autre": "Autre ville"
+    }
+  },
+  "result": {
+    "title": "Votre estimation",
+    "privateSale": "Vente entre particuliers",
+    "privateSaleHint": "Prix réaliste pour une vente de particulier à particulier.",
+    "tradeIn": "Reprise par un professionnel",
+    "tradeInHint": "Ce qu'un concessionnaire ou garage vous proposerait.",
+    "dealerRetail": "Prix affiché par un professionnel",
+    "low": "Bas",
+    "fair": "Juste",
+    "high": "Haut",
+    "confidence": "Fiabilité de l'estimation",
+    "confidenceLevel": {
+      "low": "Faible",
+      "medium": "Moyenne",
+      "high": "Élevée"
+    },
+    "factorsTitle": "Ce qui fait varier le prix",
+    "factorsIntro": "Point de départ : prix du neuf au Maroc, {price}.",
+    "factorsEstimatedPrice": "Le prix du neuf pour cette année est estimé, la fourchette est donc plus large.",
+    "fairPrice": "Prix juste",
+    "newEstimate": "Nouvelle estimation",
+    "notFound": "Estimation introuvable.",
+    "engine": "Moteur {engine} · coefficients {coefficients}"
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Réessayez.",
+    "VALIDATION_ERROR": "Certaines informations sont invalides.",
+    "UNKNOWN_VERSION": "Version inconnue.",
+    "NO_NEW_PRICE": "Nous n'avons pas encore le prix du neuf pour cette version : estimation impossible pour l'instant.",
+    "INVALID_YEAR": "L'année d'immatriculation est invalide.",
+    "NO_COEFFICIENTS": "Le service d'estimation n'est pas configuré."
+  },
+  "admin": {
+    "title": "Coefficients du moteur",
+    "intro": "Chaque valeur est une hypothèse à calibrer. Enregistrer crée une nouvelle version et l'active ; les anciennes versions restent consultables et réactivables.",
+    "active": "Version active",
+    "key": "Clé",
+    "segment": "Segment",
+    "value": "Valeur",
+    "newVersion": "Nom de la nouvelle version",
+    "note": "Note (raison du changement)",
+    "save": "Enregistrer et activer",
+    "saved": "Version {version} enregistrée et activée.",
+    "versions": "Historique des versions",
+    "activate": "Réactiver",
+    "isActive": "active",
+    "changed": "{count} valeur(s) modifiée(s)",
+    "none": "Aucune version active. Lancez pnpm seed:import."
   }
 }
