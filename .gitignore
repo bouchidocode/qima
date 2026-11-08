@@ -17,3 +17,8 @@ data/listings/*
 data/benchmarks/*
 !data/benchmarks/README.md
 data/market/registry.csv
+services/scraper/.venv/
+services/scraper/data/*
+!services/scraper/data/sample_*.csv
+services/scraper/crawl_state/
+__pycache__/
