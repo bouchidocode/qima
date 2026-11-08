@@ -37,7 +37,7 @@ try {
   console.log(
     `Active coefficients: ${result.coefficients.version}` +
       (result.coefficients.upgradedFrom
-        ? ` (upgraded from ${result.coefficients.upgradedFrom}, values kept)`
+        ? ` (upgraded from ${result.coefficients.upgradedFrom}; see the coefficients table note)`
         : result.coefficients.created
           ? ' (created from engine defaults)'
           : ''),

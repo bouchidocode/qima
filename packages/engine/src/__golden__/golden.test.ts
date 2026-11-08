@@ -74,9 +74,10 @@ describe('golden cases', () => {
     );
   });
 
-  it('10: the very old Golf sits on the segment depreciation floor', () => {
+  it('10: the very old Golf keeps a quarter of its price, above the segment floor', () => {
+    // v2.2 softened the curve: after 28 years a mainstream C car keeps ~25 %, not the floor.
     const c = cases.find((x) => x.id === '10-golf-very-old-floor')!;
-    expect(c.debug.ageMultiplier).toBe(DEFAULT_COEFFICIENTS.depreciation.C.floor);
-    expect(run(c).factors[0]).toMatchObject({ key: 'age', impactPct: -85 });
+    expect(c.debug.ageMultiplier).toBeGreaterThan(DEFAULT_COEFFICIENTS.depreciation.C.floor);
+    expect(run(c).factors[0]).toMatchObject({ key: 'age', impactPct: -75 });
   });
 });

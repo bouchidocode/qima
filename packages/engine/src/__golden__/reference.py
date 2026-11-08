@@ -7,7 +7,7 @@ import json, math, sys
 
 def rnd(x): return math.floor(x + 0.5)  # JS Math.round semantics
 
-DEP = {'A':(.12,.08,.15),'B':(.10,.07,.18),'C':(.12,.08,.15),'D':(.15,.10,.12),'SUV':(.10,.07,.18),'LCV':(.08,.06,.20)}
+DEP = {'A':(.12,.045,.15),'B':(.10,.04,.18),'C':(.12,.045,.15),'D':(.15,.055,.12),'SUV':(.10,.04,.18),'LCV':(.08,.035,.20)}
 TIER = {'budget':.9,'mainstream':1,'premium':1.2}
 KMY = {'petrol':15000,'diesel':22000,'hybrid':15000,'electric':12000}
 BODY = {'excellent':1.03,'good':1,'fair':.94,'poor':.85}

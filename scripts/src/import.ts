@@ -112,6 +112,16 @@ export async function importCatalog(
  * - active but missing keys added by a newer engine (e.g. v2 `comps.*`) → publish a new
  *   version that keeps every active value and takes defaults only for the missing keys.
  */
+/**
+ * Keys whose default was changed on purpose in a defaults version. An active set published
+ * before that version (its name does not mention it) gets the new default for these keys;
+ * every other value, including admin edits, is kept.
+ */
+export const DEFAULT_REVISIONS: Record<string, string[]> = {
+  // Softer Morocco age curve (see packages/engine/src/coefficients/defaults.ts).
+  'v2.2-assumptions': ['depreciation.annualRate'],
+};
+
 export async function ensureCoefficients(
   db: Executor,
 ): Promise<{ version: string; created: boolean; upgradedFrom?: string }> {
@@ -125,7 +135,13 @@ export async function ensureCoefficients(
     );
     return { version: DEFAULT_COEFFICIENTS.version, created: true };
   }
-  if (coefficientSetSchema.safeParse(rowsToObject(active.version, active.rows)).success) {
+  const revised = new Set(
+    Object.entries(DEFAULT_REVISIONS)
+      .filter(([version]) => !active.version.includes(version))
+      .flatMap(([, keys]) => keys),
+  );
+  const valid = coefficientSetSchema.safeParse(rowsToObject(active.version, active.rows)).success;
+  if (valid && revised.size === 0) {
     return { version: active.version, created: false };
   }
 
@@ -133,16 +149,20 @@ export async function ensureCoefficients(
   const current = new Map(active.rows.map((r) => [id(r), r.value]));
   const merged = toCoefficientRows(DEFAULT_COEFFICIENTS).map((r) => ({
     ...r,
-    value: current.get(id(r)) ?? r.value,
+    value: revised.has(r.key) ? r.value : (current.get(id(r)) ?? r.value),
   }));
   const version = `${active.version}+${DEFAULT_COEFFICIENTS.version}`;
   fromCoefficientRows(version, merged); // throws if still invalid
   const added = merged.filter((r) => !current.has(id(r))).map((r) => r.key);
+  const notes = [
+    revised.size ? `reset ${[...revised].join(', ')} to the new defaults` : '',
+    added.length ? `added defaults for ${[...new Set(added)].join(', ')}` : '',
+  ].filter(Boolean);
   await publishCoefficientVersion(
     db,
     version,
     merged,
-    `Upgrade of ${active.version}: kept all values, added defaults for ${added.join(', ')}`,
+    `Upgrade of ${active.version}: kept all other values; ${notes.join('; ')}`,
   );
   return { version, created: true, upgradedFrom: active.version };
 }

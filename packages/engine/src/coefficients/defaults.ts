@@ -9,15 +9,19 @@ import { coefficientSetSchema, type CoefficientSet } from './schema';
  * and is used by tests.
  */
 export const DEFAULT_COEFFICIENTS: CoefficientSet = coefficientSetSchema.parse({
-  version: 'v2.1-assumptions',
-  // Morocco-tuned: lower than typical EU curves (high demand under 100k MAD).
+  version: 'v2.2-assumptions',
+  // Morocco-tuned: much lower than EU curves (high demand, tight supply of imports).
+  // v2.2: annual rates roughly halved. With v2.1 a C car kept ~40 % of its new price after
+  // 11 years, while the market (a Seat Leon 2015 listed at 150–185k vs 270k new) and the
+  // "Remark Auto" rule of thumb point to ~55–60 %. Still an assumption: recalibrate with
+  // `pnpm calibrate` once real transactions exist (the backtest compares against Remark Auto).
   depreciation: {
-    A: { firstYearDrop: 0.12, annualRate: 0.08, floor: 0.15 },
-    B: { firstYearDrop: 0.1, annualRate: 0.07, floor: 0.18 },
-    C: { firstYearDrop: 0.12, annualRate: 0.08, floor: 0.15 },
-    D: { firstYearDrop: 0.15, annualRate: 0.1, floor: 0.12 },
-    SUV: { firstYearDrop: 0.1, annualRate: 0.07, floor: 0.18 },
-    LCV: { firstYearDrop: 0.08, annualRate: 0.06, floor: 0.2 },
+    A: { firstYearDrop: 0.12, annualRate: 0.045, floor: 0.15 },
+    B: { firstYearDrop: 0.1, annualRate: 0.04, floor: 0.18 },
+    C: { firstYearDrop: 0.12, annualRate: 0.045, floor: 0.15 },
+    D: { firstYearDrop: 0.15, annualRate: 0.055, floor: 0.12 },
+    SUV: { firstYearDrop: 0.1, annualRate: 0.04, floor: 0.18 },
+    LCV: { firstYearDrop: 0.08, annualRate: 0.035, floor: 0.2 },
   },
   brandTierAnnualRateMultiplier: { budget: 0.9, mainstream: 1, premium: 1.2 },
   expectedKmPerYear: {

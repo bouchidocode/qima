@@ -136,7 +136,7 @@ Criteria fixed before any real data (`scripts/src/acceptance.ts`, `ACCEPTANCE`):
 
 Current output: **INSUFFICIENT_DATA**, coverage unavailable, no benchmark.
 
-⚠️ Early warning (one data point, 2026-11-08): for a Seat Leon 2015, 139 000 km, 270 000 MAD new, v1 rules give ~110 000 MAD (age −63 %), the Remark formula 161 200, and the ad asks 175 000. Asking prices run 5–15 % above sales, but the gap suggests the v1 age curve may be too steep for older cars. This is not evidence to recalibrate on; the baseline comparison will settle it once transactions exist.
+⚠️ Age curve (2026-11-08): for a Seat Leon 2015, 139 000 km, 270 000 MAD new, coefficients v2.1 gave ~110 000 MAD (age −63 %), while the Remark formula gives 161 200 and the market in the video asks 150–185k. **v2.2-assumptions** roughly halves the annual rates, and Qima now gives ~162 000 (range 140–185k). This is still an assumption based on one model's asking prices, not a calibration. `pnpm calibrate` and the baseline comparison settle it once transactions exist.
 
 ⚠️ Thresholds 200 / 30 / 75–85 % are our choice. ⚠️ Today's range is fair × (1 ± spread(confidence)), a rule and not a fitted quantile: the coverage check will tell whether it is too narrow or too wide.
 

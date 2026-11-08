@@ -63,7 +63,7 @@ describe('handleValuate', () => {
     expect(res.status).toBe(200);
     if (res.status !== 200) return;
     expect(res.body.id).toBe('valuation-id');
-    expect(res.body.valuation.privateSale.fair).toBe(81_374);
+    expect(res.body.valuation.privateSale.fair).toBe(97_415);
     expect(res.body.valuation.coefficientsVersion).toBe(DEFAULT_COEFFICIENTS.version);
     expect(d.resolveVehicle).toHaveBeenCalledWith(VERSION_ID, 2019);
     expect(d.saveValuation).toHaveBeenCalledWith(

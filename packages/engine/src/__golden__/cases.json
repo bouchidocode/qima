@@ -1,7 +1,7 @@
 {
   "note": "Golden cases for engine v1. New prices are SYNTHETIC test values, not market data. Expected outputs were computed by an independent reference implementation of SPEC §5 and hand-reviewed; regenerate only on a deliberate engine or coefficient change.",
   "valuationDate": "2026-11-01",
-  "coefficientsVersion": "v2.1-assumptions",
+  "coefficientsVersion": "v2.2-assumptions",
   "cases": [
     {
       "id": "01-logan-diesel-typical",
@@ -32,35 +32,35 @@
       },
       "debug": {
         "ageYears": 7.3333,
-        "ageMultiplier": 0.596,
+        "ageMultiplier": 0.7135,
         "expectedKm": 161333,
         "mileageMultiplier": 1.0113
       },
       "expected": {
         "privateSale": {
-          "low": 69982,
-          "fair": 81374,
-          "high": 92766
+          "low": 83777,
+          "fair": 97415,
+          "high": 111053
         },
         "tradeIn": {
-          "low": 60185,
-          "fair": 69982,
-          "high": 79779
+          "low": 72048,
+          "fair": 83777,
+          "high": 95506
         },
         "dealerRetail": {
-          "fair": 87884
+          "fair": 105208
         },
         "confidence": 0.55,
         "factors": [
           {
             "key": "age",
-            "impactPct": -40.4,
-            "impactMAD": -54537
+            "impactPct": -28.6,
+            "impactMAD": -38677
           },
           {
             "key": "mileage",
             "impactPct": 1.1,
-            "impactMAD": 911
+            "impactMAD": 1092
           }
         ]
       }
@@ -94,65 +94,65 @@
       },
       "debug": {
         "ageYears": 9.3333,
-        "ageMultiplier": 0.4393,
+        "ageMultiplier": 0.5996,
         "expectedKm": 205333,
         "mileageMultiplier": 0.888
       },
       "expected": {
         "privateSale": {
-          "low": 85942,
-          "fair": 99932,
-          "high": 113922
+          "low": 117309,
+          "fair": 136406,
+          "high": 155503
         },
         "tradeIn": {
-          "low": 73050,
-          "fair": 84942,
-          "high": 96834
+          "low": 99713,
+          "fair": 115945,
+          "high": 132177
         },
         "dealerRetail": {
-          "fair": 107927
+          "fair": 147318
         },
         "confidence": 0.55,
         "factors": [
           {
             "key": "age",
-            "impactPct": -56.1,
-            "impactMAD": -162617
+            "impactPct": -40.0,
+            "impactMAD": -116123
           },
           {
             "key": "mileage",
             "impactPct": -11.2,
-            "impactMAD": -14267
+            "impactMAD": -19474
           },
           {
             "key": "body",
             "impactPct": -6.0,
-            "impactMAD": -6787
+            "impactMAD": -9264
           },
           {
             "key": "tyres",
             "impactPct": -1.0,
-            "impactMAD": -1063
+            "impactMAD": -1452
           },
           {
             "key": "origin",
             "impactPct": -5.0,
-            "impactMAD": -5263
+            "impactMAD": -7184
           },
           {
             "key": "owners",
             "impactPct": -3.0,
-            "impactMAD": -3000
+            "impactMAD": -4095
           },
           {
             "key": "serviceBook",
             "impactPct": 2.0,
-            "impactMAD": 1940
+            "impactMAD": 2648
           },
           {
             "key": "options",
             "impactPct": 1.0,
-            "impactMAD": 989
+            "impactMAD": 1350
           }
         ]
       }
@@ -186,70 +186,75 @@
       },
       "debug": {
         "ageYears": 5.3333,
-        "ageMultiplier": 0.6572,
+        "ageMultiplier": 0.7541,
         "expectedKm": 117333,
         "mileageMultiplier": 1.0473
       },
       "expected": {
         "privateSale": {
-          "low": 272586,
-          "fair": 316961,
-          "high": 361336
+          "low": 310460,
+          "fair": 361000,
+          "high": 411540
         },
         "tradeIn": {
-          "low": 231699,
-          "fair": 269417,
-          "high": 307135
+          "low": 263891,
+          "fair": 306850,
+          "high": 349809
         },
         "dealerRetail": {
-          "fair": 342318
+          "fair": 389880
         },
         "confidence": 0.55,
         "factors": [
           {
             "key": "age",
-            "impactPct": -34.3,
-            "impactMAD": -130281
+            "impactPct": -24.6,
+            "impactMAD": -93449
           },
           {
             "key": "mileage",
             "impactPct": 4.7,
-            "impactMAD": 11820
+            "impactMAD": 13563
           },
           {
             "key": "body",
             "impactPct": 3.0,
-            "impactMAD": 7847
+            "impactMAD": 9004
           },
           {
             "key": "mechanical",
             "impactPct": 2.0,
-            "impactMAD": 5387
+            "impactMAD": 6182
           },
           {
             "key": "origin",
             "impactPct": 4.0,
-            "impactMAD": 10991
+            "impactMAD": 12612
           },
           {
             "key": "owners",
             "impactPct": 3.0,
-            "impactMAD": 8573
+            "impactMAD": 9837
           },
           {
             "key": "serviceBook",
             "impactPct": 2.0,
-            "impactMAD": 5887
+            "impactMAD": 6755
           },
           {
             "key": "gearbox",
             "impactPct": 3.0,
-            "impactMAD": 9007
+            "impactMAD": 10335
           },
           {
             "key": "options",
             "impactPct": 2.5,
-            "impactMAD": 7730
+            "impactMAD": 8871
+          },
+          {
+            "key": "newPriceCap",
+            "impactPct": -0.7,
+            "impactMAD": -2710
           }
         ]
       }
@@ -283,55 +288,55 @@
       },
       "debug": {
         "ageYears": 4.3333,
-        "ageMultiplier": 0.7066,
+        "ageMultiplier": 0.7855,
         "expectedKm": 65000,
         "mileageMultiplier": 1.035
       },
       "expected": {
         "privateSale": {
-          "low": 112567,
-          "fair": 132432,
-          "high": 152297
+          "low": 125134,
+          "fair": 147216,
+          "high": 169298
         },
         "tradeIn": {
-          "low": 96808,
-          "fair": 113892,
-          "high": 130976
+          "low": 107615,
+          "fair": 126606,
+          "high": 145597
         },
         "dealerRetail": {
-          "fair": 143027
+          "fair": 158993
         },
         "confidence": 0.5,
         "factors": [
           {
             "key": "age",
-            "impactPct": -29.3,
-            "impactMAD": -51342
+            "impactPct": -21.4,
+            "impactMAD": -37537
           },
           {
             "key": "mileage",
             "impactPct": 3.5,
-            "impactMAD": 4328
+            "impactMAD": 4811
           },
           {
             "key": "owners",
             "impactPct": 3.0,
-            "impactMAD": 3840
+            "impactMAD": 4268
           },
           {
             "key": "serviceBook",
             "impactPct": 2.0,
-            "impactMAD": 2637
+            "impactMAD": 2931
           },
           {
             "key": "colour",
             "impactPct": -2.0,
-            "impactMAD": -2690
+            "impactMAD": -2990
           },
           {
             "key": "options",
             "impactPct": 0.5,
-            "impactMAD": 659
+            "impactMAD": 733
           }
         ]
       }
@@ -365,60 +370,60 @@
       },
       "debug": {
         "ageYears": 6.3333,
-        "ageMultiplier": 0.6112,
+        "ageMultiplier": 0.7239,
         "expectedKm": 95000,
         "mileageMultiplier": 1.02
       },
       "expected": {
         "privateSale": {
-          "low": 111797,
-          "fair": 129997,
-          "high": 148197
+          "low": 132425,
+          "fair": 153982,
+          "high": 175539
         },
         "tradeIn": {
-          "low": 96145,
-          "fair": 111797,
-          "high": 127449
+          "low": 113886,
+          "fair": 132425,
+          "high": 150965
         },
         "dealerRetail": {
-          "fair": 140397
+          "fair": 166301
         },
         "confidence": 0.55,
         "factors": [
           {
             "key": "age",
-            "impactPct": -38.9,
-            "impactMAD": -81657
+            "impactPct": -27.6,
+            "impactMAD": -57977
           },
           {
             "key": "mileage",
             "impactPct": 2.0,
-            "impactMAD": 2566
+            "impactMAD": 3040
           },
           {
             "key": "accident",
             "impactPct": -5.0,
-            "impactMAD": -6545
+            "impactMAD": -7753
           },
           {
             "key": "serviceBook",
             "impactPct": 2.0,
-            "impactMAD": 2487
+            "impactMAD": 2946
           },
           {
             "key": "gearbox",
             "impactPct": 3.0,
-            "impactMAD": 3806
+            "impactMAD": 4508
           },
           {
             "key": "colour",
             "impactPct": -1.0,
-            "impactMAD": -1307
+            "impactMAD": -1548
           },
           {
             "key": "options",
             "impactPct": 0.5,
-            "impactMAD": 647
+            "impactMAD": 766
           }
         ]
       }
@@ -452,60 +457,60 @@
       },
       "debug": {
         "ageYears": 17.3333,
-        "ageMultiplier": 0.3349,
+        "ageMultiplier": 0.5141,
         "expectedKm": 381333,
         "mileageMultiplier": 0.942
       },
       "expected": {
         "privateSale": {
-          "low": 27425,
-          "fair": 33445,
-          "high": 39465
+          "low": 42105,
+          "fair": 51348,
+          "high": 60591
         },
         "tradeIn": {
-          "low": 23860,
-          "fair": 29097,
-          "high": 34334
+          "low": 36632,
+          "fair": 44673,
+          "high": 52714
         },
         "dealerRetail": {
-          "fair": 36121
+          "fair": 55456
         },
         "confidence": 0.35,
         "factors": [
           {
             "key": "age",
-            "impactPct": -66.5,
-            "impactMAD": -106421
+            "impactPct": -48.6,
+            "impactMAD": -77740
           },
           {
             "key": "mileage",
             "impactPct": -5.8,
-            "impactMAD": -3107
+            "impactMAD": -4771
           },
           {
             "key": "body",
             "impactPct": -15.0,
-            "impactMAD": -7571
+            "impactMAD": -11624
           },
           {
             "key": "mechanical",
             "impactPct": -10.0,
-            "impactMAD": -4290
+            "impactMAD": -6586
           },
           {
             "key": "accident",
             "impactPct": -5.0,
-            "impactMAD": -1931
+            "impactMAD": -2964
           },
           {
             "key": "tyres",
             "impactPct": -3.0,
-            "impactMAD": -1100
+            "impactMAD": -1690
           },
           {
             "key": "owners",
             "impactPct": -6.0,
-            "impactMAD": -2135
+            "impactMAD": -3277
           }
         ]
       }
@@ -539,55 +544,55 @@
       },
       "debug": {
         "ageYears": 8.3333,
-        "ageMultiplier": 0.5585,
+        "ageMultiplier": 0.6878,
         "expectedKm": 183333,
         "mileageMultiplier": 1.0233
       },
       "expected": {
         "privateSale": {
-          "low": 63795,
-          "fair": 75053,
-          "high": 86311
+          "low": 78571,
+          "fair": 92436,
+          "high": 106301
         },
         "tradeIn": {
-          "low": 54226,
-          "fair": 63795,
-          "high": 73364
+          "low": 66785,
+          "fair": 78571,
+          "high": 90357
         },
         "dealerRetail": {
-          "fair": 81057
+          "fair": 99831
         },
         "confidence": 0.5,
         "factors": [
           {
             "key": "age",
-            "impactPct": -44.2,
-            "impactMAD": -79475
+            "impactPct": -31.2,
+            "impactMAD": -56193
           },
           {
             "key": "mileage",
             "impactPct": 2.3,
-            "impactMAD": 2345
+            "impactMAD": 2889
           },
           {
             "key": "body",
             "impactPct": -6.0,
-            "impactMAD": -6172
+            "impactMAD": -7602
           },
           {
             "key": "accident",
             "impactPct": -20.0,
-            "impactMAD": -19340
+            "impactMAD": -23818
           },
           {
             "key": "tyres",
             "impactPct": -1.0,
-            "impactMAD": -773
+            "impactMAD": -953
           },
           {
             "key": "colour",
             "impactPct": -2.0,
-            "impactMAD": -1532
+            "impactMAD": -1887
           }
         ]
       }
@@ -708,52 +713,52 @@
       },
       "debug": {
         "ageYears": 7.3333,
-        "ageMultiplier": 0.5684,
+        "ageMultiplier": 0.695,
         "expectedKm": 110000,
         "mileageMultiplier": 1.005
       },
       "expected": {
         "privateSale": {
-          "low": 85157,
-          "fair": 99020,
-          "high": 112883
+          "low": 104123,
+          "fair": 121073,
+          "high": 138023
         },
         "tradeIn": {
-          "low": 73235,
-          "fair": 85157,
-          "high": 97079
+          "low": 89546,
+          "fair": 104123,
+          "high": 118700
         },
         "dealerRetail": {
-          "fair": 106942
+          "fair": 130759
         },
         "confidence": 0.55,
         "factors": [
           {
             "key": "age",
-            "impactPct": -43.2,
-            "impactMAD": -71218
+            "impactPct": -30.5,
+            "impactMAD": -50331
           },
           {
             "key": "mileage",
             "impactPct": 0.5,
-            "impactMAD": 469
+            "impactMAD": 573
           },
           {
             "key": "serviceBook",
             "impactPct": 2.0,
-            "impactMAD": 1885
+            "impactMAD": 2305
           },
           {
             "key": "city",
             "impactPct": 3.0,
-            "impactMAD": 2884
+            "impactMAD": 3526
           }
         ]
       }
     },
     {
       "id": "10-golf-very-old-floor",
-      "description": "VW Golf petrol 1998 — depreciation hits the segment floor; old age and estimated price lower confidence.",
+      "description": "VW Golf petrol 1998 — very old car, close to (no longer on) the segment floor since v2.2; old age and estimated price lower confidence.",
       "vehicle": {
         "segment": "C",
         "brandTier": "mainstream",
@@ -780,60 +785,60 @@
       },
       "debug": {
         "ageYears": 28.3333,
-        "ageMultiplier": 0.15,
+        "ageMultiplier": 0.25,
         "expectedKm": 425000,
         "mileageMultiplier": 1.045
       },
       "expected": {
         "privateSale": {
-          "low": 15705,
-          "fair": 19153,
-          "high": 22601
+          "low": 26174,
+          "fair": 31919,
+          "high": 37664
         },
         "tradeIn": {
-          "low": 13350,
-          "fair": 16280,
-          "high": 19210
+          "low": 22247,
+          "fair": 27131,
+          "high": 32015
         },
         "dealerRetail": {
-          "fair": 20685
+          "fair": 34473
         },
         "confidence": 0.35,
         "factors": [
           {
             "key": "age",
-            "impactPct": -85.0,
-            "impactMAD": -136000
+            "impactPct": -75.0,
+            "impactMAD": -120003
           },
           {
             "key": "mileage",
             "impactPct": 4.5,
-            "impactMAD": 1080
+            "impactMAD": 1800
           },
           {
             "key": "body",
             "impactPct": -6.0,
-            "impactMAD": -1505
+            "impactMAD": -2508
           },
           {
             "key": "mechanical",
             "impactPct": -10.0,
-            "impactMAD": -2357
+            "impactMAD": -3929
           },
           {
             "key": "tyres",
             "impactPct": -1.0,
-            "impactMAD": -212
+            "impactMAD": -353
           },
           {
             "key": "owners",
             "impactPct": -6.0,
-            "impactMAD": -1261
+            "impactMAD": -2101
           },
           {
             "key": "colour",
             "impactPct": -3.0,
-            "impactMAD": -592
+            "impactMAD": -987
           }
         ]
       }

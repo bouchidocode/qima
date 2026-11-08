@@ -37,7 +37,11 @@ describe('depreciationCurve', () => {
   });
 
   it('compounds the annual rate after year 1', () => {
-    expect(depreciationCurve('B', 'mainstream', 3, C)).toBeCloseTo(0.9 * 0.93 ** 2, 10);
+    expect(depreciationCurve('B', 'mainstream', 3, C)).toBeCloseTo(0.9 * 0.96 ** 2, 10);
+  });
+
+  it('never goes below the segment floor', () => {
+    expect(depreciationCurve('C', 'premium', 60, C)).toBe(C.depreciation.C.floor);
   });
 
   it('is monotonically decreasing', () => {
