@@ -22,7 +22,9 @@ describe('seed CSVs in data/seed', () => {
 
   it('cover the priced models', () => {
     const models = new Set(report.versions.map((v) => v.model_slug));
-    expect(models.size).toBe(15);
+    // 15 hand-checked models plus generated ones.
+    expect(models.size).toBeGreaterThan(15);
+    for (const m of ['logan', 'sandero', 'duster', 'clio', 'golf', 'seal-u']) expect(models).toContain(m);
   });
 });
 
