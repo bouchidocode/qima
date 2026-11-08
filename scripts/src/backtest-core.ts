@@ -9,6 +9,7 @@ import {
   type CoefficientSet,
 } from '@qima/engine';
 import type { Comp, Segment, ValuationInput, VehicleContext } from '@qima/shared';
+import { remarkAutoValue } from './baselines';
 
 export const vehicleKey = (versionId: string, year: number) => `${versionId}|${year}`;
 
@@ -55,6 +56,8 @@ export interface BacktestPointV2 {
   actual: number;
   rules: number;
   v2: number;
+  /** "Remark Auto" rule of thumb (baselines.ts): the bar Qima must beat. */
+  baseline: number;
   /** v2 private-sale range: the band whose calibration the acceptance test checks. */
   low: number;
   high: number;
@@ -65,6 +68,7 @@ export interface SliceStats {
   n: number;
   rules: number;
   v2: number;
+  baseline: number;
   /** Share of actual prices inside [low, high] of the v2 range. */
   inRange: number;
 }
@@ -73,7 +77,7 @@ export interface BacktestReport {
   samples: number;
   valued: number;
   skipped: Record<string, number>;
-  overall: { rules: number; v2: number };
+  overall: { rules: number; v2: number; baseline: number };
   /** Same, transactions only (real prices): the number that matters most. */
   transactionsOnly: SliceStats;
   /** Transactions only, per pricing segment (A, B, C, D, SUV, LCV). */
@@ -89,6 +93,7 @@ function stats(points: BacktestPointV2[]): SliceStats {
     n: points.length,
     rules: mape(points.map((p) => ({ actual: p.actual, predicted: p.rules }))),
     v2: mape(points.map((p) => ({ actual: p.actual, predicted: p.v2 }))),
+    baseline: mape(points.map((p) => ({ actual: p.actual, predicted: p.baseline }))),
     inRange: points.length
       ? points.filter((p) => p.actual >= p.low && p.actual <= p.high).length / points.length
       : NaN,
@@ -149,13 +154,14 @@ export function runBacktest(
       actual: actualPrice(s, vehicle.segment, c),
       rules: valuate(input, ctx).privateSale.fair,
       v2: v2.privateSale.fair,
+      baseline: remarkAutoValue(vehicle.newPriceMAD, s.year, s.observedOn, s.km),
       low: v2.privateSale.low,
       high: v2.privateSale.high,
       compsUsed: v2.compsUsed,
     });
   }
 
-  const as = (key: 'rules' | 'v2') =>
+  const as = (key: 'rules' | 'v2' | 'baseline') =>
     points.map((p) => ({ group: p.group, actual: p.actual, predicted: p[key] }));
   const rulesBy = mapeBy(as('rules'));
   const v2By = new Map(mapeBy(as('v2')).map((g) => [g.group, g.mape]));
@@ -165,7 +171,7 @@ export function runBacktest(
     samples: samples.length,
     valued: points.length,
     skipped,
-    overall: { rules: mape(as('rules')), v2: mape(as('v2')) },
+    overall: { rules: mape(as('rules')), v2: mape(as('v2')), baseline: mape(as('baseline')) },
     transactionsOnly: stats(tx),
     bySegment: [...new Set(tx.map((p) => p.segment))]
       .sort()

@@ -41,11 +41,18 @@ try {
   if (Object.keys(report.skipped).length) console.log('Skipped:', report.skipped);
   const tx = report.transactionsOnly;
   console.log(
-    `MAPE all samples      rules ${pct(report.overall.rules)}   v2 ${pct(report.overall.v2)}`,
+    `MAPE all samples      rules ${pct(report.overall.rules)}   v2 ${pct(report.overall.v2)}   Remark Auto baseline ${pct(report.overall.baseline)}`,
   );
   console.log(
-    `MAPE transactions (${tx.n})  rules ${pct(tx.rules)}   v2 ${pct(tx.v2)}   in range ${Number.isNaN(tx.inRange) ? '—' : `${(tx.inRange * 100).toFixed(1)} %`}`,
+    `MAPE transactions (${tx.n})  rules ${pct(tx.rules)}   v2 ${pct(tx.v2)}   Remark Auto baseline ${pct(tx.baseline)}   in range ${Number.isNaN(tx.inRange) ? '—' : `${(tx.inRange * 100).toFixed(1)} %`}`,
   );
+  if (tx.n > 0) {
+    console.log(
+      tx.v2 < tx.baseline
+        ? `  Qima beats the Remark Auto rule of thumb by ${(tx.baseline - tx.v2).toFixed(1)} points.`
+        : `  ⚠ Qima does NOT beat the Remark Auto rule of thumb (${pct(tx.v2)} vs ${pct(tx.baseline)}).`,
+    );
+  }
   if (report.byModel.length) {
     console.log('\nModel                      n    rules       v2');
     for (const g of report.byModel) {

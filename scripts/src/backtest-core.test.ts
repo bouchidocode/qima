@@ -2,6 +2,7 @@ import type { MarketSample } from '@qima/db';
 import { DEFAULT_COEFFICIENTS as C } from '@qima/engine';
 import type { VehicleContext } from '@qima/shared';
 import { describe, expect, it } from 'vitest';
+import { remarkAutoValue } from './baselines';
 import {
   actualPrice,
   launchReady,
@@ -61,6 +62,11 @@ describe('backtest core', () => {
     expect(report.points.every((p) => p.compsUsed === 20)).toBe(true);
     expect(report.overall.v2).toBeLessThan(0.01);
     expect(report.overall.rules).toBeGreaterThan(report.overall.v2);
+    // The Remark Auto baseline is scored on the same points, from the same new price.
+    expect(report.points[0]!.baseline).toBe(
+      remarkAutoValue(vehicle.newPriceMAD, 2019, report.points[0]!.observedOn, 120_000),
+    );
+    expect(report.overall.baseline).toBeGreaterThan(report.overall.v2);
     expect(report.byModel).toEqual([
       { group: 'dacia/logan', n: 21, rules: report.overall.rules, v2: report.overall.v2 },
     ]);

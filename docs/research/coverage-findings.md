@@ -131,9 +131,12 @@ Criteria fixed before any real data (`scripts/src/acceptance.ts`, `ACCEPTANCE`):
 | Calibrated range | the private-sale range contains **75–85 %** of real sales (target 80 %, as for a P10–P90 band) |
 | Out-of-time | `pnpm backtest --cutoff YYYY-MM-DD`: comps only before the cutoff, tests on/after it |
 | Independent benchmark | `data/benchmarks/*.csv` (insurer total-loss values, auction results, Argus Maroc): MAPE and signed bias per source |
+| Rule-of-thumb baseline | the "Remark Auto" TikTok formula (`scripts/src/baselines.ts`: −5 % year 1, −2.5 %/year after, −0.2 MAD/km) is scored on the same points; `pnpm backtest` warns if Qima v2 does not beat it |
 | Coverage | **% of registered cars valuable within ±12 %** = registered cars whose model is priced and whose segment passes, ÷ all registered cars (`data/market/registry.csv`) |
 
 Current output: **INSUFFICIENT_DATA**, coverage unavailable, no benchmark.
+
+⚠️ Early warning (one data point, 2026-11-08): for a Seat Leon 2015, 139 000 km, 270 000 MAD new, v1 rules give ~110 000 MAD (age −63 %), the Remark formula 161 200, and the ad asks 175 000. Asking prices run 5–15 % above sales, but the gap suggests the v1 age curve may be too steep for older cars. This is not evidence to recalibrate on; the baseline comparison will settle it once transactions exist.
 
 ⚠️ Thresholds 200 / 30 / 75–85 % are our choice. ⚠️ Today's range is fair × (1 ± spread(confidence)), a rule and not a fitted quantile: the coverage check will tell whether it is too narrow or too wide.
 
