@@ -1,0 +1,36 @@
+version_key,make,make_slug,brand_tier,model,model_slug,generation,gen_year_start,gen_year_end,version,engine,fuel,gearbox,cv_fiscaux,body,segment,status
+dacia-logan-2-1-5-dci-85,Dacia,dacia,budget,Logan,logan,Logan II,2013,2022,1.5 dCi 85,1.5 dCi,diesel,manual,,sedan,B,verified
+dacia-logan-3-1-5-dci-95,Dacia,dacia,budget,Logan,logan,Logan III,2021,,1.5 dCi 95,1.5 dCi,diesel,manual,,sedan,B,verified
+dacia-sandero-2-1-5-dci,Dacia,dacia,budget,Sandero,sandero,Sandero II,2013,2022,1.5 dCi 70/85,1.5 dCi,diesel,manual,,hatchback,B,verified
+dacia-sandero-stepway-2-1-5-dci,Dacia,dacia,budget,Sandero,sandero,Sandero II,2013,2022,Stepway 1.5 dCi 70/85,1.5 dCi,diesel,manual,,hatchback,B,verified
+dacia-sandero-stepway-3-1-5-dci-102,Dacia,dacia,budget,Sandero,sandero,Sandero III,2021,,Stepway 1.5 dCi 102,1.5 dCi,diesel,manual,6,hatchback,B,verified
+renault-clio-4-1-5-dci-85,Renault,renault,mainstream,Clio,clio,Clio IV,2012,2021,1.5 dCi 85,1.5 dCi,diesel,manual,,hatchback,B,verified
+renault-clio-5-1-5-bluedci-115,Renault,renault,mainstream,Clio,clio,Clio V,2020,,1.5 Blue dCi 115,1.5 Blue dCi,diesel,manual,,hatchback,B,verified
+renault-kangoo-2-1-5-dci-85,Renault,renault,mainstream,Kangoo,kangoo,Kangoo II,2008,2021,1.5 dCi 85,1.5 dCi,diesel,manual,,van,LCV,verified
+renault-kangoo-3-1-5-bluedci-115,Renault,renault,mainstream,Kangoo,kangoo,Kangoo III,2024,,1.5 Blue dCi 115,1.5 Blue dCi,diesel,manual,6,van,LCV,verified
+dacia-duster-1-1-5-dci-4x2,Dacia,dacia,budget,Duster,duster,Duster I,2010,2018,1.5 dCi 85/90 4x2,1.5 dCi,diesel,manual,,suv,SUV,verified
+dacia-duster-2-1-5-dci-85,Dacia,dacia,budget,Duster,duster,Duster II,2018,2025,1.5 dCi 85,1.5 dCi,diesel,manual,,suv,SUV,verified
+dacia-duster-2-1-5-dci-110-edc,Dacia,dacia,budget,Duster,duster,Duster II,2018,2025,1.5 dCi 110 EDC,1.5 dCi,diesel,automatic,,suv,SUV,verified
+dacia-duster-3-1-5-dci-115,Dacia,dacia,budget,Duster,duster,Duster III,2025,,1.5 dCi 115,1.5 dCi,diesel,manual,6,suv,SUV,verified
+peugeot-208-1-1-6-hdi,Peugeot,peugeot,mainstream,208,208,208 I,2012,2020,1.6 HDi 75/92,1.6 HDi,diesel,manual,,hatchback,B,verified
+peugeot-208-2-1-6-hdi-92,Peugeot,peugeot,mainstream,208,208,208 II,2019,,1.6 HDi 92,1.6 HDi,diesel,manual,,hatchback,B,verified
+peugeot-208-2-1-5-bluehdi-100,Peugeot,peugeot,mainstream,208,208,208 II,2019,,1.5 BlueHDi 100,1.5 BlueHDi,diesel,manual,6,hatchback,B,verified
+peugeot-301-1-6-hdi-92,Peugeot,peugeot,mainstream,301,301,301,2012,2024,1.6 HDi 92,1.6 HDi,diesel,manual,,sedan,B,verified
+volkswagen-golf-7-1-6-tdi,Volkswagen,volkswagen,mainstream,Golf,golf,Golf VII,2014,2020,1.6 TDI,1.6 TDI,diesel,manual,,hatchback,C,verified
+volkswagen-golf-7-2-0-tdi,Volkswagen,volkswagen,mainstream,Golf,golf,Golf VII,2014,2020,2.0 TDI,2.0 TDI,diesel,manual,,hatchback,C,verified
+volkswagen-golf-7-2-0-tdi-dsg,Volkswagen,volkswagen,mainstream,Golf,golf,Golf VII,2014,2020,2.0 TDI DSG,2.0 TDI,diesel,automatic,,hatchback,C,verified
+volkswagen-golf-8-2-0-tdi-dsg,Volkswagen,volkswagen,mainstream,Golf,golf,Golf VIII,2021,,2.0 TDI 143/150 DSG,2.0 TDI,diesel,automatic,8,hatchback,C,verified
+hyundai-accent-4-1-6-crdi,Hyundai,hyundai,mainstream,Accent,accent,Accent (4e génération),2011,2019,1.6 CRDi,1.6 CRDi,diesel,manual,,sedan,B,verified
+hyundai-accent-5-1-6-crdi-128,Hyundai,hyundai,mainstream,Accent,accent,Accent (5e génération),2019,2023,1.6 CRDi 128,1.6 CRDi,diesel,manual,,sedan,B,verified
+hyundai-accent-5-1-5-crdi-115,Hyundai,hyundai,mainstream,Accent,accent,Accent (5e génération),2019,2023,1.5 CRDi 115,1.5 U2 VGT,diesel,manual,,sedan,B,verified
+hyundai-accent-6-1-5-mpi-115-at,Hyundai,hyundai,mainstream,Accent,accent,Accent (6e génération),2024,,1.5 MPI 115 AT,1.5 MPI,petrol,automatic,9,sedan,B,verified
+hyundai-tucson-tl-crdi-115,Hyundai,hyundai,mainstream,Tucson,tucson,Tucson (TL),2016,2021,1.7/1.6 CRDi 115,1.7/1.6 CRDi,diesel,manual,,suv,SUV,verified
+hyundai-tucson-tl-crdi-7dct,Hyundai,hyundai,mainstream,Tucson,tucson,Tucson (TL),2016,2021,1.7/1.6 CRDi 136-141 7DCT,1.7/1.6 CRDi,diesel,automatic,,suv,SUV,verified
+hyundai-tucson-nx4-1-6-crdi-136,Hyundai,hyundai,mainstream,Tucson,tucson,Tucson (NX4),2021,,1.6 CRDi 136,1.6 CRDi,diesel,manual,,suv,SUV,verified
+hyundai-tucson-nx4-1-6-crdi-at,Hyundai,hyundai,mainstream,Tucson,tucson,Tucson (NX4),2021,,1.6 CRDi 134-136 AT,1.6 CRDi,diesel,automatic,6,suv,SUV,verified
+nissan-magnite-1-0t-100,Nissan,nissan,mainstream,Magnite,magnite,Magnite (facelift),2025,,1.0 Turbo 100,1.0 Turbo,petrol,manual,,suv,SUV,to_verify
+nissan-magnite-1-0t-100-cvt,Nissan,nissan,mainstream,Magnite,magnite,Magnite (facelift),2025,,1.0 Turbo 100 CVT,1.0 Turbo,petrol,automatic,,suv,SUV,to_verify
+byd-seal-u-dm-i,BYD,byd,mainstream,Seal U,seal-u,Seal U DM-i,2025,,DM-i (entrée de gamme),1.5 PHEV,phev,automatic,,suv,SUV,to_verify
+peugeot-308-3-1-5-bluehdi-130-eat8,Peugeot,peugeot,mainstream,308,308,308 III,2022,,1.5 BlueHDi 130 EAT8,1.5 BlueHDi,diesel,automatic,,hatchback,C,to_verify
+peugeot-2008-2-hybrid-145,Peugeot,peugeot,mainstream,2008,2008,2008 II,2020,,Hybrid 145 e-DCS6,1.2 Hybrid,hybrid,automatic,,suv,SUV,to_verify
+citroen-berlingo-3-1-2-puretech,Citroën,citroen,mainstream,Berlingo,berlingo,Berlingo III,2019,,1.2 PureTech,1.2 PureTech,petrol,manual,,van,LCV,to_verify

@@ -1,6 +1,7 @@
 {
   "name": "qima",
   "private": true,
+  "license": "MIT",
   "packageManager": "pnpm@10.15.0",
   "type": "module",
   "engines": {

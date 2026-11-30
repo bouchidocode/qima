@@ -1,11 +1,11 @@
-import { loadSeedFiles } from './seed-files';
+import { loadSeedFiles, seedDir } from './seed-files';
 
 const { seed, reference, errors } = loadSeedFiles();
 const toVerify = seed.versions.filter((v) => v.status === 'to_verify').length;
 const priced = new Set(seed.versions.map((v) => `${v.make_slug}/${v.model_slug}`));
 
 console.log(
-  `Priced catalog: ${seed.versions.length} versions across ${priced.size} models (${toVerify} to verify)`,
+  `Priced catalog (data/${seedDir}): ${seed.versions.length} versions across ${priced.size} models (${toVerify} to verify)`,
 );
 console.log(`  ${seed.prices.length} price rows, ${seed.missingPrices} still empty`);
 console.log(

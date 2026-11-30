@@ -9,7 +9,7 @@ export interface VolumeRow {
   units: number;
 }
 
-/** Who to ask for a licence on a make's new prices (docs/partners/demandes-licence.md). */
+/** Who to ask for a licence on a make's new prices (the importer of each make). */
 export const IMPORTERS: Record<string, string> = {
   dacia: 'Renault Maroc',
   renault: 'Renault Maroc',

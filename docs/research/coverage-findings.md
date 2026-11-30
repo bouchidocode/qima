@@ -143,7 +143,7 @@ Current output: **INSUFFICIENT_DATA**, coverage unavailable, no benchmark.
 ## Next actions (owner: you)
 
 1. File the **Law 31-13 request to NARSA** (registry + mutations by make/model/energy/CV/year).
-2. Send the **CAC** and **Renault Maroc** licence requests (`docs/partners/demandes-licence.md`): they cover 10 of the top 20.
+2. Send the **CAC** and **Renault Maroc** licence requests: they cover 10 of the top 20.
 3. Get **real transactions**: first partner dealer export (`pnpm listings:import --dry-run`) and the "sold at X" form.
 4. Obtain **one benchmark** (an insurer's total-loss values or auction results) under a written agreement.
 5. Fill **CV fiscaux** for the 28 catalog versions without it.

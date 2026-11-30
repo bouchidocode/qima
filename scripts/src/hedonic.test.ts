@@ -79,7 +79,7 @@ describe('real seed data', () => {
       sizeClassByModel(reference.models),
     );
     expect(skipped).toEqual([]);
-    expect(rows).toHaveLength(seed.prices.length);
+    expect(rows).toHaveLength(seed.prices.filter((p) => p.price_mad !== undefined).length);
     expect(rows.find((r) => r.group === 'byd/seal-u')?.sizeClass).toBe('C');
   });
 });

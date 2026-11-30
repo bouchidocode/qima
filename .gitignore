@@ -17,8 +17,11 @@ data/listings/*
 data/benchmarks/*
 !data/benchmarks/README.md
 data/market/registry.csv
-services/scraper/.venv/
-services/scraper/data/*
-!services/scraper/data/sample_*.csv
-services/scraper/crawl_state/
 __pycache__/
+
+# Local only, never published: own priced catalog, data-collection service, internal notes
+data/seed-local/
+services/scraper/
+CLAUDE.md
+.claude/
+docs/partners/demandes-licence.md
