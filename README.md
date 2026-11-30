@@ -16,6 +16,23 @@ testable valuation engine to build on. The interface is in **French and Arabic**
 > assumptions that still need calibrating against real sale prices (see
 > [docs/research/coverage-findings.md](docs/research/coverage-findings.md)).
 
+## Screenshots
+
+The form (step 1 of 3):
+
+![Valuation form, step 1 (French)](docs/images/form-fr.png)
+
+The result page, in French and in Arabic (right-to-left):
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/result-fr.png" alt="Result page in French: price range, confidence and the factors that changed the price"></td>
+    <td width="50%"><img src="docs/images/result-ar.png" alt="Result page in Arabic, right-to-left"></td>
+  </tr>
+</table>
+
+<sub>Example: Peugeot 308 1.5 BlueHDi 130 EAT8 (2022, 60 000 km), valued with the public sample seed.</sub>
+
 ## Features
 
 - **Valuation engine** (`packages/engine`), pure TypeScript with no I/O:
